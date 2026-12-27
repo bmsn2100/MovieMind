@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MovieMind | Descubra seu próximo filme</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">MovieMind</div>
+
+        <nav>
+            <a href="/">Início</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#">Favoritos</a>
+            <a href="#">Recomendações</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <h1>
+                Descubra filmes que combinam
+                <span>com você.</span>
+            </h1>
+
+            <p>
+                Um recomendador inteligente que analisa seus gostos
+                cinematográficos para encontrar filmes que você
+                provavelmente vai gostar.
+            </p>
+
+            <a href="#catalogo" class="btn">
+                Começar agora
+            </a>
+
+        </section>
+
+        <section class="catalog-section" id="catalogo">
+
+            <div class="section-heading">
+                <h2>Explore o catálogo</h2>
+                <p>Descubra filmes de diferentes gêneros e universos.</p>
+            </div>
+
+            <div class="catalog-search">
+
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Pesquisar filmes..."
+                    autocomplete="off"
+                >
+
+                <button id="search-button">
+                    Pesquisar
+                </button>
+
+            </div>
+
+            <div class="catalog-filters">
+
+                <button class="filter-btn active" data-endpoint="/api/catalog">
+                    Populares
+                </button>
+
+                <button class="filter-btn" data-endpoint="/api/top-rated">
+                    Mais bem avaliados
+                </button>
+
+                <button class="filter-btn" data-endpoint="/api/recent">
+                    Recentes
+                </button>
+
+            </div>
+
+            <div id="movie-grid" class="movie-grid">
+                <p id="loading-message">Carregando filmes...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
