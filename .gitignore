@@ -1,5 +1,39 @@
-.env
+
+# Python
 __pycache__/
 *.py[cod]
+*$py.class
+
+# Ambientes virtuais
+.env
+.envrc
 .venv/
 venv/
+env/
+ENV/
+
+# Distribuição
+build/
+dist/
+*.egg-info/
+
+# Testes e cache
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Flask
+instance/
+.webassets-cache
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editores
+.vscode/
+.idea/
+
+# Arquivos temporários
+tempCodeRunnerFile.py
