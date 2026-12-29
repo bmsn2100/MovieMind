@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -423,7 +424,6 @@
         "use strict";
 
         const ACCOUNT_API = {
-            ME: "/api/auth/me",
             CSRF: "/api/auth/csrf",
             LOGOUT: "/api/auth/logout"
         };
@@ -468,20 +468,28 @@
         function renderUser(user) {
             accountContainer.replaceChildren();
 
-            // O nome funciona como botão para acessar a página de perfil.
+            const displayName = (
+                typeof user.display_name === "string" &&
+                user.display_name.trim()
+            )
+                ? user.display_name.trim()
+                : "Minha conta";
+
+            // O nome funciona como botão para acessar o perfil.
             const profileLink = document.createElement("a");
 
             profileLink.href = "/perfil";
             profileLink.className = "account-user";
-            profileLink.textContent = user.display_name;
+            profileLink.textContent = displayName;
             profileLink.title = "Ver e editar perfil";
 
             profileLink.setAttribute(
                 "aria-label",
-                `Ver e editar o perfil de ${user.display_name}`
+                `Ver e editar o perfil de ${displayName}`
             );
 
             const logoutButton = document.createElement("button");
+
             logoutButton.type = "button";
             logoutButton.className = "account-logout";
             logoutButton.textContent = "Sair";
@@ -493,6 +501,36 @@
                 logoutButton
             );
         }
+
+
+        // =====================================
+        // RECEBER ESTADO DA CONTA
+        // =====================================
+
+        window.addEventListener(
+            "moviemind:account-state",
+            event => {
+                const detail = event.detail || {};
+
+                csrfToken = (
+                    typeof detail.csrfToken === "string"
+                )
+                    ? detail.csrfToken
+                    : "";
+
+                const user = detail.user;
+
+                if (
+                    user &&
+                    typeof user.display_name === "string"
+                ) {
+                    renderUser(user);
+
+                } else {
+                    renderGuest();
+                }
+            }
+        );
 
 
         // =====================================
@@ -524,48 +562,6 @@
                 );
 
                 return false;
-            }
-        }
-
-
-        // =====================================
-        // VERIFICAR AUTENTICAÇÃO
-        // =====================================
-
-        async function checkAccount() {
-            try {
-                const response = await fetch(ACCOUNT_API.ME, {
-                    method: "GET",
-                    credentials: "same-origin",
-                    cache: "no-store"
-                });
-
-                if (!response.ok) {
-                    throw new Error("Não foi possível verificar a conta.");
-                }
-
-                const data = await response.json();
-
-                csrfToken = data.csrf_token || "";
-
-                if (
-                    data.authenticated &&
-                    data.user &&
-                    typeof data.user.display_name === "string"
-                ) {
-                    renderUser(data.user);
-
-                } else {
-                    renderGuest();
-                }
-
-            } catch (error) {
-                console.error(
-                    "Erro ao verificar a conta:",
-                    error
-                );
-
-                renderGuest();
             }
         }
 
@@ -612,6 +608,7 @@
                     );
                 }
 
+                // Avisa o sistema de favoritos sobre o logout.
                 window.dispatchEvent(
                     new CustomEvent("moviemind:auth-changed", {
                         detail: {
@@ -632,17 +629,11 @@
                 button.textContent = "Sair";
 
                 alert(
-                    error.message || "Não foi possível encerrar sua sessão."
+                    error.message ||
+                    "Não foi possível encerrar sua sessão."
                 );
             }
         }
-
-
-        // =====================================
-        // INICIALIZAÇÃO
-        // =====================================
-
-        checkAccount();
 
     })();
     </script>

@@ -1,6 +1,8 @@
+
 /* =====================================
    MOVIEMIND — SISTEMA DE FAVORITOS
    INTEGRAÇÃO COM NEON E CONTAS
+   VERSÃO OTIMIZADA
 ===================================== */
 
 window.MovieMindFavorites = (() => {
@@ -17,7 +19,6 @@ window.MovieMindFavorites = (() => {
     const API = {
         AUTH_ME: "/api/auth/me",
         AUTH_CSRF: "/api/auth/csrf",
-        FAVORITES: "/api/favorites",
         FAVORITES_SYNC: "/api/favorites/sync"
     };
 
@@ -42,11 +43,9 @@ window.MovieMindFavorites = (() => {
     // =====================================
 
     function getStorageKey() {
-        if (activeUserId) {
-            return `${STORAGE_KEY}_user_${activeUserId}`;
-        }
-
-        return STORAGE_KEY;
+        return activeUserId
+            ? `${STORAGE_KEY}_user_${activeUserId}`
+            : STORAGE_KEY;
     }
 
 
@@ -377,7 +376,7 @@ window.MovieMindFavorites = (() => {
     // =====================================
 
     async function syncFavoritesWithServer() {
-        if (!activeUserId) {
+        if (!activeUserId || !authInitialized) {
             return false;
         }
 
@@ -426,8 +425,8 @@ window.MovieMindFavorites = (() => {
                 return false;
             }
 
-            // Alterações feitas durante o envio serão
-            // transmitidas pela próxima operação da fila.
+            // Se houve alterações durante o envio,
+            // a próxima operação da fila enviará a versão atual.
             if (favoritesRevision !== revisionAtStart) {
                 return true;
             }
@@ -450,7 +449,6 @@ window.MovieMindFavorites = (() => {
             return Promise.resolve(false);
         }
 
-        // Mantém as operações em sequência.
         syncQueue = syncQueue
             .catch(() => false)
             .then(() => syncFavoritesWithServer());
@@ -460,10 +458,11 @@ window.MovieMindFavorites = (() => {
 
 
     // =====================================
-    // CARREGAR FAVORITOS DA CONTA
+    // PROCESSAR FAVORITOS RECEBIDOS
+    // DIRETAMENTE DE /api/auth/me
     // =====================================
 
-    async function loadAccountFavorites() {
+    async function loadAccountFavorites(serverFavorites = []) {
         if (!activeUserId) {
             return false;
         }
@@ -471,46 +470,23 @@ window.MovieMindFavorites = (() => {
         const userId = activeUserId;
         const accountKey = getStorageKey();
 
+        const revisionAtStart = favoritesRevision;
+
         try {
-            const response = await fetch(API.FAVORITES, {
-                method: "GET",
-                credentials: "same-origin",
-                cache: "no-store"
-            });
-
-            if (!response.ok) {
-                throw new Error(
-                    `Falha ao buscar favoritos: ${response.status}`
-                );
-            }
-
-            const data = await response.json();
-
-            if (!data.success) {
-                throw new Error(
-                    data.message ||
-                    "Não foi possível carregar os favoritos."
-                );
-            }
-
-            if (activeUserId !== userId) {
-                return false;
-            }
-
-            const serverFavorites = Array.isArray(data.favorites)
-                ? data.favorites
+            const receivedFavorites = Array.isArray(serverFavorites)
+                ? serverFavorites
                 : [];
 
-            // Recupera os dados locais atualizados.
+            // Recupera os dados locais.
             const localAccountFavorites = readStorage(accountKey);
             const guestFavorites = readStorage(STORAGE_KEY);
 
             // Prioridade:
-            // 1. Dados da conta no servidor.
-            // 2. Dados locais da conta.
+            // 1. Favoritos da conta no Neon.
+            // 2. Favoritos locais da conta.
             // 3. Favoritos anteriores do visitante.
             const mergedFavorites = mergeFavorites(
-                serverFavorites,
+                receivedFavorites,
                 localAccountFavorites,
                 guestFavorites
             );
@@ -521,45 +497,45 @@ window.MovieMindFavorites = (() => {
 
             saveAll(mergedFavorites);
 
-            // Evita POST quando a lista já está atualizada.
-            let synced = true;
+            notifyChanges();
 
-            if (!sameFavorites(mergedFavorites, serverFavorites)) {
-                synced = await scheduleServerSync();
+            // Evita sincronizar quando o servidor já
+            // possui exatamente os mesmos favoritos.
+            const needsSync = !sameFavorites(
+                mergedFavorites,
+                receivedFavorites
+            );
+
+            if (!needsSync) {
+                if (
+                    activeUserId === userId &&
+                    favoritesRevision === revisionAtStart
+                ) {
+                    removeStorage(STORAGE_KEY);
+                }
+
+                return true;
             }
 
+            const synced = await scheduleServerSync();
+
+            // Só remove a cópia de visitante depois de
+            // sincronizar e se não houve alteração durante o processo.
             if (
                 synced &&
-                activeUserId === userId
+                activeUserId === userId &&
+                favoritesRevision === revisionAtStart
             ) {
                 removeStorage(STORAGE_KEY);
             }
-
-            notifyChanges();
 
             return synced;
 
         } catch (error) {
             console.error(
-                "Erro ao carregar favoritos da conta:",
+                "Erro ao processar favoritos da conta:",
                 error
             );
-
-            // Mantém a coleção local disponível mesmo
-            // quando o servidor estiver temporariamente indisponível.
-            if (activeUserId === userId) {
-                const localAccountFavorites = readStorage(accountKey);
-                const guestFavorites = readStorage(STORAGE_KEY);
-
-                const fallbackFavorites = mergeFavorites(
-                    localAccountFavorites,
-                    guestFavorites
-                );
-
-                saveAll(fallbackFavorites);
-
-                notifyChanges();
-            }
 
             return false;
         }
@@ -571,7 +547,7 @@ window.MovieMindFavorites = (() => {
     // =====================================
 
     function refreshAccount() {
-        // Impede consultas simultâneas de autenticação.
+        // Impede consultas simultâneas.
         if (authRefreshPromise) {
             return authRefreshPromise;
         }
@@ -632,15 +608,15 @@ window.MovieMindFavorites = (() => {
 
                 authInitialized = true;
 
-                // Informa o cabeçalho sem uma segunda consulta.
+                // Atualiza o cabeçalho sem outra consulta.
                 notifyAccountState(activeUser);
 
-                // Exibe imediatamente os favoritos disponíveis
-                // na cópia local da conta.
+                // Exibe imediatamente a cópia local.
                 notifyChanges();
 
-                // Atualiza os dados do Neon em seguida.
-                await loadAccountFavorites();
+                // Os favoritos do Neon já vieram na resposta
+                // de /api/auth/me. Não fazemos outro GET.
+                await loadAccountFavorites(data.favorites);
 
                 return true;
 
@@ -652,8 +628,7 @@ window.MovieMindFavorites = (() => {
 
                 authInitialized = true;
 
-                // Não apaga uma sessão conhecida por causa
-                // de uma falha temporária de conexão.
+                // Preserva o estado conhecido em falhas temporárias.
                 notifyAccountState(activeUser);
 
                 return false;
@@ -804,7 +779,6 @@ window.MovieMindFavorites = (() => {
 
         const favorites = getAll();
 
-        // Atualiza o contador.
         if (counter) {
             counter.textContent =
                 `${favorites.length} ${
@@ -814,17 +788,14 @@ window.MovieMindFavorites = (() => {
                 }`;
         }
 
-        // Atualiza o botão de limpar.
         if (clearButton) {
             clearButton.hidden = favorites.length === 0;
         }
 
-        // Atualiza o estado vazio.
         if (emptyState) {
             emptyState.hidden = favorites.length > 0;
         }
 
-        // Evita reconstruir os cards quando nada mudou.
         const signature = JSON.stringify(favorites);
 
         if (
@@ -865,7 +836,6 @@ window.MovieMindFavorites = (() => {
                 poster.className = "movie-poster";
                 poster.alt = `Pôster de ${movie.title || "filme"}`;
 
-                // Prioriza os primeiros pôsteres.
                 poster.loading = index < INITIAL_EAGER_IMAGES
                     ? "eager"
                     : "lazy";
@@ -1050,7 +1020,6 @@ window.MovieMindFavorites = (() => {
     );
 
 
-    // Atualiza a conta após login ou logout.
     window.addEventListener(
         "moviemind:auth-changed",
         () => {
@@ -1069,7 +1038,6 @@ window.MovieMindFavorites = (() => {
 
         setupClearButton();
 
-        // Uma única verificação de autenticação.
         refreshAccount();
     }
 
