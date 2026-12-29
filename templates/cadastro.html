@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar conta | MovieMind</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 18px;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(42, 91, 160, 0.18), transparent 35%),
+                radial-gradient(circle at 85% 85%, rgba(35, 64, 112, 0.16), transparent 35%),
+                #080d18;
+            color: #f4f7fc;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .auth-card {
+            padding: 38px 34px;
+            border: 1px solid rgba(150, 178, 220, 0.15);
+            border-radius: 20px;
+            background: rgba(15, 23, 39, 0.96);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+        }
+
+        .brand {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .brand img {
+            display: block;
+            width: 220px;
+            max-width: 85%;
+            max-height: 110px;
+            object-fit: contain;
+        }
+
+        .auth-heading {
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .auth-heading h1 {
+            margin-bottom: 9px;
+            color: #ffffff;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .auth-heading p {
+            color: #a8b5c9;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #dce5f3;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            outline: none;
+            border: 1px solid #2a3850;
+            border-radius: 10px;
+            background-color: #0b1424;
+            color: #ffffff;
+            color-scheme: dark;
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input::placeholder {
+            color: #72819a;
+        }
+
+        .form-group input:focus {
+            border-color: #5796ed;
+            box-shadow: 0 0 0 3px rgba(67, 137, 230, 0.15);
+        }
+
+        /* ==========================================
+           CORREÇÃO DO AUTOPREENCHIMENTO DO CHROME
+        ========================================== */
+
+        .form-group input:-webkit-autofill,
+        .form-group input:-webkit-autofill:hover,
+        .form-group input:-webkit-autofill:active {
+            -webkit-text-fill-color: #ffffff !important;
+            -webkit-box-shadow: 0 0 0 1000px #0b1424 inset !important;
+            box-shadow: 0 0 0 1000px #0b1424 inset !important;
+            caret-color: #ffffff;
+            transition: background-color 99999s ease-out 0s;
+        }
+
+        .form-group input:-webkit-autofill:focus {
+            -webkit-text-fill-color: #ffffff !important;
+            -webkit-box-shadow:
+                0 0 0 1000px #0b1424 inset,
+                0 0 0 3px rgba(67, 137, 230, 0.15) !important;
+            box-shadow:
+                0 0 0 1000px #0b1424 inset,
+                0 0 0 3px rgba(67, 137, 230, 0.15) !important;
+            border-color: #5796ed;
+            caret-color: #ffffff;
+        }
+
+        /* ==========================================
+           CAMPOS DE SENHA
+        ========================================== */
+
+        .password-field {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-field input {
+            padding-right: 52px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            transform: translateY(-50%);
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            color: #8294ad;
+            cursor: pointer;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .password-toggle:hover {
+            color: #ffffff;
+            background: rgba(115, 160, 220, 0.12);
+        }
+
+        .password-toggle:focus-visible {
+            outline: 2px solid #5796ed;
+            outline-offset: 2px;
+        }
+
+        .password-toggle svg {
+            width: 19px;
+            height: 19px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .password-toggle [hidden] {
+            display: none !important;
+        }
+
+        .password-hint {
+            margin-top: 7px;
+            color: #8999b1;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* ==========================================
+           BOTÃO DE CADASTRO
+        ========================================== */
+
+        .submit-button {
+            width: 100%;
+            min-height: 49px;
+            margin-top: 5px;
+            border: 0;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #347ed8, #2462b7);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: filter 0.2s, transform 0.2s;
+        }
+
+        .submit-button:hover {
+            filter: brightness(1.12);
+            transform: translateY(-1px);
+        }
+
+        .submit-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.65;
+            transform: none;
+        }
+
+        /* ==========================================
+           MENSAGENS
+        ========================================== */
+
+        .message {
+            display: none;
+            margin-bottom: 18px;
+            padding: 12px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .message.error {
+            display: block;
+            border: 1px solid rgba(239, 90, 90, 0.3);
+            background: rgba(145, 38, 38, 0.16);
+            color: #ffaaaa;
+        }
+
+        .message.success {
+            display: block;
+            border: 1px solid rgba(70, 190, 130, 0.3);
+            background: rgba(35, 130, 85, 0.15);
+            color: #a5edc4;
+        }
+
+        /* ==========================================
+           RODAPÉ
+        ========================================== */
+
+        .auth-footer {
+            margin-top: 24px;
+            color: #9cabc0;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .auth-footer a {
+            color: #72adff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 19px;
+            color: #8393aa;
+            font-size: 12px;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #c6d8f2;
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 30px 23px;
+            }
+
+            .auth-heading h1 {
+                font-size: 24px;
+            }
+
+            .brand img {
+                width: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="auth-container">
+        <section class="auth-card">
+
+            <a class="brand" href="/" aria-label="Voltar para o MovieMind">
+                <img
+                    src="{{ url_for('static', filename='images/moviemind-logo.png') }}"
+                    alt="MovieMind"
+                >
+            </a>
+
+            <div class="auth-heading">
+                <h1>Crie sua conta</h1>
+                <p>Entre para salvar seus filmes favoritos e aproveitar o MovieMind.</p>
+            </div>
+
+            <div id="form-message" class="message" role="alert"></div>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="display_name">Como devemos chamar você?</label>
+                    <input
+                        type="text"
+                        id="display_name"
+                        name="display_name"
+                        placeholder="Seu nome"
+                        maxlength="40"
+                        autocomplete="name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="seuemail@exemplo.com"
+                        maxlength="254"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Senha</label>
+
+                    <div class="password-field">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Crie uma senha"
+                            minlength="8"
+                            maxlength="128"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            class="password-toggle"
+                            type="button"
+                            data-password-target="password"
+                            aria-label="Mostrar senha"
+                            aria-controls="password"
+                            aria-pressed="false"
+                            title="Mostrar senha"
+                        >
+                            <svg
+                                class="eye-icon"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+
+                            <svg
+                                class="eye-off-icon"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                                hidden
+                            >
+                                <path d="M3 3l18 18"/>
+                                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                                <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8"/>
+                                <path d="M6.2 6.2C3.5 8.1 2 12 2 12s3.6 7 10 7a10.5 10.5 0 0 0 4-.8"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p class="password-hint">
+                        A senha deve ter pelo menos 8 caracteres.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirme sua senha</label>
+
+                    <div class="password-field">
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Digite sua senha novamente"
+                            minlength="8"
+                            maxlength="128"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            class="password-toggle"
+                            type="button"
+                            data-password-target="confirm_password"
+                            aria-label="Mostrar senha"
+                            aria-controls="confirm_password"
+                            aria-pressed="false"
+                            title="Mostrar senha"
+                        >
+                            <svg
+                                class="eye-icon"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+
+                            <svg
+                                class="eye-off-icon"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                                hidden
+                            >
+                                <path d="M3 3l18 18"/>
+                                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                                <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8"/>
+                                <path d="M6.2 6.2C3.5 8.1 2 12 2 12s3.6 7 10 7a10.5 10.5 0 0 0 4-.8"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="submit-button" id="submit-button" type="submit">
+                    Criar conta
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Já possui uma conta?
+                <a href="/login">Entrar</a>
+            </div>
+
+            <a class="back-link" href="/">Voltar para a página inicial</a>
+        </section>
+    </main>
+
+    <script>
+        (() => {
+            "use strict";
+
+            const form = document.getElementById("register-form");
+            const message = document.getElementById("form-message");
+            const submitButton = document.getElementById("submit-button");
+
+            const passwordInput = document.getElementById("password");
+            const confirmPasswordInput = document.getElementById("confirm_password");
+
+            /* ==========================================
+               MOSTRAR / OCULTAR SENHAS
+            ========================================== */
+
+            document.querySelectorAll(".password-toggle").forEach(button => {
+                button.addEventListener("click", () => {
+                    const targetId = button.dataset.passwordTarget;
+                    const input = document.getElementById(targetId);
+
+                    const eyeIcon = button.querySelector(".eye-icon");
+                    const eyeOffIcon = button.querySelector(".eye-off-icon");
+
+                    const isPasswordHidden = input.type === "password";
+
+                    input.type = isPasswordHidden ? "text" : "password";
+
+                    eyeIcon.hidden = isPasswordHidden;
+                    eyeOffIcon.hidden = !isPasswordHidden;
+
+                    button.setAttribute(
+                        "aria-label",
+                        isPasswordHidden ? "Ocultar senha" : "Mostrar senha"
+                    );
+
+                    button.setAttribute(
+                        "title",
+                        isPasswordHidden ? "Ocultar senha" : "Mostrar senha"
+                    );
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        String(isPasswordHidden)
+                    );
+
+                    input.focus();
+                });
+            });
+
+            /* ==========================================
+               MENSAGENS
+            ========================================== */
+
+            function showMessage(text, type) {
+                message.textContent = text;
+                message.className = `message ${type}`;
+            }
+
+            async function readResponse(response) {
+                return await response.json().catch(() => ({}));
+            }
+
+            /* ==========================================
+               PROTEÇÃO CSRF
+            ========================================== */
+
+            async function getCsrfToken() {
+                const response = await fetch("/api/auth/csrf", {
+                    method: "GET",
+                    credentials: "same-origin",
+                    cache: "no-store"
+                });
+
+                const data = await readResponse(response);
+
+                if (!response.ok || !(data.csrf_token || data.token)) {
+                    throw new Error(
+                        "Não foi possível preparar o formulário. Atualize a página e tente novamente."
+                    );
+                }
+
+                return data.csrf_token || data.token;
+            }
+
+            /* ==========================================
+               CADASTRO
+            ========================================== */
+
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+
+                const displayName = document.getElementById("display_name").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const password = passwordInput.value;
+                const confirmPassword = confirmPasswordInput.value;
+
+                if (password.length < 8) {
+                    showMessage(
+                        "A senha precisa ter pelo menos 8 caracteres.",
+                        "error"
+                    );
+                    return;
+                }
+
+                if (password.length > 128) {
+                    showMessage(
+                        "A senha ultrapassa o limite permitido.",
+                        "error"
+                    );
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    showMessage(
+                        "As senhas não são iguais. Confira os dois campos.",
+                        "error"
+                    );
+                    return;
+                }
+
+                submitButton.disabled = true;
+                submitButton.textContent = "Criando conta...";
+                message.className = "message";
+
+                try {
+                    const csrfToken = await getCsrfToken();
+
+                    const response = await fetch("/api/auth/register", {
+                        method: "POST",
+                        credentials: "same-origin",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-Token": csrfToken
+                        },
+                        body: JSON.stringify({
+                            display_name: displayName,
+                            email: email,
+                            password: password,
+                            confirm_password: confirmPassword
+                        })
+                    });
+
+                    const data = await readResponse(response);
+
+                    if (!response.ok) {
+                        throw new Error(
+                            data.message ||
+                            data.error ||
+                            "Não foi possível criar sua conta. Confira os dados e tente novamente."
+                        );
+                    }
+
+                    showMessage(
+                        data.message || "Conta criada com sucesso!",
+                        "success"
+                    );
+
+                    // Verifica se o cadastro já iniciou a sessão.
+                    const accountResponse = await fetch("/api/auth/me", {
+                        method: "GET",
+                        credentials: "same-origin",
+                        cache: "no-store"
+                    });
+
+                    const accountData = await readResponse(accountResponse);
+
+                    setTimeout(() => {
+                        if (
+                            accountResponse.ok &&
+                            (accountData.authenticated || accountData.user)
+                        ) {
+                            window.location.href = "/";
+                        } else {
+                            const loginUrl = new URL(
+                                "/login",
+                                window.location.origin
+                            );
+
+                            loginUrl.searchParams.set("registered", "1");
+                            loginUrl.searchParams.set("email", email);
+
+                            window.location.href = loginUrl.toString();
+                        }
+                    }, 700);
+
+                } catch (error) {
+                    showMessage(
+                        error.message ||
+                        "Ocorreu um erro ao criar sua conta.",
+                        "error"
+                    );
+
+                    submitButton.disabled = false;
+                    submitButton.textContent = "Criar conta";
+                }
+            });
+
+        })();
+    </script>
+</body>
+</html>

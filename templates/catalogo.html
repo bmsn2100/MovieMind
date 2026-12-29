@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore o catálogo do MovieMind e descubra filmes populares, lançamentos e grandes sucessos do cinema.">
+    <meta name="theme-color" content="#080b14">
+
+    <title>Catálogo | MovieMind</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* ==========================================
+           ACESSO À CONTA
+        ========================================== */
+
+        .header-account {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin-left: 12px;
+            flex-shrink: 0;
+        }
+
+        .account-link {
+            min-height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 15px;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 9px;
+            color: #bfdbfe;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .account-link:hover {
+            border-color: #60a5fa;
+            background: rgba(96, 165, 250, 0.1);
+        }
+
+        .account-link-primary {
+            border-color: transparent;
+            background: linear-gradient(110deg, #2563eb, #4f46e5);
+            color: #fff;
+        }
+
+        .account-link-primary:hover {
+            background: linear-gradient(110deg, #3b82f6, #6366f1);
+            color: #fff;
+        }
+
+        /* Nome do usuário como botão para acessar o perfil */
+
+        .account-user {
+            min-height: 38px;
+            max-width: 170px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 0 14px;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 9px;
+            background: rgba(37, 99, 235, 0.10);
+            color: #bfdbfe;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .account-user:hover {
+            border-color: #60a5fa;
+            background: rgba(96, 165, 250, 0.18);
+            color: #ffffff;
+        }
+
+        .account-user:focus-visible {
+            outline: 2px solid #60a5fa;
+            outline-offset: 3px;
+        }
+
+        .account-logout {
+            min-height: 37px;
+            padding: 0 13px;
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            border-radius: 9px;
+            background: rgba(127, 29, 29, 0.12);
+            color: #fca5a5;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .account-logout:hover {
+            border-color: #f87171;
+            background: rgba(127, 29, 29, 0.25);
+        }
+
+        .account-logout:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        @media (max-width: 900px) {
+            .header-account {
+                gap: 6px;
+                margin-left: 5px;
+            }
+
+            .account-link {
+                min-height: 35px;
+                padding: 0 10px;
+                font-size: 11px;
+            }
+
+            .account-user {
+                min-height: 35px;
+                max-width: 120px;
+                padding: 0 10px;
+                font-size: 11px;
+            }
+
+            .account-logout {
+                min-height: 35px;
+                padding: 0 10px;
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .header-account {
+                width: 100%;
+                justify-content: center;
+                margin: 10px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header>
+
+        <a href="/" class="logo">
+            <img
+                src="{{ url_for('static', filename='images/moviemind-logo.png') }}"
+                alt="MovieMind"
+            >
+        </a>
+
+        <nav>
+            <a href="/">Início</a>
+            <a href="/catalogo" class="active">Catálogo</a>
+            <a href="/favoritos">Favoritos</a>
+            <a href="/recomendacoes">Recomendações</a>
+            <a href="/creditos">Créditos</a>
+        </nav>
+
+        <!-- ACESSO À CONTA -->
+
+        <div
+            class="header-account"
+            id="header-account"
+            aria-live="polite"
+        >
+            <a href="/login" class="account-link">
+                Entrar
+            </a>
+
+            <a href="/cadastro" class="account-link account-link-primary">
+                Criar conta
+            </a>
+        </div>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="catalog-main">
+
+        <section class="catalog-section">
+
+            <!-- VITRINE CINEMATOGRÁFICA -->
+
+            <section class="catalog-showcase">
+
+                <div class="showcase-background"></div>
+
+                <div class="showcase-content">
+
+                    <span class="showcase-eyebrow">
+                        <span class="showcase-eyebrow-line"></span>
+                        SEU UNIVERSO CINEMATOGRÁFICO
+                    </span>
+
+                    <h1>
+                        Grandes histórias.
+                        <span>Novas descobertas.</span>
+                    </h1>
+
+                    <p>
+                        Não fique apenas com os filmes que você já conhece.
+                        Explore grandes aventuras, personagens inesquecíveis
+                        e descubra novas experiências cinematográficas.
+                    </p>
+
+                    <div class="showcase-footer">
+                        <span>EXPLORE. DESCUBRA. ASSISTA.</span>
+                    </div>
+
+                </div>
+
+                <!-- PÔSTERES EM DESTAQUE -->
+
+                <div class="showcase-gallery" aria-label="Filmes em destaque">
+
+                    <div
+                        class="showcase-poster poster-back poster-left"
+                        data-showcase-poster="0"
+                    >
+                        <div class="showcase-poster-placeholder">
+                            <span>FILME</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="showcase-poster poster-back poster-main"
+                        data-showcase-poster="1"
+                    >
+                        <div class="showcase-poster-placeholder">
+                            <span>MOVIEMIND</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="showcase-poster poster-back poster-right"
+                        data-showcase-poster="2"
+                    >
+                        <div class="showcase-poster-placeholder">
+                            <span>FILME</span>
+                        </div>
+                    </div>
+
+                    <div class="showcase-gallery-caption">
+                        <span class="gallery-caption-dot"></span>
+                        FILMES EM DESTAQUE
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ÁREA DE DESCOBERTA -->
+
+            <div class="catalog-discovery" id="catalog-discovery">
+
+                <div class="catalog-discovery-heading">
+
+                    <div>
+                        <span class="section-label">
+                            SEU PRÓXIMO FILME ESTÁ AQUI
+                        </span>
+
+                        <h2>Explore o catálogo</h2>
+
+                        <p>
+                            Pesquise um título ou escolha uma categoria
+                            para começar sua descoberta.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- PESQUISA -->
+
+                <div class="catalog-search">
+
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Qual filme você está procurando?"
+                        autocomplete="off"
+                        aria-label="Pesquisar filmes"
+                    >
+
+                    <button id="search-button" type="button">
+                        Pesquisar
+                        <span>→</span>
+                    </button>
+
+                </div>
+
+                <!-- FILTROS -->
+
+                <div class="catalog-filter-area">
+
+                    <span class="filter-heading">
+                        DESCUBRA POR CATEGORIA
+                    </span>
+
+                    <div class="catalog-filters">
+
+                        <button
+                            class="filter-btn active"
+                            data-endpoint="/api/catalog"
+                            type="button"
+                        >
+                            Populares
+                        </button>
+
+                        <button
+                            class="filter-btn"
+                            data-endpoint="/api/top-rated"
+                            type="button"
+                        >
+                            Mais bem avaliados
+                        </button>
+
+                        <button
+                            class="filter-btn"
+                            data-endpoint="/api/recent"
+                            type="button"
+                        >
+                            Lançamentos
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- RESULTADOS -->
+
+                <div class="catalog-results-heading">
+
+                    <h2>Filmes para descobrir</h2>
+
+                    <span class="results-decoration">
+                        SUA PRÓXIMA DESCOBERTA
+                    </span>
+
+                </div>
+
+                <div id="movie-grid" class="movie-grid">
+                    <p id="loading-message">Carregando filmes...</p>
+                </div>
+
+                <!-- PAGINAÇÃO -->
+
+                <div
+                    id="pagination"
+                    class="pagination"
+                    aria-label="Paginação do catálogo"
+                ></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <strong>MovieMind<span class="footer-dot">.</span></strong>
+
+                <p>Seu universo cinematográfico.</p>
+
+                <p>
+                    Conectando pessoas a histórias que merecem ser descobertas.
+                </p>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>© 2026 MovieMind. Todos os direitos reservados.</p>
+
+                <p>Feito para quem ama descobrir novos filmes.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='js/favoritos.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/catalogo.js') }}"></script>
+
+
+    <!-- GERENCIAMENTO DA CONTA -->
+
+    <script>
+    (() => {
+        "use strict";
+
+        const ACCOUNT_API = {
+            ME: "/api/auth/me",
+            CSRF: "/api/auth/csrf",
+            LOGOUT: "/api/auth/logout"
+        };
+
+        const accountContainer = document.getElementById("header-account");
+
+        if (!accountContainer) {
+            return;
+        }
+
+        let csrfToken = "";
+
+
+        // =====================================
+        // MOSTRAR VISITANTE
+        // =====================================
+
+        function renderGuest() {
+            accountContainer.replaceChildren();
+
+            const loginLink = document.createElement("a");
+            loginLink.href = "/login";
+            loginLink.className = "account-link";
+            loginLink.textContent = "Entrar";
+
+            const registerLink = document.createElement("a");
+            registerLink.href = "/cadastro";
+            registerLink.className = "account-link account-link-primary";
+            registerLink.textContent = "Criar conta";
+
+            accountContainer.append(
+                loginLink,
+                registerLink
+            );
+        }
+
+
+        // =====================================
+        // MOSTRAR USUÁRIO AUTENTICADO
+        // =====================================
+
+        function renderUser(user) {
+            accountContainer.replaceChildren();
+
+            // O nome funciona como botão para acessar a página de perfil.
+            const profileLink = document.createElement("a");
+
+            profileLink.href = "/perfil";
+            profileLink.className = "account-user";
+            profileLink.textContent = user.display_name;
+            profileLink.title = "Ver e editar perfil";
+
+            profileLink.setAttribute(
+                "aria-label",
+                `Ver e editar o perfil de ${user.display_name}`
+            );
+
+            const logoutButton = document.createElement("button");
+            logoutButton.type = "button";
+            logoutButton.className = "account-logout";
+            logoutButton.textContent = "Sair";
+
+            logoutButton.addEventListener("click", logout);
+
+            accountContainer.append(
+                profileLink,
+                logoutButton
+            );
+        }
+
+
+        // =====================================
+        // TOKEN DE SEGURANÇA
+        // =====================================
+
+        async function loadCsrfToken() {
+            try {
+                const response = await fetch(ACCOUNT_API.CSRF, {
+                    method: "GET",
+                    credentials: "same-origin",
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    return false;
+                }
+
+                const data = await response.json();
+
+                csrfToken = data.csrf_token || "";
+
+                return Boolean(csrfToken);
+
+            } catch (error) {
+                console.error(
+                    "Erro ao recuperar token de segurança:",
+                    error
+                );
+
+                return false;
+            }
+        }
+
+
+        // =====================================
+        // VERIFICAR AUTENTICAÇÃO
+        // =====================================
+
+        async function checkAccount() {
+            try {
+                const response = await fetch(ACCOUNT_API.ME, {
+                    method: "GET",
+                    credentials: "same-origin",
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    throw new Error("Não foi possível verificar a conta.");
+                }
+
+                const data = await response.json();
+
+                csrfToken = data.csrf_token || "";
+
+                if (
+                    data.authenticated &&
+                    data.user &&
+                    typeof data.user.display_name === "string"
+                ) {
+                    renderUser(data.user);
+
+                } else {
+                    renderGuest();
+                }
+
+            } catch (error) {
+                console.error(
+                    "Erro ao verificar a conta:",
+                    error
+                );
+
+                renderGuest();
+            }
+        }
+
+
+        // =====================================
+        // SAIR DA CONTA
+        // =====================================
+
+        async function logout(event) {
+            const button = event.currentTarget;
+
+            button.disabled = true;
+            button.textContent = "Saindo...";
+
+            try {
+                if (!csrfToken) {
+                    const tokenLoaded = await loadCsrfToken();
+
+                    if (!tokenLoaded) {
+                        throw new Error(
+                            "Não foi possível validar a sessão."
+                        );
+                    }
+                }
+
+                const response = await fetch(ACCOUNT_API.LOGOUT, {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "X-CSRF-Token": csrfToken
+                    }
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    if (response.status === 403) {
+                        csrfToken = "";
+                        await loadCsrfToken();
+                    }
+
+                    throw new Error(
+                        data.message || "Não foi possível sair da conta."
+                    );
+                }
+
+                window.dispatchEvent(
+                    new CustomEvent("moviemind:auth-changed", {
+                        detail: {
+                            user: null
+                        }
+                    })
+                );
+
+                window.location.replace("/");
+
+            } catch (error) {
+                console.error(
+                    "Erro ao sair da conta:",
+                    error
+                );
+
+                button.disabled = false;
+                button.textContent = "Sair";
+
+                alert(
+                    error.message || "Não foi possível encerrar sua sessão."
+                );
+            }
+        }
+
+
+        // =====================================
+        // INICIALIZAÇÃO
+        // =====================================
+
+        checkAccount();
+
+    })();
+    </script>
+
+</body>
+</html>

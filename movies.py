@@ -1,3 +1,5 @@
+import os
+import tempfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, timedelta
 from pathlib import Path
@@ -181,10 +183,19 @@ def save_cache(file_path, cache):
     with CACHE_LOCK:
         cache_snapshot = cache.copy()
 
-    temporary_file = file_path.with_suffix(".tmp")
+    temporary_path = None
 
     try:
-        with open(temporary_file, "w", encoding="utf-8") as file:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=file_path.parent,
+            prefix=f".{file_path.name}.",
+            suffix=".tmp",
+            delete=False
+        ) as file:
+            temporary_path = Path(file.name)
+
             json.dump(
                 cache_snapshot,
                 file,
@@ -192,15 +203,14 @@ def save_cache(file_path, cache):
                 indent=4
             )
 
-        temporary_file.replace(file_path)
+        os.replace(temporary_path, file_path)
 
-    except OSError:
-        if temporary_file.exists():
+    except (OSError, TypeError, ValueError):
+        if temporary_path and temporary_path.exists():
             try:
-                temporary_file.unlink()
+                temporary_path.unlink()
             except OSError:
                 pass
-
 
 def load_keywords_cache():
     global KEYWORDS_CACHE

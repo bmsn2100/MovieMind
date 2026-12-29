@@ -1,0 +1,92 @@
+/* ==========================================
+   MOVIEMIND — AJUSTES VISUAIS COMPARTILHADOS
+========================================== */
+
+/* Aviso na página de favoritos */
+.favorites-recommendation-note {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 0 0 30px;
+    padding: 22px 25px;
+    border: 1px solid rgba(96, 165, 250, 0.22);
+    border-radius: 15px;
+    background:
+        radial-gradient(circle at 0% 50%, rgba(37, 99, 235, 0.13), transparent 55%),
+        linear-gradient(145deg, #111c30, #101827);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.favorites-recommendation-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    border-radius: 13px;
+    background: rgba(96, 165, 250, 0.12);
+    color: #93c5fd;
+    font-size: 23px;
+}
+
+.favorites-recommendation-content {
+    min-width: 0;
+}
+
+.favorites-recommendation-content h3 {
+    margin: 0 0 6px;
+    color: #eaf2ff;
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.favorites-recommendation-content p {
+    max-width: 850px;
+    margin: 0;
+    color: #a8b4ca;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+/* Texto "Página X de Y" com a mesma tipografia da paginação */
+.pagination > .pagination-current-page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted, #94a3b8);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .favorites-recommendation-note {
+        align-items: flex-start;
+        gap: 13px;
+        padding: 17px;
+    }
+
+    .favorites-recommendation-icon {
+        width: 41px;
+        height: 41px;
+        font-size: 20px;
+    }
+
+    .favorites-recommendation-content h3 {
+        font-size: 13px;
+    }
+
+    .favorites-recommendation-content p {
+        font-size: 12px;
+    }
+
+    .pagination > .pagination-current-page {
+        font-size: 12px;
+    }
+}

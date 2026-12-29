@@ -1,0 +1,703 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Conheça a equipe, as tecnologias e os objetivos por trás do MovieMind.">
+    <meta name="theme-color" content="#080b14">
+
+    <title>Créditos | MovieMind</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* ==========================================
+           ACESSO À CONTA
+        ========================================== */
+
+        .header-account {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin-left: 12px;
+            flex-shrink: 0;
+        }
+
+        .account-link {
+            min-height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 15px;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 9px;
+            color: #bfdbfe;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .account-link:hover {
+            border-color: #60a5fa;
+            background: rgba(96, 165, 250, 0.1);
+        }
+
+        .account-link-primary {
+            border-color: transparent;
+            background: linear-gradient(110deg, #2563eb, #4f46e5);
+            color: #fff;
+        }
+
+        .account-link-primary:hover {
+            background: linear-gradient(110deg, #3b82f6, #6366f1);
+            color: #fff;
+        }
+
+        /* Nome do usuário com acesso ao perfil */
+
+        .account-user {
+            min-height: 38px;
+            max-width: 170px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 0 14px;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 9px;
+            background: rgba(37, 99, 235, 0.10);
+            color: #bfdbfe;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .account-user:hover {
+            border-color: #60a5fa;
+            background: rgba(96, 165, 250, 0.18);
+            color: #ffffff;
+        }
+
+        .account-user:focus-visible {
+            outline: 2px solid #60a5fa;
+            outline-offset: 3px;
+        }
+
+        .account-logout {
+            min-height: 37px;
+            padding: 0 13px;
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            border-radius: 9px;
+            background: rgba(127, 29, 29, 0.12);
+            color: #fca5a5;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .account-logout:hover {
+            border-color: #f87171;
+            background: rgba(127, 29, 29, 0.25);
+        }
+
+        .account-logout:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .account-link:focus-visible,
+        .account-logout:focus-visible {
+            outline: 2px solid #60a5fa;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 900px) {
+            .header-account {
+                gap: 6px;
+                margin-left: 5px;
+            }
+
+            .account-link {
+                min-height: 35px;
+                padding: 0 10px;
+                font-size: 11px;
+            }
+
+            .account-user {
+                min-height: 35px;
+                max-width: 120px;
+                padding: 0 10px;
+                font-size: 11px;
+            }
+
+            .account-logout {
+                min-height: 35px;
+                padding: 0 10px;
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .header-account {
+                width: 100%;
+                justify-content: center;
+                margin: 10px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="credits-page">
+
+    <!-- CABEÇALHO -->
+
+    <header>
+
+        <a href="/" class="logo-container">
+            <img
+                src="{{ url_for('static', filename='images/moviemind-logo.png') }}"
+                alt="MovieMind"
+                class="logo-image"
+            >
+        </a>
+
+        <nav>
+            <a href="/">Início</a>
+            <a href="/catalogo">Catálogo</a>
+            <a href="/favoritos">Favoritos</a>
+            <a href="/recomendacoes">Recomendações</a>
+            <a href="/creditos" class="active" aria-current="page">Créditos</a>
+        </nav>
+
+        <!-- ACESSO À CONTA -->
+
+        <div
+            class="header-account"
+            id="header-account"
+            aria-live="polite"
+        >
+            <a href="/login" class="account-link">
+                Entrar
+            </a>
+
+            <a href="/cadastro" class="account-link account-link-primary">
+                Criar conta
+            </a>
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="hero credits-hero">
+
+            <div class="hero-content credits-hero-content">
+
+                <span class="cinema-caption">CONHEÇA O PROJETO</span>
+
+                <h1>
+                    Por trás do
+                    <span>MovieMind.</span>
+                </h1>
+
+                <p>
+                    Uma ideia, diferentes talentos e muita tecnologia
+                    reunidos para transformar a maneira de descobrir filmes.
+                </p>
+
+            </div>
+
+            <div class="credits-hero-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/credits-banner.jpg') }}"
+                    alt="Sala de cinema com iluminação azul e tela de projeção"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- SOBRE O PROJETO -->
+
+        <section class="catalog-section credits-section">
+
+            <div class="section-heading credits-heading">
+
+                <div class="credits-heading-title">
+                    <span class="cinema-caption">NOSSA HISTÓRIA</span>
+                    <h2>Sobre o projeto</h2>
+                </div>
+
+                <p>
+                    O MovieMind é um sistema inteligente de recomendação
+                    de filmes, desenvolvido para ajudar cada pessoa a
+                    descobrir novas histórias de acordo com seus gostos
+                    e preferências.
+                </p>
+
+            </div>
+
+
+            <!-- EQUIPE -->
+
+            <div class="credits-card team-card">
+
+                <span class="cinema-caption">QUEM FAZ ACONTECER</span>
+
+                <h2>Equipe do projeto</h2>
+
+                <div class="team-members">
+
+                    <div class="team-member main-member">
+
+                        <span class="member-role">DESENVOLVIMENTO</span>
+
+                        <h3>Breno Matheus</h3>
+
+                        <p>
+                            Responsável pelo desenvolvimento e pela
+                            construção do MovieMind.
+                        </p>
+
+                    </div>
+
+                    <div class="team-member">
+
+                        <span class="member-role">COLABORAÇÃO</span>
+
+                        <h3>Leuriane do Nascimento</h3>
+
+                    </div>
+
+                    <div class="team-member">
+
+                        <span class="member-role">COLABORAÇÃO</span>
+
+                        <h3>Bruno Diego</h3>
+
+                    </div>
+
+                    <div class="team-member">
+
+                        <span class="member-role">DESIGN DA LOGO</span>
+
+                        <h3>Isis Aguiar</h3>
+
+                        <p>
+                            Responsável pela criação da identidade visual
+                            da marca.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <p class="team-description">
+                    Um projeto construído com colaboração,
+                    criatividade e dedicação à tecnologia e ao cinema.
+                </p>
+
+            </div>
+
+
+            <!-- TECNOLOGIAS -->
+
+            <div class="credits-card">
+
+                <span class="cinema-caption">POR TRÁS DA TECNOLOGIA</span>
+
+                <h2>Tecnologias utilizadas</h2>
+
+                <ul>
+                    <li>
+                        <strong>Python</strong>
+                        <span> — lógica e processamento de dados.</span>
+                    </li>
+
+                    <li>
+                        <strong>Flask</strong>
+                        <span> — estrutura do servidor e integração das páginas.</span>
+                    </li>
+
+                    <li>
+                        <strong>HTML</strong>
+                        <span> — estrutura e organização do site.</span>
+                    </li>
+
+                    <li>
+                        <strong>CSS</strong>
+                        <span> — identidade visual e apresentação.</span>
+                    </li>
+
+                    <li>
+                        <strong>JavaScript</strong>
+                        <span> — interatividade e comunicação com a API.</span>
+                    </li>
+
+                    <li>
+                        <strong>Scikit-learn</strong>
+                        <span> — ferramentas de análise textual.</span>
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <!-- FONTE DE DADOS -->
+
+            <div class="credits-card">
+
+                <span class="cinema-caption">DADOS CINEMATOGRÁFICOS</span>
+
+                <h2>Fonte de dados</h2>
+
+                <p>
+                    Para apresentar informações sobre filmes, o MovieMind
+                    utiliza a API do TMDB (The Movie Database), que fornece
+                    dados como títulos, sinopses, gêneros, avaliações e imagens.
+                </p>
+
+                <p>
+                    O MovieMind é um projeto independente e não é aprovado,
+                    certificado ou endossado pelo TMDB.
+                </p>
+
+                <a
+                    href="https://www.themoviedb.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Conheça o TMDB →
+                </a>
+
+            </div>
+
+
+            <!-- OBJETIVO -->
+
+            <div class="credits-card">
+
+                <span class="cinema-caption">NOSSA PROPOSTA</span>
+
+                <h2>O objetivo do MovieMind</h2>
+
+                <p>
+                    O MovieMind foi desenvolvido com o propósito de tornar
+                    a descoberta de filmes mais simples, interessante
+                    e personalizada.
+                </p>
+
+                <p>
+                    Por meio da análise das características cinematográficas
+                    e das preferências dos usuários, o sistema busca recomendar
+                    obras que combinem com diferentes gostos, incentivando
+                    a descoberta de novas histórias.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <strong>MovieMind<span class="footer-dot">.</span></strong>
+
+                <p>Seu universo cinematográfico.</p>
+
+                <p>
+                    Conectando pessoas a histórias que merecem ser descobertas.
+                </p>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>© 2026 MovieMind. Todos os direitos reservados.</p>
+
+                <p>Feito para quem ama descobrir novos filmes.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- GERENCIAMENTO DA CONTA -->
+
+    <script>
+    (() => {
+        "use strict";
+
+        const ACCOUNT_API = {
+            ME: "/api/auth/me",
+            CSRF: "/api/auth/csrf",
+            LOGOUT: "/api/auth/logout"
+        };
+
+        const accountContainer = document.getElementById("header-account");
+
+        if (!accountContainer) {
+            return;
+        }
+
+        let csrfToken = "";
+
+        // =====================================
+        // MOSTRAR VISITANTE
+        // =====================================
+
+        function renderGuest() {
+            accountContainer.replaceChildren();
+
+            const loginLink = document.createElement("a");
+            loginLink.href = "/login";
+            loginLink.className = "account-link";
+            loginLink.textContent = "Entrar";
+
+            const registerLink = document.createElement("a");
+            registerLink.href = "/cadastro";
+            registerLink.className = "account-link account-link-primary";
+            registerLink.textContent = "Criar conta";
+
+            accountContainer.append(
+                loginLink,
+                registerLink
+            );
+        }
+
+        // =====================================
+        // MOSTRAR USUÁRIO AUTENTICADO
+        // =====================================
+
+        function renderUser(user) {
+            accountContainer.replaceChildren();
+
+            const profileLink = document.createElement("a");
+
+            profileLink.href = "/perfil";
+            profileLink.className = "account-user";
+            profileLink.textContent = user.display_name;
+            profileLink.title = "Ver e editar perfil";
+
+            profileLink.setAttribute(
+                "aria-label",
+                `Ver e editar o perfil de ${user.display_name}`
+            );
+
+            const logoutButton = document.createElement("button");
+
+            logoutButton.type = "button";
+            logoutButton.className = "account-logout";
+            logoutButton.textContent = "Sair";
+
+            logoutButton.addEventListener("click", logout);
+
+            accountContainer.append(
+                profileLink,
+                logoutButton
+            );
+        }
+
+        // =====================================
+        // VALIDAR RESPOSTAS JSON
+        // =====================================
+
+        async function parseResponse(response) {
+            const contentType =
+                response.headers.get("content-type") || "";
+
+            if (!contentType.includes("application/json")) {
+                throw new Error(
+                    "O servidor retornou uma resposta inválida."
+                );
+            }
+
+            return response.json();
+        }
+
+        // =====================================
+        // TOKEN DE SEGURANÇA
+        // =====================================
+
+        async function loadCsrfToken() {
+            try {
+                const response = await fetch(ACCOUNT_API.CSRF, {
+                    method: "GET",
+                    credentials: "same-origin",
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    return false;
+                }
+
+                const data = await parseResponse(response);
+
+                csrfToken =
+                    typeof data.csrf_token === "string"
+                        ? data.csrf_token
+                        : "";
+
+                return Boolean(csrfToken);
+
+            } catch (error) {
+                console.error(
+                    "Erro ao recuperar token CSRF:",
+                    error
+                );
+
+                return false;
+            }
+        }
+
+        // =====================================
+        // VERIFICAR AUTENTICAÇÃO
+        // =====================================
+
+        async function checkAccount() {
+            try {
+                const response = await fetch(ACCOUNT_API.ME, {
+                    method: "GET",
+                    credentials: "same-origin",
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Não foi possível verificar a conta."
+                    );
+                }
+
+                const data = await parseResponse(response);
+
+                csrfToken =
+                    typeof data.csrf_token === "string"
+                        ? data.csrf_token
+                        : "";
+
+                if (
+                    data.authenticated &&
+                    data.user &&
+                    typeof data.user.display_name === "string"
+                ) {
+                    renderUser(data.user);
+                } else {
+                    renderGuest();
+                }
+
+            } catch (error) {
+                console.error(
+                    "Erro ao verificar a conta:",
+                    error
+                );
+
+                renderGuest();
+            }
+        }
+
+        // =====================================
+        // SAIR DA CONTA
+        // =====================================
+
+        async function logout(event) {
+            const button = event.currentTarget;
+
+            button.disabled = true;
+            button.textContent = "Saindo...";
+
+            try {
+                if (!csrfToken) {
+                    const tokenLoaded = await loadCsrfToken();
+
+                    if (!tokenLoaded) {
+                        throw new Error(
+                            "Não foi possível validar a sessão."
+                        );
+                    }
+                }
+
+                const response = await fetch(ACCOUNT_API.LOGOUT, {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "X-CSRF-Token": csrfToken
+                    }
+                });
+
+                const data = await parseResponse(response);
+
+                if (!response.ok || !data.success) {
+                    if (response.status === 403) {
+                        csrfToken = "";
+                    }
+
+                    throw new Error(
+                        data.message ||
+                        "Não foi possível sair da conta."
+                    );
+                }
+
+                window.dispatchEvent(
+                    new CustomEvent("moviemind:auth-changed", {
+                        detail: {
+                            user: null
+                        }
+                    })
+                );
+
+                window.location.replace("/");
+
+            } catch (error) {
+                console.error(
+                    "Erro ao sair da conta:",
+                    error
+                );
+
+                button.disabled = false;
+                button.textContent = "Sair";
+
+                alert(
+                    error.message ||
+                    "Não foi possível encerrar sua sessão."
+                );
+            }
+        }
+
+        // =====================================
+        // INICIALIZAÇÃO
+        // =====================================
+
+        checkAccount();
+
+    })();
+    </script>
+
+</body>
+</html>

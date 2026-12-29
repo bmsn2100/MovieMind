@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080d18">
+    <meta name="description" content="Gerencie as informações da sua conta MovieMind.">
+
+    <title>Meu perfil | MovieMind</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 28px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(42, 91, 160, 0.18), transparent 35%),
+                radial-gradient(circle at 85% 85%, rgba(35, 64, 112, 0.16), transparent 35%),
+                #080d18;
+            color: #f4f7fc;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .profile-container {
+            width: 100%;
+            max-width: 560px;
+        }
+
+        .profile-card {
+            padding: 38px 36px;
+            border: 1px solid rgba(150, 178, 220, 0.15);
+            border-radius: 20px;
+            background: rgba(15, 23, 39, 0.96);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+        }
+
+        .brand {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .brand img {
+            display: block;
+            width: 205px;
+            max-width: 85%;
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+        .profile-heading {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .profile-eyebrow {
+            display: block;
+            margin-bottom: 10px;
+            color: #72adff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .profile-heading h1 {
+            margin-bottom: 10px;
+            color: #ffffff;
+            font-size: 28px;
+        }
+
+        .profile-heading p {
+            color: #a8b5c9;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .profile-avatar {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(114, 173, 255, 0.35);
+            border-radius: 50%;
+            background: linear-gradient(135deg, #245ca8, #433c9b);
+            color: #ffffff;
+            font-size: 29px;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.2);
+        }
+
+        .profile-section {
+            margin-top: 27px;
+            padding: 22px;
+            border: 1px solid rgba(150, 178, 220, 0.12);
+            border-radius: 14px;
+            background: rgba(8, 17, 32, 0.55);
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            color: #eaf1fb;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #dce5f3;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            outline: none;
+            border: 1px solid #2a3850;
+            border-radius: 10px;
+            background: #0b1424;
+            color: #ffffff;
+            color-scheme: dark;
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #5796ed;
+            box-shadow: 0 0 0 3px rgba(67, 137, 230, 0.15);
+        }
+
+        .form-group input:disabled {
+            border-color: #26344a;
+            background: #101b2c;
+            color: #8293aa;
+            cursor: not-allowed;
+        }
+
+        .field-hint {
+            display: block;
+            margin-top: 7px;
+            color: #7889a2;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .submit-button {
+            width: 100%;
+            min-height: 49px;
+            margin-top: 22px;
+            border: 0;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #347ed8, #2462b7);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: filter 0.2s, transform 0.2s;
+        }
+
+        .submit-button:hover {
+            filter: brightness(1.12);
+            transform: translateY(-1px);
+        }
+
+        .submit-button:disabled {
+            cursor: wait;
+            opacity: 0.65;
+            transform: none;
+        }
+
+        .message {
+            display: none;
+            margin-bottom: 18px;
+            padding: 12px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .message.error {
+            display: block;
+            border: 1px solid rgba(239, 90, 90, 0.3);
+            background: rgba(145, 38, 38, 0.16);
+            color: #ffaaaa;
+        }
+
+        .message.success {
+            display: block;
+            border: 1px solid rgba(70, 190, 130, 0.3);
+            background: rgba(35, 130, 85, 0.15);
+            color: #a5edc4;
+        }
+
+        .profile-footer {
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .profile-footer a {
+            color: #8bbcff;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .profile-footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .loading-state {
+            padding: 25px 0;
+            color: #a8b5c9;
+            font-size: 14px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 480px) {
+            .profile-card {
+                padding: 29px 21px;
+            }
+
+            .profile-heading h1 {
+                font-size: 24px;
+            }
+
+            .profile-section {
+                padding: 18px;
+            }
+
+            .brand img {
+                width: 185px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="profile-container">
+        <section class="profile-card">
+
+            <a class="brand" href="/" aria-label="Voltar para o MovieMind">
+                <img
+                    src="{{ url_for('static', filename='images/moviemind-logo.png') }}"
+                    alt="MovieMind"
+                >
+            </a>
+
+            <div class="profile-heading">
+                <div class="profile-avatar" id="profile-avatar">M</div>
+
+                <span class="profile-eyebrow">SUA CONTA MOVIEMIND</span>
+
+                <h1>Meu perfil</h1>
+
+                <p>
+                    Gerencie as informações que aparecem na sua conta.
+                </p>
+            </div>
+
+            <div id="form-message" class="message" role="alert" aria-live="polite"></div>
+
+            <div id="loading-state" class="loading-state" role="status">
+                Carregando informações da conta...
+            </div>
+
+            <form id="profile-form" hidden>
+
+                <section class="profile-section">
+
+                    <h2 class="section-title">
+                        Informações da conta
+                    </h2>
+
+                    <div class="form-group">
+                        <label for="display-name">Nome de usuário</label>
+
+                        <input
+                            type="text"
+                            id="display-name"
+                            name="display_name"
+                            maxlength="40"
+                            autocomplete="nickname"
+                            placeholder="Como deseja ser chamado?"
+                            required
+                        >
+
+                        <span class="field-hint">
+                            Esse nome será exibido no cabeçalho do MovieMind.
+                            Você pode usar até 40 caracteres.
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail da conta</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            autocomplete="email"
+                            disabled
+                        >
+
+                        <span class="field-hint">
+                            O e-mail é utilizado para acessar sua conta.
+                        </span>
+                    </div>
+
+                </section>
+
+                <button
+                    class="submit-button"
+                    id="submit-button"
+                    type="submit"
+                >
+                    Salvar alterações
+                </button>
+
+            </form>
+
+            <div class="profile-footer">
+                <a href="/">Voltar para o início</a>
+                <a href="/favoritos">Meus favoritos</a>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        (() => {
+            "use strict";
+
+            const API = {
+                ME: "/api/auth/me",
+                CSRF: "/api/auth/csrf",
+                PROFILE: "/api/auth/profile"
+            };
+
+            const form = document.getElementById("profile-form");
+            const message = document.getElementById("form-message");
+            const loadingState = document.getElementById("loading-state");
+
+            const displayNameInput = document.getElementById("display-name");
+            const emailInput = document.getElementById("email");
+
+            const avatar = document.getElementById("profile-avatar");
+            const submitButton = document.getElementById("submit-button");
+
+            let csrfToken = "";
+
+            function showMessage(text, type) {
+                message.textContent = text;
+                message.className = `message ${type}`;
+            }
+
+            function clearMessage() {
+                message.textContent = "";
+                message.className = "message";
+            }
+
+            function updateAvatar(name) {
+                const firstCharacter = (
+                    typeof name === "string" && name.trim()
+                        ? name.trim().charAt(0)
+                        : "M"
+                );
+
+                avatar.textContent = firstCharacter.toLocaleUpperCase("pt-BR");
+            }
+
+            async function readResponse(response) {
+                return response.json().catch(() => ({}));
+            }
+
+            async function refreshCsrfToken() {
+                const response = await fetch(API.CSRF, {
+                    method: "GET",
+                    credentials: "same-origin",
+                    cache: "no-store"
+                });
+
+                const data = await readResponse(response);
+
+                if (!response.ok || typeof data.csrf_token !== "string") {
+                    throw new Error("Não foi possível validar sua sessão. Atualize a página.");
+                }
+
+                csrfToken = data.csrf_token;
+                return csrfToken;
+            }
+
+            async function loadProfile() {
+                try {
+                    const response = await fetch(API.ME, {
+                        method: "GET",
+                        credentials: "same-origin",
+                        cache: "no-store"
+                    });
+
+                    const data = await readResponse(response);
+
+                    if (!response.ok) {
+                        throw new Error(
+                            data.message || "Não foi possível consultar sua conta."
+                        );
+                    }
+
+                    if (!data.authenticated || !data.user) {
+                        window.location.replace("/login");
+                        return;
+                    }
+
+                    csrfToken = (
+                        typeof data.csrf_token === "string"
+                            ? data.csrf_token
+                            : ""
+                    );
+
+                    if (!csrfToken) {
+                        await refreshCsrfToken();
+                    }
+
+                    displayNameInput.value = data.user.display_name || "";
+                    emailInput.value = data.user.email || "";
+
+                    updateAvatar(data.user.display_name);
+
+                    loadingState.hidden = true;
+                    form.hidden = false;
+
+                } catch (error) {
+                    console.error("Erro ao carregar o perfil:", error);
+
+                    loadingState.textContent =
+                        error.message ||
+                        "Não foi possível carregar os dados da sua conta. Atualize a página e tente novamente.";
+                }
+            }
+
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+
+                const displayName = displayNameInput.value.trim();
+
+                if (!displayName) {
+                    showMessage(
+                        "Informe um nome para sua conta.",
+                        "error"
+                    );
+
+                    displayNameInput.focus();
+                    return;
+                }
+
+                if (displayName.length > 40) {
+                    showMessage(
+                        "O nome deve ter no máximo 40 caracteres.",
+                        "error"
+                    );
+
+                    displayNameInput.focus();
+                    return;
+                }
+
+                if (!csrfToken) {
+                    showMessage(
+                        "Sua sessão precisa ser validada. Atualize a página e tente novamente.",
+                        "error"
+                    );
+                    return;
+                }
+
+                submitButton.disabled = true;
+                submitButton.textContent = "Salvando...";
+                clearMessage();
+
+                try {
+                    const response = await fetch(API.PROFILE, {
+                        method: "POST",
+                        credentials: "same-origin",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-Token": csrfToken
+                        },
+                        body: JSON.stringify({
+                            display_name: displayName
+                        })
+                    });
+
+                    const data = await readResponse(response);
+
+                    if (response.status === 401) {
+                        window.location.replace("/login");
+                        return;
+                    }
+
+                    if (response.status === 403) {
+                        await refreshCsrfToken();
+
+                        showMessage(
+                            "Sua sessão foi atualizada. Clique em salvar novamente.",
+                            "error"
+                        );
+                        return;
+                    }
+
+                    if (!response.ok || !data.success || !data.user) {
+                        throw new Error(
+                            data.message ||
+                            "Não foi possível salvar as alterações."
+                        );
+                    }
+
+                    displayNameInput.value = data.user.display_name || "";
+                    updateAvatar(data.user.display_name);
+
+                    window.dispatchEvent(
+                        new CustomEvent("moviemind:auth-changed", {
+                            detail: {
+                                user: data.user
+                            }
+                        })
+                    );
+
+                    showMessage(
+                        data.message || "Perfil atualizado com sucesso.",
+                        "success"
+                    );
+
+                } catch (error) {
+                    console.error("Erro ao atualizar o perfil:", error);
+
+                    showMessage(
+                        error.message ||
+                        "Ocorreu um erro ao atualizar seu perfil.",
+                        "error"
+                    );
+
+                } finally {
+                    submitButton.disabled = false;
+                    submitButton.textContent = "Salvar alterações";
+                }
+            });
+
+            loadProfile();
+
+        })();
+    </script>
+
+</body>
+</html>
