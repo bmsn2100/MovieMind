@@ -3050,3 +3050,177 @@
         scroll-behavior: auto !important;
     }
 }
+/* ==========================================
+   MOVIEMIND — RECOMENDAÇÕES MOBILE
+   Preserva a composição horizontal
+========================================== */
+
+@media (max-width: 800px) {
+
+    .recommendation-main .recommendation-hero {
+        width: calc(100% - 30px) !important;
+
+        min-height: auto !important;
+
+        grid-template-columns:
+            minmax(0, 1.1fr)
+            minmax(0, 0.9fr) !important;
+
+        align-items: center !important;
+        text-align: left !important;
+
+        padding: 25px 20px !important;
+        gap: 12px !important;
+    }
+
+    .recommendation-main .recommendation-hero .hero-content {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    .recommendation-main .recommendation-hero .hero-content h1 {
+        font-size: clamp(22px, 5vw, 38px) !important;
+        line-height: 1.15 !important;
+        letter-spacing: -0.8px !important;
+    }
+
+    .recommendation-main .recommendation-hero .hero-content > p {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+
+        font-size: 12px !important;
+        line-height: 1.6 !important;
+    }
+
+    .recommendation-main .recommendation-hero .hero-visual {
+        width: 100% !important;
+        min-width: 0 !important;
+
+        height: auto !important;
+        aspect-ratio: 1 / 1;
+
+        align-self: center !important;
+    }
+
+    .recommendation-main .recommendation-hero .hero-visual-caption {
+        right: 9px !important;
+        bottom: 10px !important;
+        left: 10px !important;
+    }
+
+    .recommendation-main .hero-visual-caption span {
+        font-size: 8px !important;
+        letter-spacing: 1px !important;
+    }
+
+    .recommendation-main .hero-visual-caption h3 {
+        font-size: clamp(12px, 3vw, 19px) !important;
+    }
+
+    .recommendation-main .start-recommendation-btn {
+        min-height: 39px !important;
+        padding: 0 9px !important;
+        gap: 5px !important;
+        font-size: 10px !important;
+    }
+
+    .recommendation-main .hero-note {
+        font-size: 9px !important;
+        line-height: 1.5 !important;
+    }
+
+    /* Cards de recomendações */
+
+    .recommendation-main .recommendation-movies-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+
+        gap: 13px !important;
+    }
+
+    .recommendation-main .recommendation-movie-card {
+        min-width: 0 !important;
+    }
+
+    .recommendation-main .recommendation-poster-container {
+        width: 100% !important;
+        aspect-ratio: 2 / 3 !important;
+    }
+
+    .recommendation-main .recommendation-movie-poster {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    .recommendation-main .recommendation-movie-info {
+        min-width: 0 !important;
+        padding: 10px !important;
+    }
+
+    .recommendation-main .recommendation-movie-title {
+        font-size: 12px !important;
+        line-height: 1.35 !important;
+    }
+
+    .recommendation-main .recommendation-movie-overview {
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+}
+
+
+/* ==========================================
+   CELULARES PEQUENOS
+========================================== */
+
+@media (max-width: 420px) {
+
+    .recommendation-main .recommendation-hero {
+        padding: 19px 12px !important;
+        gap: 7px !important;
+    }
+
+    .recommendation-main .recommendation-hero .hero-content h1 {
+        font-size: 22px !important;
+    }
+
+    .recommendation-main .recommendation-hero .hero-content > p {
+        font-size: 10px !important;
+    }
+
+    .recommendation-main .recommendation-hero .hero-visual {
+        aspect-ratio: 1 / 1 !important;
+    }
+
+    .recommendation-main .section-tag {
+        font-size: 8px !important;
+        letter-spacing: 0.8px !important;
+    }
+
+    .recommendation-main .start-recommendation-btn {
+        font-size: 9px !important;
+        padding: 0 7px !important;
+    }
+
+    .recommendation-main .recommendation-movies-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+
+        gap: 10px !important;
+    }
+
+    .recommendation-main .recommendation-movie-info {
+        padding: 8px !important;
+    }
+
+    .recommendation-main .recommendation-movie-title {
+        font-size: 11px !important;
+    }
+
+    .recommendation-main .recommendation-movie-overview {
+        font-size: 9px !important;
+    }
+}

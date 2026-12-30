@@ -4700,3 +4700,748 @@ iframe {
         transition-duration: 0.01ms !important;
     }
 }
+
+@media (max-width: 800px) {
+    header {
+        flex-direction: column;
+    }
+}
+/* ==========================================
+   MOVIEMIND — LAYOUT HORIZONTAL MOBILE
+   Cabeçalho, banners e pôsteres
+========================================== */
+
+/* ==========================================
+   CABEÇALHO: LOGO | NAVEGAÇÃO | CONTA
+========================================== */
+
+@media (max-width: 800px) {
+
+    body:not(.credits-page) header,
+    body.credits-page header {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 56px !important;
+        padding: 5px 8px !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 6px !important;
+
+        overflow: visible !important;
+    }
+
+    /* LOGO */
+
+    body:not(.credits-page) header > .logo,
+    body.credits-page header > .logo-container {
+        width: 48px !important;
+        height: 46px !important;
+        min-width: 48px !important;
+
+        flex: 0 0 48px !important;
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        overflow: hidden !important;
+    }
+
+    body:not(.credits-page) header > .logo img,
+    body.credits-page header > .logo-container .logo-image {
+        width: 48px !important;
+        height: 44px !important;
+
+        min-width: 0 !important;
+        min-height: 0 !important;
+
+        max-width: 100% !important;
+        max-height: 100% !important;
+
+        display: block !important;
+        object-fit: contain !important;
+    }
+
+    /* NAVEGAÇÃO CENTRAL */
+
+    header > nav {
+        width: 0 !important;
+        min-width: 0 !important;
+        max-width: none !important;
+
+        flex: 1 1 0% !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        gap: 2px !important;
+
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+
+        white-space: nowrap !important;
+
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+    }
+
+    header > nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    header > nav a {
+        flex: 0 0 auto !important;
+
+        padding: 7px 6px !important;
+
+        font-size: 9.5px !important;
+        line-height: 1.2 !important;
+
+        white-space: nowrap !important;
+        scroll-snap-align: start;
+    }
+
+    header > nav a.active::after {
+        left: 6px !important;
+        right: 6px !important;
+    }
+
+    /* CONTA À DIREITA */
+
+    .header-account {
+        width: auto !important;
+        max-width: none !important;
+
+        flex: 0 0 auto !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        align-items: center !important;
+        justify-content: flex-end !important;
+
+        gap: 3px !important;
+        margin: 0 !important;
+    }
+
+    .header-account .account-link,
+    .header-account .account-user,
+    .header-account .account-logout {
+        min-height: 30px !important;
+        height: 30px !important;
+
+        padding: 0 5px !important;
+
+        font-size: 9px !important;
+        line-height: 1 !important;
+
+        border-radius: 7px !important;
+        white-space: nowrap !important;
+    }
+
+    .header-account .account-user {
+        max-width: 75px !important;
+    }
+}
+
+
+/* ==========================================
+   BANNER PRINCIPAL — INÍCIO
+========================================== */
+
+@media (max-width: 800px) {
+
+    .hero {
+        min-height: auto !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+
+        align-items: center !important;
+        justify-content: space-between !important;
+
+        gap: 12px !important;
+
+        padding: 25px 20px !important;
+    }
+
+    .hero-content {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+    }
+
+    .hero-decoration {
+        width: clamp(115px, 25vw, 190px) !important;
+        min-width: 0 !important;
+
+        height: auto !important;
+        aspect-ratio: 1 / 1;
+
+        flex: 0 0 clamp(115px, 25vw, 190px) !important;
+
+        margin: 0 !important;
+        transform: none !important;
+    }
+
+    .hero h1 {
+        font-size: clamp(26px, 5vw, 43px) !important;
+        letter-spacing: -1px !important;
+        line-height: 1.12 !important;
+    }
+
+    .hero p {
+        font-size: 13px !important;
+        line-height: 1.65 !important;
+    }
+
+    .hero-caption {
+        min-width: 0 !important;
+        white-space: normal !important;
+    }
+
+    .cinema-orbit.orbit-one {
+        width: 105px;
+        height: 105px;
+    }
+
+    .cinema-orbit.orbit-two {
+        width: 125px;
+        height: 125px;
+    }
+
+    .cinema-mark {
+        width: 65px;
+    }
+
+    .clapper {
+        height: 14px;
+    }
+
+    .clapper-body {
+        height: 53px;
+    }
+
+    .play-symbol {
+        border-top-width: 9px;
+        border-bottom-width: 9px;
+        border-left-width: 14px;
+    }
+
+    .hero-decoration .cinema-caption {
+        top: calc(50% + 48px);
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+}
+
+
+/* ==========================================
+   BANNER FINAL — DESCOBERTA
+========================================== */
+
+@media (max-width: 800px) {
+
+    .discovery-section {
+        min-height: auto !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+
+        align-items: center !important;
+        justify-content: space-between !important;
+
+        gap: 14px !important;
+        padding: 28px 20px !important;
+    }
+
+    .discovery-content {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+    }
+
+    .discovery-content h2 {
+        font-size: clamp(21px, 4vw, 30px) !important;
+    }
+
+    .discovery-content p {
+        font-size: 12px !important;
+        line-height: 1.6 !important;
+    }
+
+    .discovery-image {
+        width: 35% !important;
+        max-width: 35% !important;
+        min-width: 0 !important;
+
+        height: auto !important;
+        aspect-ratio: 4 / 3;
+
+        flex: 0 0 35% !important;
+    }
+}
+
+
+/* ==========================================
+   BANNER DO CATÁLOGO
+========================================== */
+
+@media (max-width: 800px) {
+
+    .catalog-showcase {
+        min-height: auto !important;
+
+        grid-template-columns:
+            minmax(0, 1.2fr)
+            minmax(0, 0.8fr) !important;
+
+        align-items: center !important;
+
+        gap: 8px !important;
+        padding: 28px 18px !important;
+    }
+
+    .showcase-content {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    .showcase-content h1 {
+        font-size: clamp(23px, 5vw, 40px) !important;
+        letter-spacing: -1px !important;
+    }
+
+    .showcase-content p {
+        font-size: 12px !important;
+        line-height: 1.6 !important;
+    }
+
+    .showcase-gallery {
+        width: 100% !important;
+        min-width: 0 !important;
+
+        height: 210px !important;
+        max-width: 100% !important;
+
+        margin: 0 !important;
+    }
+
+    .showcase-poster {
+        width: 65px !important;
+        height: 100px !important;
+    }
+
+    .poster-main {
+        width: 78px !important;
+        height: 120px !important;
+    }
+}
+
+
+/* ==========================================
+   BANNER DE FAVORITOS
+========================================== */
+
+@media (max-width: 800px) {
+
+    .favorites-hero {
+        min-height: auto !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+
+        align-items: center !important;
+        justify-content: space-between !important;
+
+        gap: 10px !important;
+        padding: 25px 20px !important;
+    }
+
+    .favorites-hero-content {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+    }
+
+    .favorites-hero h1 {
+        font-size: clamp(23px, 5vw, 39px) !important;
+        line-height: 1.15 !important;
+    }
+
+    .favorites-hero-content > p {
+        font-size: 12px !important;
+        line-height: 1.6 !important;
+    }
+
+    .favorites-hero-details {
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        gap: 7px !important;
+        font-size: 9px !important;
+    }
+
+    .favorites-detail-divider {
+        display: block !important;
+    }
+
+    .favorites-hero-decoration {
+        width: clamp(90px, 23vw, 170px) !important;
+        min-width: 0 !important;
+
+        height: auto !important;
+        aspect-ratio: 1 / 1;
+
+        flex: 0 0 clamp(90px, 23vw, 170px) !important;
+
+        margin: 0 !important;
+        transform: scale(0.75) !important;
+    }
+}
+
+
+/* ==========================================
+   BANNER DE CRÉDITOS
+========================================== */
+
+@media (max-width: 800px) {
+
+    .credits-page .credits-hero {
+        display: grid !important;
+
+        grid-template-columns:
+            minmax(0, 1.1fr)
+            minmax(0, 0.9fr) !important;
+
+        align-items: center !important;
+
+        gap: 12px !important;
+        padding: 28px 20px !important;
+    }
+
+    .credits-page .credits-hero-content {
+        min-width: 0 !important;
+    }
+
+    .credits-page .credits-hero h1 {
+        font-size: clamp(24px, 5vw, 40px) !important;
+    }
+
+    .credits-page .credits-hero p {
+        font-size: 12px !important;
+    }
+
+    .credits-page .credits-hero-image {
+        width: 100% !important;
+        height: auto !important;
+
+        aspect-ratio: 4 / 3;
+        min-width: 0 !important;
+    }
+}
+
+
+/* ==========================================
+   DIMENSÕES DOS FILMES
+   Pôsteres proporcionais e grade uniforme
+========================================== */
+
+@media (max-width: 800px) {
+
+    .movie-grid,
+    .favorites-collection .movie-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+
+        align-items: start !important;
+        gap: 14px !important;
+    }
+
+    .movie-card {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .movie-poster-container {
+        width: 100% !important;
+        aspect-ratio: 2 / 3 !important;
+
+        overflow: hidden !important;
+    }
+
+    .movie-poster-container .movie-poster {
+        width: 100% !important;
+        height: 100% !important;
+
+        aspect-ratio: auto !important;
+        object-fit: cover !important;
+    }
+
+    .movie-grid > .movie-card > .movie-poster {
+        width: 100% !important;
+        height: auto !important;
+
+        aspect-ratio: 2 / 3 !important;
+        object-fit: cover !important;
+    }
+
+    .movie-info {
+        min-width: 0 !important;
+        padding: 11px !important;
+    }
+
+    .movie-info h3 {
+        font-size: 13px !important;
+        line-height: 1.35 !important;
+        overflow-wrap: anywhere;
+    }
+
+    .movie-year,
+    .movie-rating,
+    .movie-genres {
+        font-size: 11px !important;
+    }
+
+    .favorite-btn {
+        width: 37px;
+        height: 37px;
+        font-size: 22px;
+    }
+}
+
+
+/* ==========================================
+   AJUSTES PARA CELULARES PEQUENOS
+========================================== */
+
+@media (max-width: 420px) {
+
+    /* Cabeçalho */
+
+    body:not(.credits-page) header,
+    body.credits-page header {
+        min-height: 51px !important;
+        padding: 4px 6px !important;
+        gap: 4px !important;
+    }
+
+    body:not(.credits-page) header > .logo,
+    body.credits-page header > .logo-container {
+        width: 42px !important;
+        height: 42px !important;
+        min-width: 42px !important;
+        flex-basis: 42px !important;
+    }
+
+    body:not(.credits-page) header > .logo img,
+    body.credits-page header > .logo-container .logo-image {
+        width: 42px !important;
+        height: 40px !important;
+    }
+
+    header > nav a {
+        padding: 7px 4px !important;
+        font-size: 8.5px !important;
+    }
+
+    .header-account {
+        gap: 2px !important;
+    }
+
+    .header-account .account-link,
+    .header-account .account-user,
+    .header-account .account-logout {
+        min-height: 28px !important;
+        height: 28px !important;
+        padding: 0 4px !important;
+        font-size: 8px !important;
+    }
+
+    /* Banners */
+
+    .hero {
+        padding: 19px 12px !important;
+        gap: 7px !important;
+    }
+
+    .hero-content {
+        flex: 1 1 0% !important;
+    }
+
+    .hero h1 {
+        font-size: clamp(21px, 6vw, 27px) !important;
+    }
+
+    .hero-tag {
+        font-size: 8px !important;
+        letter-spacing: 1px !important;
+        gap: 5px !important;
+    }
+
+    .hero p {
+        font-size: 10.5px !important;
+        line-height: 1.55 !important;
+    }
+
+    .hero-decoration {
+        flex-basis: 88px !important;
+        width: 88px !important;
+        height: 110px !important;
+    }
+
+    .hero-actions {
+        gap: 8px !important;
+    }
+
+    .hero-actions .btn {
+        padding: 10px 9px !important;
+        gap: 6px !important;
+        font-size: 10px !important;
+    }
+
+    .hero-caption {
+        font-size: 9px !important;
+    }
+
+    .discovery-section {
+        padding: 19px 12px !important;
+        gap: 8px !important;
+    }
+
+    .discovery-content h2 {
+        font-size: 19px !important;
+    }
+
+    .discovery-content p {
+        font-size: 10px !important;
+    }
+
+    .discovery-content .btn {
+        padding: 10px 8px !important;
+        font-size: 9px !important;
+        gap: 5px !important;
+    }
+
+    .discovery-image {
+        flex-basis: 33% !important;
+        width: 33% !important;
+        max-width: 33% !important;
+    }
+
+    .catalog-showcase {
+        grid-template-columns:
+            minmax(0, 1.2fr)
+            minmax(0, 0.8fr) !important;
+
+        padding: 21px 12px !important;
+        gap: 5px !important;
+    }
+
+    .showcase-content h1 {
+        font-size: 22px !important;
+    }
+
+    .showcase-content p {
+        font-size: 10px !important;
+    }
+
+    .showcase-gallery {
+        height: 145px !important;
+    }
+
+    .showcase-poster {
+        width: 43px !important;
+        height: 66px !important;
+    }
+
+    .poster-main {
+        width: 53px !important;
+        height: 82px !important;
+    }
+
+    .showcase-gallery-caption {
+        font-size: 7px !important;
+    }
+
+    .favorites-hero {
+        padding: 19px 12px !important;
+        gap: 6px !important;
+    }
+
+    .favorites-hero h1 {
+        font-size: 22px !important;
+    }
+
+    .favorites-hero-content > p {
+        font-size: 10px !important;
+    }
+
+    .favorites-hero-decoration {
+        flex-basis: 88px !important;
+        width: 88px !important;
+        height: 100px !important;
+    }
+
+    .favorites-hero-details {
+        font-size: 8px !important;
+    }
+
+    .credits-page .credits-hero {
+        grid-template-columns:
+            minmax(0, 1.1fr)
+            minmax(0, 0.9fr) !important;
+
+        padding: 20px 12px !important;
+        gap: 7px !important;
+    }
+
+    .credits-page .credits-hero h1 {
+        font-size: 23px !important;
+    }
+
+    .credits-page .credits-hero p {
+        font-size: 10px !important;
+    }
+
+    .credits-page .credits-hero-image {
+        aspect-ratio: 1 / 1;
+    }
+
+    /* Filmes */
+
+    .movie-grid,
+    .favorites-collection .movie-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+
+        gap: 10px !important;
+    }
+
+    .movie-info {
+        padding: 8px !important;
+    }
+
+    .movie-info h3 {
+        font-size: 11px !important;
+    }
+
+    .movie-year,
+    .movie-rating,
+    .movie-genres {
+        font-size: 9px !important;
+    }
+
+    .favorite-btn {
+        top: 6px;
+        right: 6px;
+        width: 32px;
+        height: 32px;
+        font-size: 19px;
+    }
+}
