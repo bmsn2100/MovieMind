@@ -41,9 +41,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-wrap: wrap;
             gap: 9px;
             margin-left: 12px;
             flex-shrink: 0;
+            max-width: 100%;
+            box-sizing: border-box;
         }
 
         .account-link {
@@ -58,7 +61,12 @@
             font-size: 12px;
             font-weight: 700;
             text-decoration: none;
-            transition: 0.2s ease;
+            white-space: nowrap;
+            transition:
+                border-color 0.2s ease,
+                background 0.2s ease,
+                color 0.2s ease;
+            box-sizing: border-box;
         }
 
         .account-link:hover {
@@ -69,13 +77,18 @@
         .account-link-primary {
             border-color: transparent;
             background: linear-gradient(110deg, #2563eb, #4f46e5);
-            color: #fff;
+            color: #ffffff;
         }
 
         .account-link-primary:hover {
             background: linear-gradient(110deg, #3b82f6, #6366f1);
-            color: #fff;
+            color: #ffffff;
         }
+
+
+        /* ==========================================
+           USUÁRIO AUTENTICADO
+        ========================================== */
 
         .account-user {
             min-height: 38px;
@@ -96,7 +109,11 @@
             text-overflow: ellipsis;
             white-space: nowrap;
             cursor: pointer;
-            transition: 0.2s ease;
+            transition:
+                border-color 0.2s ease,
+                background 0.2s ease,
+                color 0.2s ease;
+            box-sizing: border-box;
         }
 
         .account-user:hover {
@@ -110,6 +127,11 @@
             outline-offset: 3px;
         }
 
+
+        /* ==========================================
+           BOTÃO SAIR
+        ========================================== */
+
         .account-logout {
             min-height: 37px;
             padding: 0 13px;
@@ -120,8 +142,13 @@
             font-family: inherit;
             font-size: 12px;
             font-weight: 700;
+            white-space: nowrap;
             cursor: pointer;
-            transition: 0.2s ease;
+            transition:
+                border-color 0.2s ease,
+                background 0.2s ease,
+                color 0.2s ease;
+            box-sizing: border-box;
         }
 
         .account-logout:hover {
@@ -129,12 +156,23 @@
             background: rgba(127, 29, 29, 0.25);
         }
 
+        .account-logout:focus-visible {
+            outline: 2px solid #f87171;
+            outline-offset: 3px;
+        }
+
         .account-logout:disabled {
             opacity: 0.6;
             cursor: wait;
         }
 
+
+        /* ==========================================
+           TABLETS
+        ========================================== */
+
         @media (max-width: 900px) {
+
             .header-account {
                 gap: 6px;
                 margin-left: 5px;
@@ -160,11 +198,84 @@
             }
         }
 
+
+        /* ==========================================
+           CELULARES
+        ========================================== */
+
         @media (max-width: 520px) {
+
             .header-account {
                 width: 100%;
+                max-width: 100%;
                 justify-content: center;
+                flex-wrap: wrap;
+                gap: 8px;
                 margin: 10px 0 0;
+            }
+
+            .account-link {
+                min-height: 36px;
+                padding: 0 13px;
+                font-size: 11px;
+            }
+
+            .account-user {
+                min-height: 36px;
+                max-width: min(170px, 55vw);
+                padding: 0 11px;
+                font-size: 11px;
+            }
+
+            .account-logout {
+                min-height: 36px;
+                padding: 0 12px;
+                font-size: 11px;
+            }
+        }
+
+
+        /* ==========================================
+           CELULARES PEQUENOS
+        ========================================== */
+
+        @media (max-width: 380px) {
+
+            .header-account {
+                gap: 7px;
+            }
+
+            .account-link {
+                min-height: 34px;
+                padding: 0 10px;
+                font-size: 10px;
+            }
+
+            .account-user {
+                min-height: 34px;
+                max-width: 145px;
+                padding: 0 9px;
+                font-size: 10px;
+            }
+
+            .account-logout {
+                min-height: 34px;
+                padding: 0 10px;
+                font-size: 10px;
+            }
+        }
+
+
+        /* ==========================================
+           ACESSIBILIDADE
+        ========================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .account-link,
+            .account-user,
+            .account-logout {
+                transition: none;
             }
         }
     </style>
@@ -172,26 +283,54 @@
 
 <body>
 
-    <!-- =====================================
+    <!-- ==========================================
          CABEÇALHO
-    ====================================== -->
+    =========================================== -->
 
     <header>
 
-        <a href="/" class="logo">
+        <a
+            href="/"
+            class="logo"
+            aria-label="MovieMind - Página inicial"
+        >
+
             <img
                 src="{{ url_for('static', filename='images/moviemind-logo.png') }}"
                 alt="MovieMind"
             >
+
         </a>
 
-        <nav>
-            <a href="/">Início</a>
-            <a href="/catalogo">Catálogo</a>
-            <a href="/favoritos" class="active">Favoritos</a>
-            <a href="/recomendacoes">Recomendações</a>
-            <a href="/creditos">Créditos</a>
+
+        <nav aria-label="Navegação principal">
+
+            <a href="/">
+                Início
+            </a>
+
+            <a href="/catalogo">
+                Catálogo
+            </a>
+
+            <a
+                href="/favoritos"
+                class="active"
+                aria-current="page"
+            >
+                Favoritos
+            </a>
+
+            <a href="/recomendacoes">
+                Recomendações
+            </a>
+
+            <a href="/creditos">
+                Créditos
+            </a>
+
         </nav>
+
 
         <!-- ACESSO À CONTA -->
 
@@ -200,7 +339,9 @@
             id="header-account"
             aria-live="polite"
             aria-busy="true"
+            aria-label="Acesso à conta"
         >
+
             <a href="/login" class="account-link">
                 Entrar
             </a>
@@ -211,55 +352,86 @@
             >
                 Criar conta
             </a>
+
         </div>
 
     </header>
 
 
-    <!-- =====================================
+
+    <!-- ==========================================
          CONTEÚDO PRINCIPAL
-    ====================================== -->
+    =========================================== -->
 
     <main class="favorites-page">
 
-        <!-- DESTAQUE DA COLEÇÃO -->
 
-        <section class="favorites-hero">
+        <!-- ======================================
+             DESTAQUE DA COLEÇÃO
+        ======================================= -->
+
+        <section
+            class="favorites-hero"
+            aria-labelledby="favorites-hero-title"
+        >
 
             <div class="favorites-hero-content">
 
                 <span class="favorites-eyebrow">
+
                     <i class="fa-solid fa-bookmark"></i>
+
                     SUA COLEÇÃO PESSOAL
+
                 </span>
 
-                <h1>
+
+                <h1 id="favorites-hero-title">
+
                     Histórias que
+
                     <span>merecem ser lembradas.</span>
+
                 </h1>
+
 
                 <p>
                     Reúna os filmes que conquistaram você.
                     Sua coleção particular de grandes histórias começa aqui.
                 </p>
 
+
                 <div class="favorites-hero-details">
 
                     <span>
+
                         <i class="fa-regular fa-heart"></i>
+
                         Seus filmes favoritos
+
                     </span>
 
-                    <span class="favorites-detail-divider"></span>
+
+                    <span
+                        class="favorites-detail-divider"
+                        aria-hidden="true"
+                    ></span>
+
 
                     <span>
+
                         <i class="fa-solid fa-clapperboard"></i>
+
                         Seu universo cinematográfico
+
                     </span>
 
                 </div>
 
             </div>
+
+
+            <!-- ELEMENTO DECORATIVO -->
 
             <div
                 class="favorites-hero-decoration"
@@ -269,10 +441,14 @@
                 <div class="favorites-glow"></div>
 
                 <div class="favorites-orbit favorites-orbit-one"></div>
+
                 <div class="favorites-orbit favorites-orbit-two"></div>
 
+
                 <div class="favorites-heart-symbol">
+
                     <i class="fa-solid fa-heart"></i>
+
                 </div>
 
             </div>
@@ -280,43 +456,69 @@
         </section>
 
 
-        <!-- =====================================
-             CONTEÚDO DA COLEÇÃO
-        ====================================== -->
 
-        <section class="favorites-collection">
+        <!-- ======================================
+             CONTEÚDO DA COLEÇÃO
+        ======================================= -->
+
+        <section
+            class="favorites-collection"
+            aria-labelledby="favorites-collection-title"
+        >
 
             <div class="favorites-section-heading">
 
                 <div>
+
                     <span class="favorites-section-label">
                         SUA SELEÇÃO
                     </span>
 
-                    <h2>
+
+                    <h2 id="favorites-collection-title">
+
                         Minha <span>coleção.</span>
+
                     </h2>
+
 
                     <p>
                         Os filmes que você escolheu guardar.
                     </p>
+
                 </div>
+
+
+                <!-- CONTROLES DA COLEÇÃO -->
 
                 <div class="favorites-header">
 
                     <div class="favorites-counter">
+
                         <i class="fa-solid fa-heart"></i>
-                        <span id="favorites-count">0 filmes salvos</span>
+
+                        <span
+                            id="favorites-count"
+                            aria-live="polite"
+                        >
+                            0 filmes salvos
+                        </span>
+
                     </div>
+
 
                     <button
                         id="clear-favorites"
                         class="clear-favorites-btn"
                         type="button"
                         hidden
+                        aria-label="Limpar todos os filmes favoritos"
                     >
+
                         <i class="fa-regular fa-trash-can"></i>
+
                         Limpar favoritos
+
                     </button>
 
                 </div>
@@ -324,16 +526,23 @@
             </div>
 
 
-            <!-- FILMES FAVORITOS -->
+
+            <!-- ==================================
+                 FILMES FAVORITOS
+            =================================== -->
 
             <div
                 id="favorites-grid"
                 class="movie-grid"
                 aria-live="polite"
+                aria-label="Lista de filmes favoritos"
             ></div>
 
 
-            <!-- ESTADO VAZIO -->
+
+            <!-- ==================================
+                 ESTADO VAZIO
+            =================================== -->
 
             <div
                 id="empty-favorites"
@@ -344,31 +553,47 @@
                 <div class="empty-favorites-visual">
 
                     <div class="empty-favorites-circle">
+
                         <i class="fa-regular fa-heart"></i>
+
                     </div>
 
-                    <span class="empty-decoration empty-decoration-one"></span>
-                    <span class="empty-decoration empty-decoration-two"></span>
+
+                    <span
+                        class="empty-decoration empty-decoration-one"
+                    ></span>
+
+                    <span
+                        class="empty-decoration empty-decoration-two"
+                    ></span>
 
                 </div>
+
 
                 <span class="empty-favorites-label">
                     SUA COLEÇÃO COMEÇA AQUI
                 </span>
 
+
                 <h2>
                     Ainda não há histórias por aqui.
                 </h2>
+
 
                 <p>
                     Explore o catálogo, descubra novos filmes e salve
                     aqueles que merecem um lugar especial na sua coleção.
                 </p>
 
+
                 <a href="/catalogo" class="btn btn-primary">
+
                     <i class="fa-solid fa-compass"></i>
+
                     Explorar catálogo
+
                     <span class="btn-arrow">→</span>
+
                 </a>
 
             </div>
@@ -378,13 +603,15 @@
     </main>
 
 
-    <!-- =====================================
+
+    <!-- ==========================================
          RODAPÉ
-    ====================================== -->
+    =========================================== -->
 
     <footer class="site-footer">
 
         <div class="footer-content">
+
 
             <div class="footer-brand">
 
@@ -392,7 +619,11 @@
                     MovieMind<span class="footer-dot">.</span>
                 </strong>
 
-                <p>Seu universo cinematográfico.</p>
+
+                <p>
+                    Seu universo cinematográfico.
+                </p>
+
 
                 <p>
                     Conectando pessoas a histórias que merecem ser descobertas.
@@ -400,11 +631,13 @@
 
             </div>
 
+
             <div class="footer-bottom">
 
                 <p>
                     © 2026 MovieMind. Todos os direitos reservados.
                 </p>
+
 
                 <p>
                     Feito para quem ama descobrir novos filmes.
@@ -417,33 +650,47 @@
     </footer>
 
 
-    <!-- =====================================
+
+    <!-- ==========================================
          SISTEMA DE FAVORITOS
-    ====================================== -->
+    =========================================== -->
 
     <script src="{{ url_for('static', filename='js/favoritos.js') }}"></script>
 
 
-    <!-- =====================================
+
+    <!-- ==========================================
          GERENCIAMENTO DA CONTA
-    ====================================== -->
+    =========================================== -->
 
     <script>
     (() => {
         "use strict";
 
+
+        // =====================================
+        // ENDPOINTS DA AUTENTICAÇÃO
+        // =====================================
+
         const ACCOUNT_API = {
+            ME: "/api/auth/me",
             CSRF: "/api/auth/csrf",
             LOGOUT: "/api/auth/logout"
         };
 
-        const accountContainer = document.getElementById("header-account");
+
+        const accountContainer = document.getElementById(
+            "header-account"
+        );
+
 
         if (!accountContainer) {
             return;
         }
 
+
         let csrfToken = "";
+
 
 
         // =====================================
@@ -451,7 +698,9 @@
         // =====================================
 
         function renderGuest() {
+
             accountContainer.replaceChildren();
+
 
             const loginLink = document.createElement("a");
 
@@ -459,19 +708,27 @@
             loginLink.className = "account-link";
             loginLink.textContent = "Entrar";
 
+
             const registerLink = document.createElement("a");
 
             registerLink.href = "/cadastro";
             registerLink.className = "account-link account-link-primary";
             registerLink.textContent = "Criar conta";
 
+
             accountContainer.append(
                 loginLink,
                 registerLink
             );
 
-            accountContainer.setAttribute("aria-busy", "false");
+
+            accountContainer.setAttribute(
+                "aria-busy",
+                "false"
+            );
+
         }
+
 
 
         // =====================================
@@ -479,15 +736,23 @@
         // =====================================
 
         function renderUser(user) {
+
             if (
                 !user ||
                 typeof user.display_name !== "string"
             ) {
+
                 renderGuest();
+
                 return;
+
             }
 
+
             accountContainer.replaceChildren();
+
+
+            // Nome do usuário com acesso ao perfil.
 
             const profileLink = document.createElement("a");
 
@@ -501,43 +766,34 @@
                 `Ver e editar o perfil de ${user.display_name}`
             );
 
+
+            // Botão para encerrar a sessão.
+
             const logoutButton = document.createElement("button");
 
             logoutButton.type = "button";
             logoutButton.className = "account-logout";
             logoutButton.textContent = "Sair";
 
-            logoutButton.addEventListener("click", logout);
+            logoutButton.addEventListener(
+                "click",
+                logout
+            );
+
 
             accountContainer.append(
                 profileLink,
                 logoutButton
             );
 
-            accountContainer.setAttribute("aria-busy", "false");
+
+            accountContainer.setAttribute(
+                "aria-busy",
+                "false"
+            );
+
         }
 
-
-        // =====================================
-        // RECEBER ESTADO DA CONTA
-        // =====================================
-
-        window.addEventListener(
-            "moviemind:account-state",
-            event => {
-
-                // Recebe também o token CSRF da mesma consulta.
-                csrfToken = event.detail?.csrfToken || "";
-
-                const user = event.detail?.user;
-
-                if (user) {
-                    renderUser(user);
-                } else {
-                    renderGuest();
-                }
-            }
-        );
 
 
         // =====================================
@@ -545,32 +801,109 @@
         // =====================================
 
         async function loadCsrfToken() {
+
             try {
+
                 const response = await fetch(ACCOUNT_API.CSRF, {
+
                     method: "GET",
+
                     credentials: "same-origin",
+
                     cache: "no-store"
+
                 });
+
 
                 if (!response.ok) {
                     return false;
                 }
 
+
                 const data = await response.json();
 
                 csrfToken = data.csrf_token || "";
 
+
                 return Boolean(csrfToken);
 
             } catch (error) {
+
                 console.error(
                     "Erro ao recuperar token de segurança:",
                     error
                 );
 
+
                 return false;
+
             }
+
         }
+
+
+
+        // =====================================
+        // VERIFICAR AUTENTICAÇÃO
+        // =====================================
+
+        async function checkAccount() {
+
+            try {
+
+                const response = await fetch(ACCOUNT_API.ME, {
+
+                    method: "GET",
+
+                    credentials: "same-origin",
+
+                    cache: "no-store"
+
+                });
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Não foi possível verificar a conta."
+                    );
+
+                }
+
+
+                const data = await response.json();
+
+                csrfToken = data.csrf_token || "";
+
+
+                if (
+                    data.authenticated &&
+                    data.user &&
+                    typeof data.user.display_name === "string"
+                ) {
+
+                    renderUser(data.user);
+
+                } else {
+
+                    renderGuest();
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Erro ao verificar a conta:",
+                    error
+                );
+
+
+                renderGuest();
+
+            }
+
+        }
+
 
 
         // =====================================
@@ -578,63 +911,117 @@
         // =====================================
 
         async function logout(event) {
+
             const button = event.currentTarget;
+
 
             button.disabled = true;
             button.textContent = "Saindo...";
 
+
             try {
+
+                // Recuperar o token caso ainda não esteja disponível.
+
                 if (!csrfToken) {
+
                     const tokenLoaded = await loadCsrfToken();
 
+
                     if (!tokenLoaded) {
+
                         throw new Error(
                             "Não foi possível validar a sessão."
                         );
+
                     }
+
                 }
 
+
+
+                // Solicitar encerramento da sessão.
+
                 const response = await fetch(ACCOUNT_API.LOGOUT, {
+
                     method: "POST",
+
                     credentials: "same-origin",
 
                     headers: {
                         "X-CSRF-Token": csrfToken
                     }
+
                 });
+
 
                 const data = await response.json();
 
+
                 if (!response.ok || !data.success) {
+
                     if (response.status === 403) {
+
                         csrfToken = "";
+
                     }
+
 
                     throw new Error(
                         data.message ||
                         "Não foi possível sair da conta."
                     );
+
                 }
 
-                // O servidor confirmou o encerramento da sessão.
-                // Redireciona para a página inicial.
+
+
+                // Avisar os demais componentes da aplicação.
+
+                window.dispatchEvent(
+                    new CustomEvent("moviemind:auth-changed", {
+
+                        detail: {
+                            user: null
+                        }
+
+                    })
+                );
+
+
+                // Retornar à página inicial.
+
                 window.location.replace("/");
 
+
             } catch (error) {
+
                 console.error(
                     "Erro ao sair da conta:",
                     error
                 );
 
+
                 button.disabled = false;
                 button.textContent = "Sair";
+
 
                 alert(
                     error.message ||
                     "Não foi possível encerrar sua sessão."
                 );
+
             }
+
         }
+
+
+
+        // =====================================
+        // INICIALIZAÇÃO
+        // =====================================
+
+        checkAccount();
 
     })();
     </script>
