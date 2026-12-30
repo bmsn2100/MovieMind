@@ -58,7 +58,15 @@ app = Flask(__name__)
 INITIAL_RECOMMENDATIONS = 10
 MAX_RECOMMENDATIONS = 50
 MAX_FAVORITES = 100
-
+PREFERENCE_FIELDS = (
+    "genres",
+    "mood",
+    "pacing",
+    "themes",
+    "era",
+    "runtime",
+    "experience"
+)
 VISITOR_COOKIE = "moviemind_visitor"
 VISITOR_COOKIE_MAX_AGE = 365 * 24 * 60 * 60
 
@@ -680,6 +688,8 @@ def replace_user_favorites(user_id, movies):
 # ==========================================
 
 def get_recommendation_catalog():
+    # Primeiro verifica se o catálogo ainda está válido.
+
     with CATALOG_CACHE_LOCK:
         cache_age = time() - CATALOG_CACHE["updated_at"]
 
@@ -687,9 +697,11 @@ def get_recommendation_catalog():
             CATALOG_CACHE["movies"]
             and cache_age < CATALOG_CACHE_TTL
         ):
-            return deepcopy(CATALOG_CACHE["movies"])
+            return CATALOG_CACHE["movies"]
 
+    # Impede atualizações simultâneas do catálogo.
     with CATALOG_REFRESH_LOCK:
+
         with CATALOG_CACHE_LOCK:
             cache_age = time() - CATALOG_CACHE["updated_at"]
 
@@ -697,9 +709,10 @@ def get_recommendation_catalog():
                 CATALOG_CACHE["movies"]
                 and cache_age < CATALOG_CACHE_TTL
             ):
-                return deepcopy(CATALOG_CACHE["movies"])
+                return CATALOG_CACHE["movies"]
 
-            previous_catalog = deepcopy(CATALOG_CACHE["movies"])
+            # Mantém a referência do catálogo anterior.
+            previous_catalog = CATALOG_CACHE["movies"]
 
         try:
             movies = get_diverse_catalog(
@@ -757,22 +770,7 @@ def get_recommendation_catalog():
             CATALOG_CACHE["movies"] = catalog
             CATALOG_CACHE["updated_at"] = time()
 
-            return deepcopy(catalog)
-
-
-# ==========================================
-#          VALIDAÇÃO DAS RESPOSTAS
-# ==========================================
-
-PREFERENCE_FIELDS = (
-    "genres",
-    "mood",
-    "pacing",
-    "themes",
-    "era",
-    "runtime",
-    "experience"
-)
+            return CATALOG_CACHE["movies"]
 
 
 def clean_preferences(data):
