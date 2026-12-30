@@ -1042,6 +1042,8 @@ def build_candidate_similarity(candidates):
 # SELEÇÃO FINAL COM MMR
 # ==========================================
 
+
+
 def select_diverse_movies(
     recommendations,
     limit=10,
@@ -1056,7 +1058,6 @@ def select_diverse_movies(
         reverse=True
     )
 
-    # Limita os candidatos usados na comparação textual.
     candidates = recommendations[:DIVERSITY_POOL_LIMIT]
     selected = []
 
@@ -1068,7 +1069,6 @@ def select_diverse_movies(
     if maximum_score <= 0:
         return []
 
-    # Ajusta a diversidade conforme a pergunta 7.
     relevance_weight, diversity_weight, collection_weight = (
         get_mmr_weights(experience)
     )
@@ -1085,6 +1085,93 @@ def select_diverse_movies(
         for _, movie, _ in candidates
     ])
 
+    # Normaliza os termos uma única vez por filme.
+    candidate_terms = {}
+
+    for _, movie, _ in candidates:
+        movie_id = movie["id"]
+
+        candidate_terms[movie_id] = {
+            "genres": normalize_terms(
+                movie.get("genres", [])
+            ),
+            "keywords": normalize_terms(
+                movie.get("keywords", [])
+            )
+        }
+
+    # Guarda somente comparações que realmente forem utilizadas.
+    redundancy_cache = {}
+
+    def get_pair_redundancy(movie_a, movie_b):
+        id_a = movie_a["id"]
+        id_b = movie_b["id"]
+
+        pair_key = frozenset((id_a, id_b))
+
+        cached = redundancy_cache.get(pair_key)
+
+        if cached is not None:
+            return cached
+
+        terms_a = candidate_terms[id_a]
+        terms_b = candidate_terms[id_b]
+
+        genres_a = terms_a["genres"]
+        genres_b = terms_b["genres"]
+
+        keywords_a = terms_a["keywords"]
+        keywords_b = terms_b["keywords"]
+
+        # Similaridade de gêneros.
+        genre_union = genres_a | genres_b
+
+        genres_similarity = (
+            len(genres_a & genres_b) / len(genre_union)
+            if genres_a and genres_b and genre_union
+            else 0.0
+        )
+
+        # Similaridade de palavras-chave.
+        keyword_union = keywords_a | keywords_b
+
+        keywords_similarity = (
+            len(keywords_a & keywords_b) / len(keyword_union)
+            if keywords_a and keywords_b and keyword_union
+            else 0.0
+        )
+
+        # Similaridade de sinopses.
+        synopsis_similarity = (
+            candidate_similarity
+            .get(id_a, {})
+            .get(id_b, 0.0)
+        )
+
+        # Redundância de coleção.
+        collection_a = movie_a.get("collection_id")
+        collection_b = movie_b.get("collection_id")
+
+        collection_similarity = (
+            1.0
+            if (
+                collection_a is not None
+                and collection_a == collection_b
+            )
+            else 0.0
+        )
+
+        redundancy = (
+            synopsis_similarity * SYNOPSIS_WEIGHT
+            + genres_similarity * GENRE_WEIGHT
+            + keywords_similarity * KEYWORD_WEIGHT
+            + collection_similarity * collection_weight
+        ) / redundancy_weight_total
+
+        redundancy_cache[pair_key] = redundancy
+
+        return redundancy
+
     remaining = candidates.copy()
 
     while remaining and len(selected) < limit:
@@ -1093,41 +1180,14 @@ def select_diverse_movies(
 
         for score, movie, details in remaining:
             relevance = score / maximum_score
-            maximum_redundancy = 0
+
+            maximum_redundancy = 0.0
 
             for _, selected_movie, _ in selected:
-                synopsis_similarity = (
-                    candidate_similarity
-                    .get(movie["id"], {})
-                    .get(selected_movie["id"], 0)
-                )
-
-                genres_similarity = genre_overlap(
+                redundancy = get_pair_redundancy(
                     movie,
                     selected_movie
                 )
-
-                keywords_similarity = keyword_overlap(
-                    movie,
-                    selected_movie
-                )
-
-                collection_similarity = (
-                    1
-                    if (
-                        movie.get("collection_id") is not None
-                        and movie.get("collection_id")
-                        == selected_movie.get("collection_id")
-                    )
-                    else 0
-                )
-
-                redundancy = (
-                    synopsis_similarity * SYNOPSIS_WEIGHT
-                    + genres_similarity * GENRE_WEIGHT
-                    + keywords_similarity * KEYWORD_WEIGHT
-                    + collection_similarity * collection_weight
-                ) / redundancy_weight_total
 
                 maximum_redundancy = max(
                     maximum_redundancy,
@@ -1141,6 +1201,7 @@ def select_diverse_movies(
 
             if mmr_score > best_mmr_score:
                 updated_details = details.copy()
+
                 updated_details["mmr_score"] = mmr_score
                 updated_details["redundancy"] = maximum_redundancy
 
@@ -1156,6 +1217,7 @@ def select_diverse_movies(
             break
 
         selected.append(best_item)
+
         selected_id = best_item[1]["id"]
 
         remaining = [
