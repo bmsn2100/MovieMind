@@ -16,6 +16,7 @@
     <title>Recomendações | MovieMind</title>
 
     <!-- FONTES -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -25,18 +26,21 @@
     >
 
     <!-- CSS GLOBAL -->
+
     <link
         rel="stylesheet"
         href="{{ url_for('static', filename='css/style.css') }}"
     >
 
     <!-- CSS DA PÁGINA -->
+
     <link
         rel="stylesheet"
-        href="{{ url_for('static', filename='css/recomendacoes.css') }}?v=12"
+        href="{{ url_for('static', filename='css/recomendacoes.css') }}?v=13"
     >
 
     <!-- ACESSO À CONTA -->
+
     <style>
         .header-account {
             display: flex;
@@ -78,8 +82,6 @@
             color: #fff;
         }
 
-        /* Nome do usuário com acesso ao perfil */
-
         .account-user {
             min-height: 38px;
             max-width: 170px;
@@ -108,7 +110,9 @@
             color: #ffffff;
         }
 
-        .account-user:focus-visible {
+        .account-user:focus-visible,
+        .account-link:focus-visible,
+        .account-logout:focus-visible {
             outline: 2px solid #60a5fa;
             outline-offset: 3px;
         }
@@ -137,6 +141,10 @@
             cursor: wait;
         }
 
+        .mobile-account-link {
+            display: none;
+        }
+
         @media (max-width: 900px) {
             .header-account {
                 gap: 6px;
@@ -163,11 +171,31 @@
             }
         }
 
-        @media (max-width: 520px) {
-            .header-account {
-                width: 100%;
+        @media (max-width: 800px) {
+            .mobile-account-link {
+                display: inline-flex;
+                align-items: center;
                 justify-content: center;
-                margin: 10px 0 0;
+                max-width: 115px;
+                min-width: 0;
+                min-height: 35px;
+                overflow: hidden;
+                padding: 0 10px;
+                border: 1px solid rgba(96, 165, 250, 0.3);
+                border-radius: 9px;
+                background: rgba(37, 99, 235, 0.10);
+                color: #bfdbfe;
+                font-size: 11px;
+                font-weight: 700;
+                text-decoration: none;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .mobile-account-link:hover {
+                border-color: #60a5fa;
+                background: rgba(96, 165, 250, 0.18);
+                color: #ffffff;
             }
         }
     </style>
@@ -176,47 +204,154 @@
 
 <body>
 
-    <!-- CABEÇALHO -->
-    <header>
+    <!-- ==========================================
+         CABEÇALHO
+    =========================================== -->
 
-        <a href="/" class="logo">
+    <header class="site-header" id="site-header">
+
+        <!-- BOTÃO DO MENU MOBILE -->
+
+        <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Abrir menu"
+            aria-controls="main-navigation"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- LOGO -->
+
+        <a
+            href="/"
+            class="logo"
+            aria-label="MovieMind - Início"
+        >
             <img
                 src="{{ url_for('static', filename='images/moviemind-logo.png') }}"
                 alt="MovieMind"
+                class="logo-image"
             >
         </a>
 
-        <nav>
-            <a href="/">Início</a>
-            <a href="/catalogo">Catálogo</a>
-            <a href="/favoritos">Favoritos</a>
-            <a href="/recomendacoes" class="active">Recomendações</a>
-            <a href="/creditos">Créditos</a>
-        </nav>
+        <!-- ATALHO DA CONTA MOBILE -->
 
-        <!-- ACESSO À CONTA -->
-        <div
-            class="header-account"
-            id="header-account"
-            aria-live="polite"
+        <a
+            href="/login"
+            class="mobile-account-link"
+            id="mobile-account-link"
         >
-            <a href="/login" class="account-link">
-                Entrar
-            </a>
+            Entrar
+        </a>
 
-            <a href="/cadastro" class="account-link account-link-primary">
-                Criar conta
-            </a>
-        </div>
+        <!-- NAVEGAÇÃO -->
+
+        <nav id="main-navigation" aria-label="Navegação principal">
+
+            <!-- CABEÇALHO INTERNO DA SIDEBAR -->
+
+            <div class="sidebar-header">
+
+                <span class="sidebar-title">
+                    Menu
+                </span>
+
+                <button
+                    type="button"
+                    class="sidebar-close"
+                    id="sidebar-close"
+                    aria-label="Fechar menu"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+            <!-- LINKS -->
+
+            <div class="nav-links">
+
+                <a href="/">
+                    Início
+                </a>
+
+                <a href="/catalogo">
+                    Catálogo
+                </a>
+
+                <a href="/favoritos">
+                    Favoritos
+                </a>
+
+                <a
+                    href="/recomendacoes"
+                    class="active"
+                    aria-current="page"
+                >
+                    Recomendações
+                </a>
+
+                <a href="/creditos">
+                    Créditos
+                </a>
+
+            </div>
+
+            <!-- ACESSO À CONTA -->
+
+            <div
+                class="header-account"
+                id="header-account"
+                aria-live="polite"
+            >
+
+                <a href="/login" class="account-link">
+                    Entrar
+                </a>
+
+                <a
+                    href="/cadastro"
+                    class="account-link account-link-primary"
+                >
+                    Criar conta
+                </a>
+
+            </div>
+
+        </nav>
 
     </header>
 
+    <!-- FUNDO ESCURECIDO DO MENU -->
 
-    <!-- CONTEÚDO PRINCIPAL -->
+    <button
+        type="button"
+        class="menu-backdrop"
+        id="menu-backdrop"
+        aria-label="Fechar menu"
+        hidden
+    ></button>
+
+
+    <!-- ==========================================
+         CONTEÚDO PRINCIPAL
+    =========================================== -->
+
     <main class="recommendation-main">
 
-        <!-- BANNER PRINCIPAL -->
+        <!-- ======================================
+             BANNER PRINCIPAL
+             TEXTO À ESQUERDA | IMAGEM À DIREITA
+        ======================================= -->
+
         <section class="recommendation-hero">
+
+            <!-- TEXTO -->
 
             <div class="hero-content">
 
@@ -250,7 +385,8 @@
 
             </div>
 
-            <!-- IMAGEM DO BANNER -->
+            <!-- IMAGEM -->
+
             <div class="hero-visual">
 
                 <img
@@ -262,11 +398,15 @@
                 <div class="hero-image-overlay"></div>
 
                 <div class="hero-visual-caption">
-                    <span>EXPLORE NOVOS UNIVERSOS</span>
+
+                    <span>
+                        EXPLORE NOVOS UNIVERSOS
+                    </span>
 
                     <h3>
                         Uma história pode mudar tudo.
                     </h3>
+
                 </div>
 
             </div>
@@ -274,7 +414,10 @@
         </section>
 
 
-        <!-- COMO FUNCIONA -->
+        <!-- ======================================
+             COMO FUNCIONA
+        ======================================= -->
+
         <section class="how-it-works">
 
             <div class="section-heading">
@@ -298,9 +441,13 @@
 
                 <article class="step-card">
 
-                    <span class="step-number">01</span>
+                    <span class="step-number">
+                        01
+                    </span>
 
-                    <div class="step-icon">✦</div>
+                    <div class="step-icon">
+                        ✦
+                    </div>
 
                     <h3>
                         Conte seus gostos
@@ -315,9 +462,13 @@
 
                 <article class="step-card">
 
-                    <span class="step-number">02</span>
+                    <span class="step-number">
+                        02
+                    </span>
 
-                    <div class="step-icon">◈</div>
+                    <div class="step-icon">
+                        ◈
+                    </div>
 
                     <h3>
                         Descubra possibilidades
@@ -332,9 +483,13 @@
 
                 <article class="step-card">
 
-                    <span class="step-number">03</span>
+                    <span class="step-number">
+                        03
+                    </span>
 
-                    <div class="step-icon">☆</div>
+                    <div class="step-icon">
+                        ☆
+                    </div>
 
                     <h3>
                         Encontre seu próximo filme
@@ -352,7 +507,10 @@
         </section>
 
 
-        <!-- CHAMADA PARA O QUESTIONÁRIO -->
+        <!-- ======================================
+             CHAMADA PARA O QUESTIONÁRIO
+        ======================================= -->
+
         <section class="questionnaire-section">
 
             <div class="questionnaire-content">
@@ -390,7 +548,10 @@
     </main>
 
 
-    <!-- RODAPÉ -->
+    <!-- ==========================================
+         RODAPÉ
+    =========================================== -->
+
     <footer class="site-footer">
 
         <div class="footer-content">
@@ -428,7 +589,132 @@
     </footer>
 
 
-    <!-- GERENCIAMENTO DA CONTA -->
+    <!-- ==========================================
+         MENU LATERAL MOBILE
+    =========================================== -->
+
+    <script>
+    (() => {
+        "use strict";
+
+        const menuToggle = document.getElementById("menu-toggle");
+        const menuClose = document.getElementById("sidebar-close");
+        const navigation = document.getElementById("main-navigation");
+        const backdrop = document.getElementById("menu-backdrop");
+        const header = document.getElementById("site-header");
+
+        if (
+            !menuToggle ||
+            !menuClose ||
+            !navigation ||
+            !backdrop ||
+            !header
+        ) {
+            return;
+        }
+
+        const mobileQuery = window.matchMedia("(max-width: 800px)");
+
+        function updateMenuState(open, restoreFocus = false) {
+            const isMobile = mobileQuery.matches;
+            const shouldOpen = isMobile && open;
+
+            document.body.classList.toggle(
+                "sidebar-open",
+                shouldOpen
+            );
+
+            header.classList.toggle(
+                "menu-open",
+                shouldOpen
+            );
+
+            menuToggle.classList.toggle(
+                "is-active",
+                shouldOpen
+            );
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(shouldOpen)
+            );
+
+            menuToggle.setAttribute(
+                "aria-label",
+                shouldOpen ? "Fechar menu" : "Abrir menu"
+            );
+
+            navigation.setAttribute(
+                "aria-hidden",
+                String(isMobile && !shouldOpen)
+            );
+
+            backdrop.hidden = !shouldOpen;
+
+            if (restoreFocus && isMobile && !shouldOpen) {
+                menuToggle.focus({
+                    preventScroll: true
+                });
+            }
+        }
+
+        function openMenu() {
+            updateMenuState(true);
+        }
+
+        function closeMenu(restoreFocus = false) {
+            updateMenuState(false, restoreFocus);
+        }
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen =
+                menuToggle.getAttribute("aria-expanded") === "true";
+
+            if (isOpen) {
+                closeMenu(true);
+            } else {
+                openMenu();
+            }
+        });
+
+        menuClose.addEventListener("click", () => {
+            closeMenu(true);
+        });
+
+        backdrop.addEventListener("click", () => {
+            closeMenu(true);
+        });
+
+        navigation.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", () => {
+                closeMenu(false);
+            });
+        });
+
+        document.addEventListener("keydown", event => {
+            if (
+                event.key === "Escape" &&
+                menuToggle.getAttribute("aria-expanded") === "true"
+            ) {
+                closeMenu(true);
+            }
+        });
+
+        mobileQuery.addEventListener("change", () => {
+            closeMenu(false);
+        });
+
+        // Estado inicial: menu fechado.
+        updateMenuState(false);
+
+    })();
+    </script>
+
+
+    <!-- ==========================================
+         GERENCIAMENTO DA CONTA
+    =========================================== -->
+
     <script>
     (() => {
         "use strict";
@@ -440,6 +726,7 @@
         };
 
         const accountContainer = document.getElementById("header-account");
+        const mobileAccountLink = document.getElementById("mobile-account-link");
 
         if (!accountContainer) {
             return;
@@ -447,6 +734,71 @@
 
         let csrfToken = "";
 
+        // =====================================
+        // NOME DE EXIBIÇÃO
+        // =====================================
+
+        function getDisplayName(user) {
+            const possibleNames = [
+                user.display_name,
+                user.name,
+                user.full_name,
+                user.username,
+                user.nome,
+                user.first_name
+            ];
+
+            for (const value of possibleNames) {
+                if (typeof value !== "string") {
+                    continue;
+                }
+
+                const name = value.trim();
+
+                if (
+                    name &&
+                    ![
+                        "minha conta",
+                        "perfil",
+                        "usuário",
+                        "usuario"
+                    ].includes(name.toLowerCase())
+                ) {
+                    return name;
+                }
+            }
+
+            return "Perfil";
+        }
+
+        // =====================================
+        // ATUALIZAR ATALHO MOBILE
+        // =====================================
+
+        function updateMobileAccount(isAuthenticated, displayName = "") {
+            if (!mobileAccountLink) {
+                return;
+            }
+
+            mobileAccountLink.href = isAuthenticated
+                ? "/perfil"
+                : "/login";
+
+            mobileAccountLink.textContent = isAuthenticated
+                ? displayName
+                : "Entrar";
+
+            mobileAccountLink.title = isAuthenticated
+                ? "Acessar perfil"
+                : "Entrar na conta";
+
+            mobileAccountLink.setAttribute(
+                "aria-label",
+                isAuthenticated
+                    ? `Acessar perfil de ${displayName}`
+                    : "Entrar na conta"
+            );
+        }
 
         // =====================================
         // MOSTRAR VISITANTE
@@ -456,11 +808,13 @@
             accountContainer.replaceChildren();
 
             const loginLink = document.createElement("a");
+
             loginLink.href = "/login";
             loginLink.className = "account-link";
             loginLink.textContent = "Entrar";
 
             const registerLink = document.createElement("a");
+
             registerLink.href = "/cadastro";
             registerLink.className = "account-link account-link-primary";
             registerLink.textContent = "Criar conta";
@@ -469,8 +823,9 @@
                 loginLink,
                 registerLink
             );
-        }
 
+            updateMobileAccount(false);
+        }
 
         // =====================================
         // MOSTRAR USUÁRIO AUTENTICADO
@@ -479,17 +834,18 @@
         function renderUser(user) {
             accountContainer.replaceChildren();
 
-            // O nome do usuário abre diretamente o perfil.
+            const displayName = getDisplayName(user);
+
             const profileLink = document.createElement("a");
 
             profileLink.href = "/perfil";
             profileLink.className = "account-user";
-            profileLink.textContent = user.display_name;
+            profileLink.textContent = displayName;
             profileLink.title = "Ver e editar perfil";
 
             profileLink.setAttribute(
                 "aria-label",
-                `Ver e editar o perfil de ${user.display_name}`
+                `Ver e editar o perfil de ${displayName}`
             );
 
             const logoutButton = document.createElement("button");
@@ -504,8 +860,26 @@
                 profileLink,
                 logoutButton
             );
+
+            updateMobileAccount(true, displayName);
         }
 
+        // =====================================
+        // VALIDAR RESPOSTAS JSON
+        // =====================================
+
+        async function parseResponse(response) {
+            const contentType =
+                response.headers.get("content-type") || "";
+
+            if (!contentType.includes("application/json")) {
+                throw new Error(
+                    "O servidor retornou uma resposta inválida."
+                );
+            }
+
+            return response.json();
+        }
 
         // =====================================
         // TOKEN DE SEGURANÇA
@@ -523,22 +897,24 @@
                     return false;
                 }
 
-                const data = await response.json();
+                const data = await parseResponse(response);
 
-                csrfToken = data.csrf_token || "";
+                csrfToken =
+                    typeof data.csrf_token === "string"
+                        ? data.csrf_token
+                        : "";
 
                 return Boolean(csrfToken);
 
             } catch (error) {
                 console.error(
-                    "Erro ao recuperar token de segurança:",
+                    "Erro ao recuperar token CSRF:",
                     error
                 );
 
                 return false;
             }
         }
-
 
         // =====================================
         // VERIFICAR AUTENTICAÇÃO
@@ -553,17 +929,22 @@
                 });
 
                 if (!response.ok) {
-                    throw new Error("Não foi possível verificar a conta.");
+                    throw new Error(
+                        "Não foi possível verificar a conta."
+                    );
                 }
 
-                const data = await response.json();
+                const data = await parseResponse(response);
 
-                csrfToken = data.csrf_token || "";
+                csrfToken =
+                    typeof data.csrf_token === "string"
+                        ? data.csrf_token
+                        : "";
 
                 if (
                     data.authenticated &&
                     data.user &&
-                    typeof data.user.display_name === "string"
+                    typeof data.user === "object"
                 ) {
                     renderUser(data.user);
                 } else {
@@ -579,7 +960,6 @@
                 renderGuest();
             }
         }
-
 
         // =====================================
         // SAIR DA CONTA
@@ -610,16 +990,16 @@
                     }
                 });
 
-                const data = await response.json();
+                const data = await parseResponse(response);
 
                 if (!response.ok || !data.success) {
                     if (response.status === 403) {
                         csrfToken = "";
-                        await loadCsrfToken();
                     }
 
                     throw new Error(
-                        data.message || "Não foi possível sair da conta."
+                        data.message ||
+                        "Não foi possível sair da conta."
                     );
                 }
 
@@ -643,11 +1023,11 @@
                 button.textContent = "Sair";
 
                 alert(
-                    error.message || "Não foi possível encerrar sua sessão."
+                    error.message ||
+                    "Não foi possível encerrar sua sessão."
                 );
             }
         }
-
 
         // =====================================
         // INICIALIZAÇÃO

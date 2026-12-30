@@ -20,11 +20,14 @@
     --rec-text: #f1f5f9;
     --rec-muted: #94a3b8;
 
+    display: block;
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    overflow-x: hidden;
-    padding-top: 1px;
+    margin: 0;
+    padding: 1px 0 80px;
+
+    overflow-x: clip;
 
     color: var(--rec-text);
     font-family: Inter, Arial, sans-serif;
@@ -67,10 +70,11 @@
 
 /* =====================================================
    BANNER PRINCIPAL
+   TEXTO À ESQUERDA | IMAGEM À DIREITA
 ===================================================== */
 
 .recommendation-main .recommendation-hero {
-    width: 100%;
+    width: calc(100% - 70px);
     max-width: 1450px;
     min-height: 390px;
     margin: 35px auto 75px;
@@ -778,7 +782,7 @@
 ===================================================== */
 
 .recommendation-main .questionnaire-section {
-    width: 100%;
+    width: calc(100% - 70px);
     max-width: 1450px;
 
     margin: 0 auto 85px;
@@ -915,7 +919,7 @@
 ===================================================== */
 
 .recommendation-main.questionnaire-page {
-    padding-top: 60px;
+    padding-top: 35px;
 }
 
 .recommendation-main.questionnaire-page .questionnaire-section {
@@ -950,8 +954,6 @@
     animation: quizAppear 0.4s ease;
 }
 
-
-
 /* =====================================================
    ANIMAÇÃO DO QUESTIONÁRIO
 ===================================================== */
@@ -967,7 +969,6 @@
         transform: translateY(0);
     }
 }
-
 
 /* =====================================================
    CABEÇALHO E PROGRESSO
@@ -1437,7 +1438,9 @@
     text-align: center;
 }
 
-/* Botões de erro */
+/* =====================================================
+   BOTÕES DE ERRO
+===================================================== */
 
 .recommendation-main .recommendation-error > button {
     min-height: 45px;
@@ -1921,20 +1924,20 @@
 
     .recommendation-main .recommendation-hero,
     .recommendation-main .questionnaire-section {
-        width: 90%;
+        width: calc(100% - 50px);
     }
 
     .recommendation-main .recommendation-hero {
-        padding: 45px;
-        gap: 25px;
+        padding: 40px;
+        gap: 22px;
     }
 
     .recommendation-main .recommendation-hero .hero-content h1 {
-        font-size: clamp(38px, 5vw, 53px);
+        font-size: clamp(34px, 4.5vw, 48px);
     }
 
     .recommendation-main .recommendation-hero .hero-visual {
-        height: 300px;
+        height: 290px;
     }
 
     .recommendation-main .how-it-works {
@@ -1968,11 +1971,11 @@
 
 @media (max-width: 800px) {
 
-    /* Banner principal: texto e imagem lado a lado */
+    /* Banner continua lado a lado */
 
     .recommendation-main .recommendation-hero {
         width: calc(100% - 30px);
-        min-height: auto;
+        min-height: 0;
 
         margin: 25px auto 55px;
         padding: 30px 24px;
@@ -1992,16 +1995,16 @@
 
     .recommendation-main .recommendation-hero .hero-content h1 {
         max-width: 100%;
-        margin-top: 21px;
+        margin-top: 18px;
 
-        font-size: clamp(28px, 4.5vw, 43px);
+        font-size: clamp(27px, 4vw, 40px);
         line-height: 1.15;
         letter-spacing: -1.2px;
     }
 
     .recommendation-main .recommendation-hero .hero-content > p {
         max-width: 100%;
-        margin: 17px 0 0;
+        margin: 14px 0 0;
 
         font-size: 12px;
         line-height: 1.65;
@@ -2016,7 +2019,7 @@
         height: auto;
         min-width: 0;
 
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 0.95 / 1;
         align-self: center;
     }
 
@@ -2032,12 +2035,12 @@
     }
 
     .recommendation-main .hero-visual-caption h3 {
-        font-size: clamp(14px, 2.5vw, 21px);
+        font-size: clamp(13px, 2.3vw, 20px);
     }
 
     .recommendation-main .start-recommendation-btn {
         min-height: 43px;
-        margin-top: 21px;
+        margin-top: 19px;
         padding: 0 12px;
         gap: 8px;
         font-size: 11px;
@@ -2065,8 +2068,6 @@
     .recommendation-main .step-card {
         min-height: 220px;
     }
-
-    /* Questionário */
 
     .recommendation-main .questionnaire-section {
         margin-top: 0;
@@ -2116,70 +2117,86 @@
 
 @media (max-width: 600px) {
 
-    /* Banner principal */
+    /* Banner: texto à esquerda e imagem à direita */
 
     .recommendation-main .recommendation-hero {
         width: calc(100% - 24px);
         margin: 22px auto 45px;
-        padding: 24px 17px;
-        gap: 12px;
+        padding: 22px 15px;
+
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        align-items: center;
+        gap: 11px;
+
         border-radius: 16px;
     }
 
     .recommendation-main .recommendation-hero .hero-content h1 {
-        margin-top: 16px;
-        font-size: clamp(24px, 6vw, 36px);
-        letter-spacing: -1px;
+        margin-top: 14px;
+        font-size: clamp(22px, 5.5vw, 32px);
+        line-height: 1.13;
+        letter-spacing: -0.9px;
     }
 
     .recommendation-main .recommendation-hero .hero-content > p {
-        margin-top: 13px;
-        font-size: 11px;
-        line-height: 1.6;
+        margin-top: 11px;
+        font-size: 10px;
+        line-height: 1.55;
     }
 
     .recommendation-main .recommendation-hero .hero-note {
-        margin-top: 12px;
-        font-size: 9px;
+        margin-top: 10px;
+        font-size: 8px;
     }
 
     .recommendation-main .section-tag {
-        gap: 7px;
-        font-size: 8px;
-        letter-spacing: 1px;
+        gap: 6px;
+        font-size: 7px;
+        letter-spacing: 0.8px;
+    }
+
+    .recommendation-main .tag-dot {
+        width: 5px;
+        height: 5px;
     }
 
     .recommendation-main .recommendation-hero .hero-visual {
-        aspect-ratio: 1 / 1;
-        border-radius: 12px;
+        width: 100%;
+        height: auto;
+        min-width: 0;
+
+        aspect-ratio: 0.88 / 1;
+        border-radius: 11px;
     }
 
     .recommendation-main .hero-visual-caption {
-        right: 8px;
-        bottom: 10px;
-        left: 9px;
+        right: 7px;
+        bottom: 9px;
+        left: 8px;
     }
 
     .recommendation-main .hero-visual-caption span {
         margin-bottom: 5px;
-        font-size: 7px;
-        letter-spacing: 0.7px;
+        font-size: 6px;
+        letter-spacing: 0.5px;
     }
 
     .recommendation-main .hero-visual-caption h3 {
-        font-size: clamp(12px, 2.8vw, 17px);
+        font-size: clamp(11px, 2.5vw, 15px);
+        line-height: 1.2;
     }
 
     .recommendation-main .start-recommendation-btn {
-        min-height: 39px;
-        margin-top: 16px;
-        padding: 0 9px;
-        gap: 5px;
-        font-size: 9px;
+        min-height: 37px;
+        margin-top: 14px;
+        padding: 0 8px;
+        gap: 4px;
+        font-size: 8px;
     }
 
     .recommendation-main .start-recommendation-btn span {
-        font-size: 15px;
+        font-size: 14px;
     }
 
     /* Como funciona */
@@ -2505,28 +2522,31 @@
 @media (max-width: 420px) {
 
     .recommendation-main .recommendation-hero {
-        padding: 20px 13px;
+        width: calc(100% - 20px);
+        padding: 19px 12px;
         gap: 8px;
+
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
     }
 
     .recommendation-main .recommendation-hero .hero-content h1 {
-        margin-top: 13px;
-        font-size: clamp(20px, 6vw, 27px);
-        letter-spacing: -0.8px;
+        margin-top: 12px;
+        font-size: clamp(19px, 5.7vw, 25px);
+        letter-spacing: -0.7px;
     }
 
     .recommendation-main .recommendation-hero .hero-content > p {
-        margin-top: 10px;
-        font-size: 10px;
-        line-height: 1.55;
+        margin-top: 9px;
+        font-size: 9px;
+        line-height: 1.5;
     }
 
     .recommendation-main .recommendation-hero .hero-note {
-        font-size: 8px;
+        font-size: 7px;
     }
 
     .recommendation-main .recommendation-hero .hero-visual {
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 0.85 / 1;
     }
 
     .recommendation-main .hero-visual-caption {
@@ -2536,20 +2556,24 @@
     }
 
     .recommendation-main .hero-visual-caption span {
-        font-size: 6px;
-        letter-spacing: 0.4px;
+        font-size: 5px;
+        letter-spacing: 0.3px;
     }
 
     .recommendation-main .hero-visual-caption h3 {
-        font-size: clamp(10px, 3vw, 14px);
+        font-size: clamp(9px, 2.7vw, 12px);
     }
 
     .recommendation-main .start-recommendation-btn {
-        min-height: 36px;
-        margin-top: 13px;
-        padding: 0 7px;
-        gap: 4px;
-        font-size: 8px;
+        min-height: 34px;
+        margin-top: 11px;
+        padding: 0 6px;
+        gap: 3px;
+        font-size: 7px;
+    }
+
+    .recommendation-main .start-recommendation-btn span {
+        font-size: 12px;
     }
 
     .recommendation-main .how-it-works {
@@ -2624,30 +2648,32 @@
 
     .recommendation-main .recommendation-hero {
         width: calc(100% - 20px);
-        padding: 18px 11px;
-        gap: 7px;
+        padding: 17px 10px;
+        gap: 6px;
+
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
     }
 
     .recommendation-main .recommendation-hero .hero-content h1 {
-        font-size: 21px;
-        letter-spacing: -0.7px;
+        font-size: 19px;
+        letter-spacing: -0.6px;
     }
 
     .recommendation-main .recommendation-hero .hero-content > p {
-        font-size: 9px;
+        font-size: 8px;
     }
 
     .recommendation-main .recommendation-hero .hero-visual {
-        aspect-ratio: 0.9 / 1;
+        aspect-ratio: 0.82 / 1;
     }
 
     .recommendation-main .start-recommendation-btn {
-        font-size: 8px;
+        font-size: 7px;
         padding: 0 5px;
     }
 
     .recommendation-main .hero-visual-caption h3 {
-        font-size: 11px;
+        font-size: 10px;
     }
 
     .recommendation-main .recommendation-movies-grid {
@@ -2687,28 +2713,30 @@
 @media (max-width: 340px) {
 
     .recommendation-main .recommendation-hero {
-        padding: 16px 9px;
+        padding: 15px 8px;
         gap: 5px;
+
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
     }
 
     .recommendation-main .recommendation-hero .hero-content h1 {
-        font-size: 19px;
+        font-size: 17px;
     }
 
     .recommendation-main .recommendation-hero .hero-content > p {
-        font-size: 8px;
+        font-size: 7px;
     }
 
     .recommendation-main .recommendation-hero .hero-visual {
-        aspect-ratio: 0.85 / 1;
+        aspect-ratio: 0.8 / 1;
     }
 
     .recommendation-main .start-recommendation-btn {
         width: 100%;
-        min-height: 33px;
-        padding: 0 4px;
-        font-size: 7px;
-        gap: 3px;
+        min-height: 31px;
+        padding: 0 3px;
+        font-size: 6px;
+        gap: 2px;
     }
 
     .recommendation-main .how-it-works {

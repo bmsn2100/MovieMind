@@ -6,13 +6,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Conheça a equipe, as tecnologias e os objetivos por trás do MovieMind.">
+    <meta
+        name="description"
+        content="Conheça a equipe, as tecnologias e os objetivos por trás do MovieMind."
+    >
+
     <meta name="theme-color" content="#080b14">
 
     <title>Créditos | MovieMind</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- CSS GLOBAL -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}?v=20"
+    >
 
+    <!-- ACESSO À CONTA -->
     <style>
         /* ==========================================
            ACESSO À CONTA
@@ -117,6 +126,8 @@
             cursor: wait;
         }
 
+        /* Atalho da conta no celular */
+
         .mobile-account-link {
             display: none;
         }
@@ -154,6 +165,7 @@
                 justify-content: center;
                 max-width: 105px;
                 min-width: 0;
+                min-height: 35px;
                 overflow: hidden;
                 padding: 7px 10px;
                 border: 1px solid rgba(96, 165, 250, 0.3);
@@ -170,6 +182,12 @@
             .mobile-account-link:hover {
                 border-color: #60a5fa;
                 background: rgba(96, 165, 250, 0.18);
+                color: #ffffff;
+            }
+
+            .mobile-account-link:focus-visible {
+                outline: 2px solid #60a5fa;
+                outline-offset: 3px;
             }
 
             .header-account {
@@ -184,7 +202,9 @@
 
 <body class="credits-page">
 
-    <!-- CABEÇALHO -->
+    <!-- =================================================
+         CABEÇALHO
+    ================================================== -->
 
     <header class="site-header" id="site-header">
 
@@ -205,7 +225,11 @@
 
         <!-- LOGO -->
 
-        <a href="/" class="logo-container logo" aria-label="MovieMind - Início">
+        <a
+            href="/"
+            class="logo-container logo"
+            aria-label="MovieMind - Início"
+        >
             <img
                 src="{{ url_for('static', filename='images/moviemind-logo.png') }}"
                 alt="MovieMind"
@@ -225,10 +249,16 @@
 
         <!-- MENU DE NAVEGAÇÃO -->
 
-        <nav id="main-navigation" aria-label="Navegação principal">
+        <nav
+            id="main-navigation"
+            aria-label="Navegação principal"
+        >
 
             <div class="sidebar-header">
-                <span class="sidebar-title">Menu</span>
+
+                <span class="sidebar-title">
+                    Menu
+                </span>
 
                 <button
                     type="button"
@@ -238,13 +268,27 @@
                 >
                     &times;
                 </button>
+
             </div>
 
             <div class="nav-links">
-                <a href="/">Início</a>
-                <a href="/catalogo">Catálogo</a>
-                <a href="/favoritos">Favoritos</a>
-                <a href="/recomendacoes">Recomendações</a>
+
+                <a href="/">
+                    Início
+                </a>
+
+                <a href="/catalogo">
+                    Catálogo
+                </a>
+
+                <a href="/favoritos">
+                    Favoritos
+                </a>
+
+                <a href="/recomendacoes">
+                    Recomendações
+                </a>
+
                 <a
                     href="/creditos"
                     class="active"
@@ -252,6 +296,7 @@
                 >
                     Créditos
                 </a>
+
             </div>
 
             <!-- ACESSO À CONTA -->
@@ -261,13 +306,18 @@
                 id="header-account"
                 aria-live="polite"
             >
+
                 <a href="/login" class="account-link">
                     Entrar
                 </a>
 
-                <a href="/cadastro" class="account-link account-link-primary">
+                <a
+                    href="/cadastro"
+                    class="account-link account-link-primary"
+                >
                     Criar conta
                 </a>
+
             </div>
 
         </nav>
@@ -285,6 +335,10 @@
     ></button>
 
 
+    <!-- =================================================
+         CONTEÚDO PRINCIPAL
+    ================================================== -->
+
     <main>
 
         <!-- APRESENTAÇÃO -->
@@ -293,7 +347,9 @@
 
             <div class="hero-content credits-hero-content">
 
-                <span class="cinema-caption">CONHEÇA O PROJETO</span>
+                <span class="cinema-caption">
+                    CONHEÇA O PROJETO
+                </span>
 
                 <h1>
                     Por trás do
@@ -326,8 +382,15 @@
             <div class="section-heading credits-heading">
 
                 <div class="credits-heading-title">
-                    <span class="cinema-caption">NOSSA HISTÓRIA</span>
-                    <h2>Sobre o projeto</h2>
+
+                    <span class="cinema-caption">
+                        NOSSA HISTÓRIA
+                    </span>
+
+                    <h2>
+                        Sobre o projeto
+                    </h2>
+
                 </div>
 
                 <p>
@@ -344,17 +407,25 @@
 
             <div class="credits-card team-card">
 
-                <span class="cinema-caption">QUEM FAZ ACONTECER</span>
+                <span class="cinema-caption">
+                    QUEM FAZ ACONTECER
+                </span>
 
-                <h2>Equipe do projeto</h2>
+                <h2>
+                    Equipe do projeto
+                </h2>
 
                 <div class="team-members">
 
                     <div class="team-member main-member">
 
-                        <span class="member-role">DESENVOLVIMENTO</span>
+                        <span class="member-role">
+                            DESENVOLVIMENTO
+                        </span>
 
-                        <h3>Breno Matheus</h3>
+                        <h3>
+                            Breno Matheus
+                        </h3>
 
                         <p>
                             Responsável pelo desenvolvimento e pela
@@ -365,25 +436,37 @@
 
                     <div class="team-member">
 
-                        <span class="member-role">COLABORAÇÃO</span>
+                        <span class="member-role">
+                            COLABORAÇÃO
+                        </span>
 
-                        <h3>Leuriane do Nascimento</h3>
-
-                    </div>
-
-                    <div class="team-member">
-
-                        <span class="member-role">COLABORAÇÃO</span>
-
-                        <h3>Bruno Diego</h3>
+                        <h3>
+                            Leuriane do Nascimento
+                        </h3>
 
                     </div>
 
                     <div class="team-member">
 
-                        <span class="member-role">DESIGN DA LOGO</span>
+                        <span class="member-role">
+                            COLABORAÇÃO
+                        </span>
 
-                        <h3>Isis Aguiar</h3>
+                        <h3>
+                            Bruno Diego
+                        </h3>
+
+                    </div>
+
+                    <div class="team-member">
+
+                        <span class="member-role">
+                            DESIGN DA LOGO
+                        </span>
+
+                        <h3>
+                            Isis Aguiar
+                        </h3>
 
                         <p>
                             Responsável pela criação da identidade visual
@@ -406,11 +489,16 @@
 
             <div class="credits-card">
 
-                <span class="cinema-caption">POR TRÁS DA TECNOLOGIA</span>
+                <span class="cinema-caption">
+                    POR TRÁS DA TECNOLOGIA
+                </span>
 
-                <h2>Tecnologias utilizadas</h2>
+                <h2>
+                    Tecnologias utilizadas
+                </h2>
 
                 <ul>
+
                     <li>
                         <strong>Python</strong>
                         <span> — lógica e processamento de dados.</span>
@@ -440,6 +528,7 @@
                         <strong>Scikit-learn</strong>
                         <span> — ferramentas de análise textual.</span>
                     </li>
+
                 </ul>
 
             </div>
@@ -449,9 +538,13 @@
 
             <div class="credits-card">
 
-                <span class="cinema-caption">DADOS CINEMATOGRÁFICOS</span>
+                <span class="cinema-caption">
+                    DADOS CINEMATOGRÁFICOS
+                </span>
 
-                <h2>Fonte de dados</h2>
+                <h2>
+                    Fonte de dados
+                </h2>
 
                 <p>
                     Para apresentar informações sobre filmes, o MovieMind
@@ -479,9 +572,13 @@
 
             <div class="credits-card">
 
-                <span class="cinema-caption">NOSSA PROPOSTA</span>
+                <span class="cinema-caption">
+                    NOSSA PROPOSTA
+                </span>
 
-                <h2>O objetivo do MovieMind</h2>
+                <h2>
+                    O objetivo do MovieMind
+                </h2>
 
                 <p>
                     O MovieMind foi desenvolvido com o propósito de tornar
@@ -503,7 +600,9 @@
     </main>
 
 
-    <!-- RODAPÉ -->
+    <!-- =================================================
+         RODAPÉ
+    ================================================== -->
 
     <footer class="site-footer">
 
@@ -511,9 +610,13 @@
 
             <div class="footer-brand">
 
-                <strong>MovieMind<span class="footer-dot">.</span></strong>
+                <strong>
+                    MovieMind<span class="footer-dot">.</span>
+                </strong>
 
-                <p>Seu universo cinematográfico.</p>
+                <p>
+                    Seu universo cinematográfico.
+                </p>
 
                 <p>
                     Conectando pessoas a histórias que merecem ser descobertas.
@@ -523,9 +626,13 @@
 
             <div class="footer-bottom">
 
-                <p>© 2026 MovieMind. Todos os direitos reservados.</p>
+                <p>
+                    © 2026 MovieMind. Todos os direitos reservados.
+                </p>
 
-                <p>Feito para quem ama descobrir novos filmes.</p>
+                <p>
+                    Feito para quem ama descobrir novos filmes.
+                </p>
 
             </div>
 
@@ -534,33 +641,41 @@
     </footer>
 
 
-    <!-- MENU LATERAL -->
+    <!-- =================================================
+         MENU LATERAL
+    ================================================== -->
 
     <script>
     (() => {
         "use strict";
 
+        const header = document.getElementById("site-header");
         const menuToggle = document.getElementById("menu-toggle");
         const menuClose = document.getElementById("sidebar-close");
         const navigation = document.getElementById("main-navigation");
         const backdrop = document.getElementById("menu-backdrop");
 
-        if (!menuToggle || !menuClose || !navigation || !backdrop) {
+        if (
+            !header ||
+            !menuToggle ||
+            !menuClose ||
+            !navigation ||
+            !backdrop
+        ) {
             return;
         }
 
         const mobileQuery = window.matchMedia("(max-width: 800px)");
 
-        function updateMenuState(open) {
-            const isMobile = mobileQuery.matches;
-            const shouldOpen = isMobile && open;
+        function updateMenuState(open, restoreFocus = false) {
+            const shouldOpen = mobileQuery.matches && open;
 
             document.body.classList.toggle(
                 "sidebar-open",
                 shouldOpen
             );
 
-            document.body.classList.toggle(
+            header.classList.toggle(
                 "menu-open",
                 shouldOpen
             );
@@ -582,12 +697,12 @@
 
             navigation.setAttribute(
                 "aria-hidden",
-                String(isMobile && !shouldOpen)
+                String(mobileQuery.matches && !shouldOpen)
             );
 
             backdrop.hidden = !shouldOpen;
 
-            if (!shouldOpen) {
+            if (restoreFocus && !shouldOpen) {
                 menuToggle.focus({ preventScroll: true });
             }
         }
@@ -596,40 +711,63 @@
             updateMenuState(true);
         }
 
-        function closeMenu() {
-            updateMenuState(false);
+        function closeMenu(restoreFocus = false) {
+            updateMenuState(false, restoreFocus);
         }
 
         menuToggle.addEventListener("click", () => {
             const isOpen =
                 menuToggle.getAttribute("aria-expanded") === "true";
 
-            updateMenuState(!isOpen);
-        });
-
-        menuClose.addEventListener("click", closeMenu);
-        backdrop.addEventListener("click", closeMenu);
-
-        navigation.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", closeMenu);
-        });
-
-        document.addEventListener("keydown", event => {
-            if (event.key === "Escape") {
+            if (isOpen) {
                 closeMenu();
+            } else {
+                openMenu();
             }
         });
 
-        mobileQuery.addEventListener("change", () => {
-            closeMenu();
+        menuClose.addEventListener("click", () => {
+            closeMenu(true);
         });
 
+        backdrop.addEventListener("click", () => {
+            closeMenu(true);
+        });
+
+        navigation.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                closeMenu();
+            });
+        });
+
+        document.addEventListener("keydown", event => {
+            const isOpen =
+                menuToggle.getAttribute("aria-expanded") === "true";
+
+            if (event.key === "Escape" && isOpen) {
+                closeMenu(true);
+            }
+        });
+
+        function handleViewportChange() {
+            closeMenu();
+        }
+
+        if (typeof mobileQuery.addEventListener === "function") {
+            mobileQuery.addEventListener("change", handleViewportChange);
+        } else {
+            mobileQuery.addListener(handleViewportChange);
+        }
+
         updateMenuState(false);
+
     })();
     </script>
 
 
-    <!-- GERENCIAMENTO DA CONTA -->
+    <!-- =================================================
+         GERENCIAMENTO DA CONTA
+    ================================================== -->
 
     <script>
     (() => {
@@ -641,14 +779,18 @@
             LOGOUT: "/api/auth/logout"
         };
 
-        const accountContainer = document.getElementById("header-account");
-        const mobileAccountLink = document.getElementById("mobile-account-link");
+        const accountContainer =
+            document.getElementById("header-account");
+
+        const mobileAccountLink =
+            document.getElementById("mobile-account-link");
 
         if (!accountContainer) {
             return;
         }
 
         let csrfToken = "";
+
 
         // =====================================
         // NOME DE EXIBIÇÃO
@@ -673,9 +815,12 @@
 
                 if (
                     name &&
-                    !["minha conta", "perfil", "usuário", "usuario"].includes(
-                        name.toLowerCase()
-                    )
+                    ![
+                        "minha conta",
+                        "perfil",
+                        "usuário",
+                        "usuario"
+                    ].includes(name.toLowerCase())
                 ) {
                     return name;
                 }
@@ -684,11 +829,15 @@
             return "Perfil";
         }
 
+
         // =====================================
         // ATUALIZAR ATALHO MOBILE
         // =====================================
 
-        function updateMobileAccount(isAuthenticated, displayName = "") {
+        function updateMobileAccount(
+            isAuthenticated,
+            displayName = ""
+        ) {
             if (!mobileAccountLink) {
                 return;
             }
@@ -713,6 +862,7 @@
             );
         }
 
+
         // =====================================
         // MOSTRAR VISITANTE
         // =====================================
@@ -721,11 +871,13 @@
             accountContainer.replaceChildren();
 
             const loginLink = document.createElement("a");
+
             loginLink.href = "/login";
             loginLink.className = "account-link";
             loginLink.textContent = "Entrar";
 
             const registerLink = document.createElement("a");
+
             registerLink.href = "/cadastro";
             registerLink.className = "account-link account-link-primary";
             registerLink.textContent = "Criar conta";
@@ -737,6 +889,7 @@
 
             updateMobileAccount(false);
         }
+
 
         // =====================================
         // MOSTRAR USUÁRIO AUTENTICADO
@@ -775,6 +928,7 @@
             updateMobileAccount(true, displayName);
         }
 
+
         // =====================================
         // VALIDAR RESPOSTAS JSON
         // =====================================
@@ -791,6 +945,7 @@
 
             return response.json();
         }
+
 
         // =====================================
         // TOKEN DE SEGURANÇA
@@ -826,6 +981,7 @@
                 return false;
             }
         }
+
 
         // =====================================
         // VERIFICAR AUTENTICAÇÃO
@@ -871,6 +1027,7 @@
                 renderGuest();
             }
         }
+
 
         // =====================================
         // SAIR DA CONTA
@@ -939,6 +1096,7 @@
                 );
             }
         }
+
 
         // =====================================
         // INICIALIZAÇÃO

@@ -62,15 +62,16 @@ button {
 }
 
 ::selection {
-    background: #3b82f688;
+    background: #3b82eb88;
     color: #ffffff;
 }
 
 /* ==========================================
-   CABEÇALHO
+   CABEÇALHO — ESTRUTURA GERAL
+   Não interfere no novo site-header.
 ========================================== */
 
-header {
+header:not(.site-header) {
     width: 100%;
     min-height: 110px;
     padding: 14px 8%;
@@ -80,6 +81,24 @@ header {
     gap: 30px;
     position: relative;
     z-index: 10;
+    background: #080b14ed;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Estrutura base compartilhada do novo cabeçalho */
+
+.site-header {
+    width: 100%;
+    min-height: 100px;
+    padding: 14px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    position: relative;
+    z-index: 20;
     background: #080b14ed;
     border-bottom: 1px solid var(--border);
     backdrop-filter: blur(16px);
@@ -126,9 +145,9 @@ header .logo-container:hover .logo-text {
     color: var(--primary);
 }
 
-/* Navegação geral */
+/* Navegação antiga — exclui o menu lateral novo */
 
-nav {
+nav:not(#main-navigation) {
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -136,7 +155,7 @@ nav {
     gap: 7px;
 }
 
-nav a {
+nav:not(#main-navigation) a {
     position: relative;
     padding: 10px 14px;
     border-radius: var(--radius-sm);
@@ -149,17 +168,17 @@ nav a {
         background var(--transition);
 }
 
-nav a:hover {
+nav:not(#main-navigation) a:hover {
     color: var(--text);
     background: var(--surface-light);
 }
 
-nav a.active {
+nav:not(#main-navigation) a.active {
     color: var(--primary);
     background: #2563eb18;
 }
 
-nav a.active::after {
+nav:not(#main-navigation) a.active::after {
     content: "";
     position: absolute;
     bottom: 4px;
@@ -1217,12 +1236,13 @@ main {
 ========================================== */
 
 .pagination {
+    width: 100%;
+    margin: 55px auto 0;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 55px;
 }
 
 .pagination button {
@@ -1308,7 +1328,7 @@ main {
     min-height: 390px;
     padding: 55px;
     display: grid;
-    grid-template-columns: 1fr 0.9fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
     align-items: center;
     gap: 55px;
     text-align: left;
@@ -1316,6 +1336,7 @@ main {
 
 .credits-page .credits-hero-content {
     max-width: 620px;
+    min-width: 0;
 }
 
 .credits-page .credits-hero h1 span {
@@ -1330,6 +1351,7 @@ main {
 
 .credits-page .credits-hero-image {
     width: 100%;
+    min-width: 0;
     height: 290px;
     position: relative;
     overflow: hidden;
@@ -1361,7 +1383,7 @@ main {
 
 .credits-page .credits-section > .section-heading {
     display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     align-items: end;
     gap: 30px;
     max-width: none;
@@ -1684,6 +1706,7 @@ main {
 }
 
 .credits-page .credits-card li {
+    min-width: 0;
     margin: 0;
     padding: 13px 15px;
     border: 1px solid var(--border);
@@ -1783,7 +1806,7 @@ input:focus-visible {
 ========================================== */
 
 @media (max-width: 1100px) {
-    header {
+    header:not(.site-header) {
         padding-left: 5%;
         padding-right: 5%;
     }
@@ -1824,7 +1847,7 @@ input:focus-visible {
 
 @media (max-width: 850px) {
     .credits-page .credits-hero {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 30px;
         padding: 40px;
     }
@@ -1834,38 +1857,39 @@ input:focus-visible {
     }
 
     .credits-page .credits-section > .section-heading {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 12px;
     }
 }
 
 /* ==========================================
    RESPONSIVIDADE — ATÉ 800px
+   Estas regras antigas não atingem site-header.
 ========================================== */
 
 @media (max-width: 800px) {
-    header {
+    header:not(.site-header) {
         min-height: auto;
         padding: 15px 5%;
         flex-direction: column;
         gap: 12px;
     }
 
-    header .logo-image {
+    header:not(.site-header) .logo-image {
         width: 88px;
         height: 72px;
     }
 
-    header .logo-text {
+    header:not(.site-header) .logo-text {
         font-size: 24px;
     }
 
-    nav {
+    nav:not(#main-navigation) {
         justify-content: center;
         width: 100%;
     }
 
-    nav a {
+    nav:not(#main-navigation) a {
         padding: 9px 11px;
         font-size: 13px;
     }
@@ -1980,29 +2004,29 @@ input:focus-visible {
 ========================================== */
 
 @media (max-width: 600px) {
-    header {
+    header:not(.site-header) {
         padding: 12px 4%;
     }
 
-    header .logo-image {
+    header:not(.site-header) .logo-image {
         width: 78px;
         height: 65px;
     }
 
-    header .logo-text {
+    header:not(.site-header) .logo-text {
         font-size: 21px;
     }
 
-    nav {
+    nav:not(#main-navigation) {
         gap: 3px;
     }
 
-    nav a {
+    nav:not(#main-navigation) a {
         padding: 8px 9px;
         font-size: 12px;
     }
 
-    nav a.active::after {
+    nav:not(#main-navigation) a.active::after {
         left: 9px;
         right: 9px;
     }
@@ -2302,20 +2326,20 @@ input:focus-visible {
 ========================================== */
 
 @media (max-width: 450px) {
-    header .logo-image {
+    header:not(.site-header) .logo-image {
         width: 68px;
         height: 58px;
     }
 
-    header .logo-text {
+    header:not(.site-header) .logo-text {
         font-size: 19px;
     }
 
-    nav {
+    nav:not(#main-navigation) {
         gap: 1px;
     }
 
-    nav a {
+    nav:not(#main-navigation) a {
         padding: 8px 7px;
         font-size: 11px;
     }
@@ -2422,56 +2446,211 @@ input:focus-visible {
 }
 
 /* ==========================================
-   LOGOS — AJUSTES DEFINITIVOS
+   LOGOS — AJUSTES DESKTOP
+   Aplica a todos os cabeçalhos novos,
+   inclusive a página de Créditos.
 ========================================== */
 
-/* Início e catálogo */
+@media (min-width: 801px) {
 
-body:not(.credits-page) header {
-    height: 100px !important;
-    min-height: 100px !important;
-    padding-top: 5px !important;
-    padding-bottom: 5px !important;
-    overflow: visible !important;
+    .site-header {
+        width: 100%;
+        height: 100px !important;
+        min-height: 100px !important;
+        padding: 5px 5% !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-wrap: nowrap !important;
+        gap: 18px !important;
+
+        position: relative;
+        z-index: 20;
+        overflow: visible !important;
+    }
+
+    /* Logo em formato de link */
+
+    .site-header > a.logo {
+        width: 220px !important;
+        height: 170px !important;
+        flex: 0 0 220px !important;
+
+        display: flex !important;
+        align-items: center;
+        justify-content: flex-start;
+
+        overflow: visible !important;
+    }
+
+    .site-header > a.logo img {
+        width: 220px !important;
+        height: 170px !important;
+        min-width: 220px !important;
+        min-height: 170px !important;
+        max-width: none !important;
+        max-height: none !important;
+
+        display: block !important;
+        object-fit: contain !important;
+    }
+
+    /* Compatibilidade com páginas que usam logo-container */
+
+    .site-header > .logo-container {
+        width: 220px;
+        height: 170px;
+        flex: 0 0 220px;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        overflow: visible;
+    }
+
+    .site-header > .logo-container .logo-image {
+        width: 220px !important;
+        height: 170px !important;
+        min-width: 220px !important;
+        min-height: 170px !important;
+        max-width: none !important;
+        max-height: none !important;
+
+        object-fit: contain !important;
+        flex-shrink: 0;
+    }
+
+    /* Elementos exclusivos do menu mobile */
+
+    .site-header #menu-toggle,
+    .site-header #mobile-account-link {
+        display: none !important;
+    }
+
+    /* Navegação desktop */
+
+    .site-header > nav#main-navigation {
+        width: auto !important;
+        min-width: 0;
+        flex: 1 1 auto;
+
+        display: flex !important;
+        align-items: center;
+        justify-content: flex-end;
+        flex-direction: row;
+
+        gap: 12px;
+
+        position: static;
+        padding: 0;
+
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+
+        transform: none;
+        overflow: visible;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    /* Links centralizados no espaço disponível */
+
+    .site-header .nav-links {
+        min-width: 0;
+        flex: 1 1 auto;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: nowrap;
+
+        gap: 2px;
+    }
+
+    .site-header .nav-links a {
+        padding: 10px 11px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    /* Conta */
+
+    .site-header .header-account {
+        flex: 0 0 auto;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+
+        gap: 8px;
+        margin-left: 8px;
+    }
+
+    /* Cabeçalho interno da sidebar não aparece no desktop */
+
+    .site-header .sidebar-header {
+        display: none !important;
+    }
+
+    .menu-backdrop {
+        display: none !important;
+    }
 }
 
-body:not(.credits-page) header .logo {
-    width: 220px !important;
-    height: 170px !important;
-    display: flex !important;
-    align-items: center;
-    justify-content: flex-start;
-    overflow: visible !important;
-}
+/* Ajuste do cabeçalho desktop em larguras menores */
 
-body:not(.credits-page) header .logo img {
-    width: 220px !important;
-    height: 170px !important;
-    min-width: 220px !important;
-    min-height: 170px !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: contain !important;
-    display: block !important;
-}
+@media (min-width: 801px) and (max-width: 1050px) {
 
-/* Créditos */
+    .site-header {
+        padding-left: 3% !important;
+        padding-right: 3% !important;
+        gap: 10px !important;
+    }
 
-.credits-page header {
-    height: 100px;
-    min-height: 100px;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    overflow: visible;
-}
+    .site-header > a.logo,
+    .site-header > .logo-container {
+        width: 150px !important;
+        height: 120px !important;
+        flex: 0 0 150px !important;
+    }
 
-.credits-page .logo-container .logo-image {
-    width: 220px !important;
-    height: 170px !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: contain;
-    flex-shrink: 0;
+    .site-header > a.logo img,
+    .site-header > .logo-container .logo-image {
+        width: 150px !important;
+        height: 120px !important;
+        min-width: 150px !important;
+        min-height: 120px !important;
+    }
+
+    .site-header > nav#main-navigation {
+        gap: 5px;
+    }
+
+    .site-header .nav-links {
+        gap: 0;
+    }
+
+    .site-header .nav-links a {
+        padding: 9px 6px;
+        font-size: 11px;
+    }
+
+    .site-header .header-account {
+        gap: 5px;
+        margin-left: 3px;
+    }
+
+    .site-header .header-account .account-link,
+    .site-header .header-account .account-user,
+    .site-header .header-account .account-logout {
+        min-height: 34px;
+        padding: 0 8px;
+        font-size: 10px;
+    }
 }
 
 /* ==========================================
@@ -2574,64 +2753,38 @@ body:not(.credits-page) header .logo img {
 ========================================== */
 
 @media (min-width: 801px) {
-    body:not(.credits-page) header.site-header {
-        width: 100%;
-        height: 100px !important;
-        min-height: 100px !important;
-        padding: 5px 5% !important;
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        flex-wrap: nowrap !important;
-        gap: 18px !important;
-        position: relative;
-        z-index: 20;
-        overflow: visible !important;
-    }
 
     .site-header #menu-toggle,
     .site-header #mobile-account-link {
         display: none !important;
     }
 
-    body:not(.credits-page) header.site-header > .logo {
-        width: 220px !important;
-        height: 170px !important;
-        flex: 0 0 220px !important;
-        display: flex !important;
-        align-items: center;
-        justify-content: flex-start;
-    }
-
-    body:not(.credits-page) header.site-header > .logo img {
-        width: 220px !important;
-        height: 170px !important;
-        min-width: 220px !important;
-        min-height: 170px !important;
-        object-fit: contain !important;
-    }
-
     .site-header > nav#main-navigation {
         width: auto !important;
         min-width: 0;
         flex: 1 1 auto;
+
         display: flex !important;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-end;
         flex-direction: row;
-        gap: 12px;
+
         position: static;
         padding: 0;
+
         background: transparent;
         border: 0;
         box-shadow: none;
+
         transform: none;
-        overflow: visible;
+        visibility: visible;
+        pointer-events: auto;
     }
 
     .site-header .nav-links {
         min-width: 0;
+        flex: 1 1 auto;
+
         display: flex;
         align-items: center;
         justify-content: center;
@@ -2640,17 +2793,17 @@ body:not(.credits-page) header .logo img {
     }
 
     .site-header .nav-links a {
-        padding: 10px 11px;
-        font-size: 13px;
         white-space: nowrap;
     }
 
     .site-header .header-account {
         flex: 0 0 auto;
+
         display: flex;
         align-items: center;
         justify-content: flex-end;
         gap: 8px;
+
         margin-left: 8px;
     }
 
@@ -2668,22 +2821,30 @@ body:not(.credits-page) header .logo img {
 ========================================== */
 
 @media (max-width: 800px) {
-    body:not(.credits-page) header.site-header {
+
+    /* Cabeçalho mobile — todas as páginas */
+
+    .site-header {
         width: 100% !important;
         height: 76px !important;
         min-height: 76px !important;
         padding: 5px 12px !important;
+
         display: grid !important;
         grid-template-columns: 42px minmax(0, 1fr) auto !important;
         grid-template-rows: 1fr !important;
+
         align-items: center !important;
         justify-content: stretch !important;
         gap: 0 8px !important;
+
         position: relative !important;
-        z-index: auto !important;
+        z-index: 902 !important;
         overflow: visible !important;
+
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
+
         background: #080b14ed !important;
     }
 
@@ -2692,17 +2853,21 @@ body:not(.credits-page) header .logo img {
     .site-header #menu-toggle {
         grid-column: 1;
         grid-row: 1;
+
         width: 40px;
         height: 40px;
         padding: 0;
+
         display: flex !important;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: 5px;
+
         background: #172033;
         border: 1px solid #35466e;
         border-radius: 10px;
+
         color: #f1f5f9;
         cursor: pointer;
         z-index: 2;
@@ -2713,8 +2878,10 @@ body:not(.credits-page) header .logo img {
         width: 19px;
         height: 2px;
         flex: 0 0 2px;
+
         border-radius: 2px;
         background: #f1f5f9;
+
         transition:
             transform 0.25s ease,
             opacity 0.2s ease,
@@ -2731,40 +2898,46 @@ body:not(.credits-page) header .logo img {
 
     /* Animação das três linhas para fechar */
 
-    .site-header.menu-open #menu-toggle span:first-child {
+    .site-header #menu-toggle.is-active span:first-child {
         transform: translateY(7px) rotate(45deg);
     }
 
-    .site-header.menu-open #menu-toggle span:nth-child(2) {
+    .site-header #menu-toggle.is-active span:nth-child(2) {
         opacity: 0;
     }
 
-    .site-header.menu-open #menu-toggle span:last-child {
+    .site-header #menu-toggle.is-active span:last-child {
         transform: translateY(-7px) rotate(-45deg);
     }
 
-    /* Logo centralizada */
+    /* Logo centralizada — inclusive nos Créditos */
 
-    body:not(.credits-page) header.site-header > a.logo {
+    .site-header > a.logo,
+    .site-header > .logo-container {
         grid-column: 2;
         grid-row: 1;
+
         width: 100% !important;
         height: 68px !important;
         min-width: 0 !important;
         min-height: 0 !important;
+
         display: flex !important;
         align-items: center;
         justify-content: center;
+
         overflow: visible !important;
     }
 
-    body:not(.credits-page) header.site-header > a.logo img {
+    .site-header > a.logo img,
+    .site-header > .logo-container .logo-image {
         width: 115px !important;
         height: 68px !important;
         min-width: 0 !important;
         min-height: 0 !important;
         max-width: 100% !important;
         max-height: 100% !important;
+
         object-fit: contain !important;
     }
 
@@ -2773,17 +2946,22 @@ body:not(.credits-page) header .logo img {
     .site-header #mobile-account-link {
         grid-column: 3;
         grid-row: 1;
+
         max-width: 115px;
         min-height: 35px;
         padding: 0 10px;
+
         display: inline-flex !important;
         align-items: center;
         justify-content: center;
+
         overflow: hidden;
+
         color: #dbeafe;
         background: #172033;
         border: 1px solid #35466e;
         border-radius: 9px;
+
         font-size: 11px;
         font-weight: 700;
         text-decoration: none;
@@ -2802,14 +2980,19 @@ body:not(.credits-page) header .logo img {
         position: fixed;
         inset: 0;
         z-index: 900;
+
         width: 100%;
         height: 100%;
         padding: 0;
+
         display: block;
+
         background: rgba(0, 0, 0, 0.72);
         border: 0;
+
         opacity: 1;
         cursor: pointer;
+
         animation: backdropFadeIn 0.25s ease both;
     }
 
@@ -2818,8 +3001,13 @@ body:not(.credits-page) header .logo img {
     }
 
     @keyframes backdropFadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
     }
 
     /* Painel lateral */
@@ -2829,41 +3017,66 @@ body:not(.credits-page) header .logo img {
         top: 0 !important;
         bottom: 0 !important;
         left: 0 !important;
-        z-index: 901 !important;
-        width: min(33.333vw, 340px) !important;
-        max-width: 33.333vw !important;
+
+        z-index: 903 !important;
+
+        /*
+           Painel com largura suficiente para os nomes
+           completos dos links, sem ocupar a tela toda.
+        */
+
+        width: min(82vw, 340px) !important;
+        max-width: min(82vw, 340px) !important;
         min-width: 0 !important;
+
+        height: 100vh !important;
         height: 100dvh !important;
+        max-height: 100vh !important;
         max-height: 100dvh !important;
+
         margin: 0 !important;
-        padding: 22px 10px 24px !important;
+        padding: 22px 18px 24px !important;
+
         display: flex !important;
         flex-direction: column !important;
         align-items: stretch !important;
         justify-content: flex-start !important;
+
         gap: 18px !important;
+
         overflow-x: hidden !important;
         overflow-y: auto !important;
         overscroll-behavior: contain;
+
         background:
             radial-gradient(circle at 0 0, #1e3a8a35, transparent 45%),
             #0c1424 !important;
+
         border: 0 !important;
         border-right: 1px solid #35466e !important;
         border-radius: 0 15px 15px 0 !important;
+
         box-shadow: 15px 0 45px rgba(0, 0, 0, 0.45) !important;
+
         transform: translateX(-105%) !important;
         visibility: hidden;
         pointer-events: none;
+
         transition:
             transform 0.28s ease,
             visibility 0s linear 0.28s !important;
     }
 
-    .site-header.menu-open > nav#main-navigation {
+    /*
+       O JavaScript adiciona sidebar-open ao body.
+       Este seletor acompanha exatamente esse comportamento.
+    */
+
+    body.sidebar-open .site-header > nav#main-navigation {
         transform: translateX(0) !important;
         visibility: visible;
         pointer-events: auto;
+
         transition:
             transform 0.28s ease,
             visibility 0s !important;
@@ -2874,33 +3087,40 @@ body:not(.credits-page) header .logo img {
     .site-header .sidebar-header {
         width: 100%;
         min-height: 38px;
+
         display: flex !important;
         align-items: center;
         justify-content: space-between;
+
         gap: 8px;
         padding-bottom: 13px;
+
         border-bottom: 1px solid #293b60;
     }
 
     .site-header .sidebar-title {
         color: #e2e8f0;
-        font-size: clamp(11px, 1.4vw, 15px);
+        font-size: 15px;
         font-weight: 700;
         letter-spacing: 0.5px;
     }
 
     .site-header .sidebar-close {
-        width: 27px;
-        height: 27px;
-        flex: 0 0 27px;
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+
         display: flex;
         align-items: center;
         justify-content: center;
+
         padding: 0;
+
         color: #cbd5e1;
         background: #172033;
         border: 1px solid #35466e;
         border-radius: 7px;
+
         font-size: 22px;
         line-height: 1;
     }
@@ -2915,27 +3135,33 @@ body:not(.credits-page) header .logo img {
 
     .site-header > nav#main-navigation .nav-links {
         width: 100%;
+
         display: flex !important;
         flex-direction: column !important;
         align-items: stretch !important;
         justify-content: flex-start !important;
+
         gap: 5px !important;
     }
 
     .site-header > nav#main-navigation .nav-links a {
         width: 100%;
         min-width: 0;
-        min-height: 38px;
-        padding: 9px 7px;
+        min-height: 43px;
+        padding: 10px 11px;
+
         display: flex;
         align-items: center;
         justify-content: flex-start;
+
         color: #cbd5e1;
         background: transparent;
-        border-radius: 7px;
-        font-size: clamp(10px, 1.25vw, 13px);
+        border-radius: 8px;
+
+        font-size: 13px;
         font-weight: 600;
         line-height: 1.4;
+
         text-align: left;
         white-space: normal;
         overflow-wrap: anywhere;
@@ -2961,11 +3187,14 @@ body:not(.credits-page) header .logo img {
         width: 100%;
         margin: auto 0 0 !important;
         padding-top: 15px;
+
         display: flex !important;
         flex-direction: column !important;
         align-items: stretch !important;
         justify-content: flex-end !important;
+
         gap: 8px !important;
+
         border-top: 1px solid #293b60;
     }
 
@@ -2975,39 +3204,36 @@ body:not(.credits-page) header .logo img {
         width: 100%;
         min-width: 0;
         max-width: 100%;
-        min-height: 36px;
+        min-height: 40px;
         height: auto;
-        padding: 8px 6px;
+        padding: 9px 10px;
+
         display: flex;
         align-items: center;
         justify-content: center;
+
         overflow: hidden;
-        font-size: clamp(10px, 1.2vw, 12px);
+
+        font-size: 12px;
         text-align: center;
         text-overflow: ellipsis;
         white-space: normal;
         overflow-wrap: anywhere;
     }
 
-    /* Evita rolagem da página com a sidebar aberta */
+    /* Impede a rolagem do conteúdo atrás da sidebar */
 
     body.sidebar-open {
         overflow: hidden !important;
-        touch-action: none;
     }
 
-    /* Ajuste dos banners no mobile */
+    /* Ajuste geral dos banners no mobile */
 
     .hero,
     .catalog-showcase,
     .discovery-section,
     .credits-page .credits-hero {
         isolation: isolate;
-    }
-
-    .hero,
-    .catalog-showcase,
-    .discovery-section {
         border-radius: 16px;
     }
 
@@ -3030,24 +3256,28 @@ body:not(.credits-page) header .logo img {
 ========================================== */
 
 @media (max-width: 450px) {
+
+    .site-header {
+        height: 68px !important;
+        min-height: 68px !important;
+        padding: 4px 8px !important;
+
+        grid-template-columns: 38px minmax(0, 1fr) auto !important;
+        gap: 0 6px !important;
+    }
+
     .site-header #menu-toggle {
         width: 36px;
         height: 36px;
     }
 
-    body:not(.credits-page) header.site-header {
-        height: 68px !important;
-        min-height: 68px !important;
-        padding: 4px 8px !important;
-        grid-template-columns: 38px minmax(0, 1fr) auto !important;
-        gap: 0 6px !important;
-    }
-
-    body:not(.credits-page) header.site-header > a.logo {
+    .site-header > a.logo,
+    .site-header > .logo-container {
         height: 60px !important;
     }
 
-    body:not(.credits-page) header.site-header > a.logo img {
+    .site-header > a.logo img,
+    .site-header > .logo-container .logo-image {
         width: 100px !important;
         height: 60px !important;
     }
@@ -3060,14 +3290,14 @@ body:not(.credits-page) header .logo img {
     }
 
     .site-header > nav#main-navigation {
-        width: min(33.333vw, 340px) !important;
-        max-width: 33.333vw !important;
-        padding: 18px 8px 20px !important;
+        width: min(84vw, 340px) !important;
+        max-width: min(84vw, 340px) !important;
+        padding: 18px 15px 20px !important;
     }
 
     .site-header > nav#main-navigation .nav-links a {
-        padding: 8px 5px;
-        font-size: 10px;
+        padding: 9px 10px;
+        font-size: 12px;
     }
 }
 
@@ -3087,15 +3317,19 @@ body:not(.credits-page) header .logo img {
     min-height: 390px;
     margin: 0 auto 85px;
     padding: 55px 65px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 35px;
+
     position: relative;
     isolation: isolate;
     overflow: hidden;
+
     border: 1px solid #35466e;
     border-radius: 22px;
+
     background:
         radial-gradient(circle at 82% 48%, #7c3aed35, transparent 32%),
         radial-gradient(circle at 100% 0%, #2563eb30, transparent 40%),
@@ -3107,9 +3341,11 @@ body:not(.credits-page) header .logo img {
     position: absolute;
     inset: 0;
     z-index: -1;
+
     background:
         linear-gradient(90deg, transparent 49%, #ffffff06 50%, transparent 51%),
         linear-gradient(0deg, transparent 49%, #ffffff06 50%, transparent 51%);
+
     background-size: 65px 65px;
     opacity: 0.4;
     pointer-events: none;
@@ -3126,6 +3362,7 @@ body:not(.credits-page) header .logo img {
     align-items: center;
     gap: 11px;
     margin-bottom: 24px;
+
     color: var(--primary);
     font-size: 11px;
     font-weight: 800;
@@ -3147,6 +3384,7 @@ body:not(.credits-page) header .logo img {
 
 .favorites-hero h1 span {
     display: block;
+
     background: linear-gradient(90deg, #60a5fa, #a78bfa, #c4b5fd);
     background-clip: text;
     -webkit-background-clip: text;
@@ -3166,6 +3404,7 @@ body:not(.credits-page) header .logo img {
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
+
     color: #94a3b8;
     font-size: 11px;
     font-weight: 600;
@@ -3194,9 +3433,11 @@ body:not(.credits-page) header .logo img {
     width: 310px;
     height: 310px;
     min-width: 310px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     position: relative;
     z-index: 1;
 }
@@ -3233,17 +3474,22 @@ body:not(.credits-page) header .logo img {
 .favorites-heart-symbol {
     width: 125px;
     height: 125px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     position: relative;
     z-index: 2;
+
     color: #fda4af;
     background: linear-gradient(145deg, #881337, #4c1d50);
     border: 1px solid #fb718577;
     border-radius: 35px;
+
     font-size: 55px;
     transform: rotate(-8deg);
+
     box-shadow:
         0 20px 55px #00000050,
         0 0 35px #fb718533,
@@ -3267,8 +3513,10 @@ body:not(.credits-page) header .logo img {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 25px;
+
     margin-bottom: 35px;
     padding-bottom: 25px;
+
     border-bottom: 1px solid var(--border);
 }
 
@@ -3307,6 +3555,7 @@ body:not(.credits-page) header .logo img {
     justify-content: flex-end;
     flex-wrap: wrap;
     gap: 12px;
+
     margin: 0;
     padding: 0;
     border: none;
@@ -3315,13 +3564,16 @@ body:not(.credits-page) header .logo img {
 .favorites-counter {
     min-height: 43px;
     padding: 10px 16px;
+
     display: inline-flex;
     align-items: center;
     gap: 10px;
+
     color: #c4b5fd;
     background: #7c3aed18;
     border: 1px solid #a78bfa35;
     border-radius: 10px;
+
     font-size: 12px;
     font-weight: 700;
 }
@@ -3340,16 +3592,20 @@ body:not(.credits-page) header .logo img {
 .clear-favorites-btn {
     min-height: 43px;
     padding: 10px 15px;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 9px;
+
     color: #fda4af;
     background: #88133720;
     border: 1px solid #fb718544;
     border-radius: 10px;
+
     font-size: 12px;
     font-weight: 700;
+
     transition:
         color 0.25s ease,
         background 0.25s ease,
@@ -3381,15 +3637,18 @@ body:not(.credits-page) header .logo img {
 
 .favorites-collection .movie-card {
     position: relative;
+
     background: linear-gradient(145deg, #172238, #0c1423);
     border: 1px solid #293b60;
     border-radius: 15px;
+
     box-shadow: 0 8px 25px #00000018;
 }
 
 .favorites-collection .movie-card:hover {
     transform: translateY(-7px);
     border-color: #818cf8;
+
     box-shadow:
         0 15px 35px #00000035,
         0 0 22px #6366f122;
@@ -3431,16 +3690,20 @@ body:not(.credits-page) header .logo img {
     min-height: 39px;
     margin-top: 14px;
     padding: 9px 12px;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
+
     color: #fda4af;
     background: #88133720;
     border: 1px solid #fb718544;
     border-radius: 9px;
+
     font-size: 11px;
     font-weight: 700;
+
     transition: all 0.25s ease;
 }
 
@@ -3456,17 +3719,23 @@ body:not(.credits-page) header .logo img {
     max-width: 680px;
     margin: 65px auto 35px;
     padding: 50px 35px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
+
     position: relative;
     overflow: hidden;
+
     text-align: center;
+
     background:
         radial-gradient(circle at 50% 0%, #7c3aed20, transparent 45%),
         linear-gradient(145deg, #141e31, #0e1523);
+
     border: 1px solid #35466e;
     border-radius: 20px;
+
     box-shadow: 0 15px 40px #00000020;
 }
 
@@ -3478,25 +3747,32 @@ body:not(.credits-page) header .logo img {
     width: 135px;
     height: 125px;
     margin-bottom: 22px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     position: relative;
 }
 
 .empty-favorites-circle {
     width: 88px;
     height: 88px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     position: relative;
     z-index: 2;
+
     color: #c4b5fd;
     background: #7c3aed25;
     border: 1px solid #a78bfa66;
     border-radius: 50%;
+
     font-size: 35px;
+
     box-shadow: 0 0 35px #7c3aed22;
 }
 
@@ -3519,6 +3795,7 @@ body:not(.credits-page) header .logo img {
     height: 5px;
     bottom: 15px;
     left: 15px;
+
     background: var(--secondary);
     box-shadow: 0 0 12px #a78bfa88;
 }
@@ -3575,6 +3852,7 @@ body:not(.credits-page) header .logo img {
     border: 1px solid #293b60;
     border-radius: 14px;
     background: #111827;
+
     transition:
         border-color 0.25s ease,
         box-shadow 0.25s ease,
@@ -3635,16 +3913,20 @@ body:not(.credits-page) header .logo img {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
+
     column-gap: 18px;
     row-gap: 6px;
+
     margin: 9px 0 10px;
 }
 
 .movie-metadata .movie-year,
 .movie-metadata .movie-rating {
     min-height: 22px;
+
     display: inline-flex;
     align-items: center;
+
     margin: 0;
 }
 
@@ -3692,6 +3974,7 @@ body:not(.credits-page) header .logo img {
     .favorites-hero {
         min-height: auto;
         padding: 25px 20px;
+
         flex-direction: row;
         align-items: center;
         gap: 10px;
@@ -3728,7 +4011,9 @@ body:not(.credits-page) header .logo img {
         min-width: 0;
         height: auto;
         aspect-ratio: 1;
+
         flex: 0 0 clamp(90px, 23vw, 170px);
+
         margin: 0;
         transform: scale(0.75);
     }
@@ -3922,10 +4207,12 @@ body:not(.credits-page) header .logo img {
     .hero {
         min-height: auto;
         padding: 25px 20px;
+
         display: flex;
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
+
         gap: 12px;
     }
 
@@ -3939,7 +4226,9 @@ body:not(.credits-page) header .logo img {
         min-width: 0;
         height: auto;
         aspect-ratio: 1;
+
         flex: 0 0 clamp(115px, 25vw, 190px);
+
         margin: 0;
         transform: none;
     }
@@ -3998,10 +4287,12 @@ body:not(.credits-page) header .logo img {
 
     .discovery-section {
         min-height: auto;
+
         display: flex;
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
+
         gap: 14px;
         padding: 28px 20px;
     }
@@ -4026,6 +4317,7 @@ body:not(.credits-page) header .logo img {
         min-width: 0;
         height: auto;
         aspect-ratio: 4 / 3;
+
         flex: 0 0 35%;
     }
 
@@ -4033,9 +4325,11 @@ body:not(.credits-page) header .logo img {
 
     .catalog-showcase {
         min-height: auto;
+
         display: grid;
         grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
         align-items: center;
+
         gap: 8px;
         padding: 28px 18px;
     }
@@ -4079,6 +4373,7 @@ body:not(.credits-page) header .logo img {
         display: grid;
         grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
         align-items: center;
+
         gap: 12px;
         padding: 28px 20px;
     }
