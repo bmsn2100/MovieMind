@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -85,7 +86,6 @@
             color: #ffffff;
         }
 
-
         /* ==========================================
            USUÁRIO AUTENTICADO
         ========================================== */
@@ -127,7 +127,6 @@
             outline-offset: 3px;
         }
 
-
         /* ==========================================
            BOTÃO SAIR
         ========================================== */
@@ -166,116 +165,35 @@
             cursor: wait;
         }
 
-
         /* ==========================================
-           TABLETS
+           ELEMENTOS DA SIDEBAR
         ========================================== */
 
-        @media (max-width: 900px) {
-
-            .header-account {
-                gap: 6px;
-                margin-left: 5px;
-            }
-
-            .account-link {
-                min-height: 35px;
-                padding: 0 10px;
-                font-size: 11px;
-            }
-
-            .account-user {
-                min-height: 35px;
-                max-width: 120px;
-                padding: 0 10px;
-                font-size: 11px;
-            }
-
-            .account-logout {
-                min-height: 35px;
-                padding: 0 10px;
-                font-size: 11px;
-            }
+        .menu-toggle,
+        .mobile-account-link {
+            display: none;
         }
 
-
-        /* ==========================================
-           CELULARES
-        ========================================== */
-
-        @media (max-width: 520px) {
-
-            .header-account {
-                width: 100%;
-                max-width: 100%;
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 8px;
-                margin: 10px 0 0;
-            }
-
-            .account-link {
-                min-height: 36px;
-                padding: 0 13px;
-                font-size: 11px;
-            }
-
-            .account-user {
-                min-height: 36px;
-                max-width: min(170px, 55vw);
-                padding: 0 11px;
-                font-size: 11px;
-            }
-
-            .account-logout {
-                min-height: 36px;
-                padding: 0 12px;
-                font-size: 11px;
-            }
+        .sidebar-header {
+            display: none;
         }
 
-
-        /* ==========================================
-           CELULARES PEQUENOS
-        ========================================== */
-
-        @media (max-width: 380px) {
-
-            .header-account {
-                gap: 7px;
-            }
-
-            .account-link {
-                min-height: 34px;
-                padding: 0 10px;
-                font-size: 10px;
-            }
-
-            .account-user {
-                min-height: 34px;
-                max-width: 145px;
-                padding: 0 9px;
-                font-size: 10px;
-            }
-
-            .account-logout {
-                min-height: 34px;
-                padding: 0 10px;
-                font-size: 10px;
-            }
+        .menu-backdrop {
+            display: none;
         }
-
 
         /* ==========================================
            ACESSIBILIDADE
         ========================================== */
 
         @media (prefers-reduced-motion: reduce) {
-
             .account-link,
             .account-user,
-            .account-logout {
-                transition: none;
+            .account-logout,
+            .menu-toggle span,
+            .menu-backdrop,
+            #main-navigation {
+                transition: none !important;
             }
         }
     </style>
@@ -285,90 +203,150 @@
 
     <!-- ==========================================
          CABEÇALHO
-    =========================================== -->
+    ========================================== -->
 
-    <header>
+    <header class="site-header" id="site-header">
+
+        <!-- BOTÃO HAMBÚRGUER -->
+
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="main-navigation"
+        >
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+
+        <!-- LOGO -->
 
         <a
             href="/"
             class="logo"
             aria-label="MovieMind - Página inicial"
         >
-
             <img
                 src="{{ url_for('static', filename='images/moviemind-logo.png') }}"
                 alt="MovieMind"
             >
-
         </a>
 
+        <!-- ATALHO DA CONTA NO CELULAR -->
 
-        <nav aria-label="Navegação principal">
+        <a
+            href="/cadastro"
+            class="mobile-account-link"
+            id="mobile-account-link"
+        >
+            Criar conta
+        </a>
 
-            <a href="/">
-                Início
-            </a>
+        <!-- NAVEGAÇÃO / SIDEBAR -->
 
-            <a href="/catalogo">
-                Catálogo
-            </a>
-
-            <a
-                href="/favoritos"
-                class="active"
-                aria-current="page"
-            >
-                Favoritos
-            </a>
-
-            <a href="/recomendacoes">
-                Recomendações
-            </a>
-
-            <a href="/creditos">
-                Créditos
-            </a>
-
-        </nav>
-
-
-        <!-- ACESSO À CONTA -->
-
-        <div
-            class="header-account"
-            id="header-account"
-            aria-live="polite"
-            aria-busy="true"
-            aria-label="Acesso à conta"
+        <nav
+            id="main-navigation"
+            aria-label="Navegação principal"
+            aria-hidden="true"
         >
 
-            <a href="/login" class="account-link">
-                Entrar
-            </a>
+            <div class="sidebar-header">
 
-            <a
-                href="/cadastro"
-                class="account-link account-link-primary"
+                <span class="sidebar-title">
+                    Navegação
+                </span>
+
+                <button
+                    class="sidebar-close"
+                    id="sidebar-close"
+                    type="button"
+                    aria-label="Fechar menu"
+                >
+                    <span aria-hidden="true">×</span>
+                </button>
+
+            </div>
+
+            <div class="nav-links">
+
+                <a href="/">
+                    Início
+                </a>
+
+                <a href="/catalogo">
+                    Catálogo
+                </a>
+
+                <a
+                    href="/favoritos"
+                    class="active"
+                    aria-current="page"
+                >
+                    Favoritos
+                </a>
+
+                <a href="/recomendacoes">
+                    Recomendações
+                </a>
+
+                <a href="/creditos">
+                    Créditos
+                </a>
+
+            </div>
+
+            <!-- ACESSO À CONTA -->
+
+            <div
+                class="header-account"
+                id="header-account"
+                aria-live="polite"
+                aria-busy="true"
+                aria-label="Acesso à conta"
             >
-                Criar conta
-            </a>
 
-        </div>
+                <a href="/login" class="account-link">
+                    Entrar
+                </a>
+
+                <a
+                    href="/cadastro"
+                    class="account-link account-link-primary"
+                >
+                    Criar conta
+                </a>
+
+            </div>
+
+        </nav>
 
     </header>
 
 
+    <!-- ==========================================
+         FUNDO ESCURECIDO DA SIDEBAR
+    ========================================== -->
+
+    <button
+        class="menu-backdrop"
+        id="menu-backdrop"
+        type="button"
+        aria-label="Fechar menu"
+        tabindex="-1"
+        hidden
+    ></button>
+
 
     <!-- ==========================================
          CONTEÚDO PRINCIPAL
-    =========================================== -->
+    ========================================== -->
 
     <main class="favorites-page">
 
-
-        <!-- ======================================
-             DESTAQUE DA COLEÇÃO
-        ======================================= -->
+        <!-- DESTAQUE DA COLEÇÃO -->
 
         <section
             class="favorites-hero"
@@ -385,7 +363,6 @@
 
                 </span>
 
-
                 <h1 id="favorites-hero-title">
 
                     Histórias que
@@ -394,12 +371,10 @@
 
                 </h1>
 
-
                 <p>
                     Reúna os filmes que conquistaram você.
                     Sua coleção particular de grandes histórias começa aqui.
                 </p>
-
 
                 <div class="favorites-hero-details">
 
@@ -411,12 +386,10 @@
 
                     </span>
 
-
                     <span
                         class="favorites-detail-divider"
                         aria-hidden="true"
                     ></span>
-
 
                     <span>
 
@@ -429,7 +402,6 @@
                 </div>
 
             </div>
-
 
             <!-- ELEMENTO DECORATIVO -->
 
@@ -444,7 +416,6 @@
 
                 <div class="favorites-orbit favorites-orbit-two"></div>
 
-
                 <div class="favorites-heart-symbol">
 
                     <i class="fa-solid fa-heart"></i>
@@ -454,7 +425,6 @@
             </div>
 
         </section>
-
 
 
         <!-- ======================================
@@ -474,20 +444,17 @@
                         SUA SELEÇÃO
                     </span>
 
-
                     <h2 id="favorites-collection-title">
 
                         Minha <span>coleção.</span>
 
                     </h2>
 
-
                     <p>
                         Os filmes que você escolheu guardar.
                     </p>
 
                 </div>
-
 
                 <!-- CONTROLES DA COLEÇÃO -->
 
@@ -505,7 +472,6 @@
                         </span>
 
                     </div>
-
 
                     <button
                         id="clear-favorites"
@@ -526,10 +492,7 @@
             </div>
 
 
-
-            <!-- ==================================
-                 FILMES FAVORITOS
-            =================================== -->
+            <!-- FILMES FAVORITOS -->
 
             <div
                 id="favorites-grid"
@@ -539,10 +502,7 @@
             ></div>
 
 
-
-            <!-- ==================================
-                 ESTADO VAZIO
-            =================================== -->
+            <!-- ESTADO VAZIO -->
 
             <div
                 id="empty-favorites"
@@ -558,7 +518,6 @@
 
                     </div>
 
-
                     <span
                         class="empty-decoration empty-decoration-one"
                     ></span>
@@ -569,22 +528,18 @@
 
                 </div>
 
-
                 <span class="empty-favorites-label">
                     SUA COLEÇÃO COMEÇA AQUI
                 </span>
-
 
                 <h2>
                     Ainda não há histórias por aqui.
                 </h2>
 
-
                 <p>
                     Explore o catálogo, descubra novos filmes e salve
                     aqueles que merecem um lugar especial na sua coleção.
                 </p>
-
 
                 <a href="/catalogo" class="btn btn-primary">
 
@@ -603,15 +558,13 @@
     </main>
 
 
-
     <!-- ==========================================
          RODAPÉ
-    =========================================== -->
+    ========================================== -->
 
     <footer class="site-footer">
 
         <div class="footer-content">
-
 
             <div class="footer-brand">
 
@@ -619,11 +572,9 @@
                     MovieMind<span class="footer-dot">.</span>
                 </strong>
 
-
                 <p>
                     Seu universo cinematográfico.
                 </p>
-
 
                 <p>
                     Conectando pessoas a histórias que merecem ser descobertas.
@@ -631,13 +582,11 @@
 
             </div>
 
-
             <div class="footer-bottom">
 
                 <p>
                     © 2026 MovieMind. Todos os direitos reservados.
                 </p>
-
 
                 <p>
                     Feito para quem ama descobrir novos filmes.
@@ -650,27 +599,178 @@
     </footer>
 
 
-
     <!-- ==========================================
          SISTEMA DE FAVORITOS
-    =========================================== -->
+    ========================================== -->
 
     <script src="{{ url_for('static', filename='js/favoritos.js') }}"></script>
 
 
-
     <!-- ==========================================
-         GERENCIAMENTO DA CONTA
-    =========================================== -->
+         SIDEBAR / MENU HAMBÚRGUER
+    ========================================== -->
 
     <script>
     (() => {
         "use strict";
 
+        const header = document.getElementById("site-header");
+        const menuButton = document.getElementById("menu-toggle");
+        const closeButton = document.getElementById("sidebar-close");
+        const navigation = document.getElementById("main-navigation");
+        const backdrop = document.getElementById("menu-backdrop");
 
-        // =====================================
-        // ENDPOINTS DA AUTENTICAÇÃO
-        // =====================================
+        if (
+            !header ||
+            !menuButton ||
+            !navigation ||
+            !backdrop
+        ) {
+            return;
+        }
+
+        const mobileQuery = window.matchMedia("(max-width: 800px)");
+
+        function updateMenuState(isOpen, returnFocus = false) {
+
+            const isMobile = mobileQuery.matches;
+            const shouldOpen = isMobile && Boolean(isOpen);
+
+            header.classList.toggle("menu-open", shouldOpen);
+
+            document.body.classList.toggle(
+                "sidebar-open",
+                shouldOpen
+            );
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(shouldOpen)
+            );
+
+            menuButton.setAttribute(
+                "aria-label",
+                shouldOpen ? "Fechar menu" : "Abrir menu"
+            );
+
+            navigation.setAttribute(
+                "aria-hidden",
+                String(isMobile && !shouldOpen)
+            );
+
+            backdrop.hidden = !shouldOpen;
+
+            if (shouldOpen) {
+
+                const firstMenuItem = navigation.querySelector(
+                    ".sidebar-close, .nav-links a, .header-account a, .header-account button"
+                );
+
+                if (firstMenuItem) {
+                    firstMenuItem.focus();
+                }
+
+            } else if (returnFocus && isMobile) {
+
+                menuButton.focus();
+
+            }
+        }
+
+        function openMenu() {
+            updateMenuState(true);
+        }
+
+        function closeMenu(returnFocus = false) {
+            updateMenuState(false, returnFocus);
+        }
+
+        function toggleMenu() {
+
+            const isOpen = header.classList.contains("menu-open");
+
+            if (isOpen) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        }
+
+        // ABRIR E FECHAR PELO HAMBÚRGUER
+
+        menuButton.addEventListener("click", toggleMenu);
+
+        // FECHAR PELO BOTÃO INTERNO
+
+        if (closeButton) {
+            closeButton.addEventListener("click", () => {
+                closeMenu(true);
+            });
+        }
+
+        // FECHAR AO CLICAR FORA DA SIDEBAR
+
+        backdrop.addEventListener("click", () => {
+            closeMenu(true);
+        });
+
+        // FECHAR AO ACESSAR UMA PÁGINA
+
+        navigation.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", () => {
+                closeMenu();
+            });
+
+        });
+
+        // FECHAR COM ESC
+
+        document.addEventListener("keydown", event => {
+
+            if (
+                event.key === "Escape" &&
+                header.classList.contains("menu-open")
+            ) {
+                closeMenu(true);
+            }
+
+        });
+
+        // AJUSTAR QUANDO A TELA MUDA DE TAMANHO
+
+        function handleViewportChange() {
+
+            closeMenu();
+
+            navigation.setAttribute(
+                "aria-hidden",
+                String(mobileQuery.matches)
+            );
+
+        }
+
+        if (typeof mobileQuery.addEventListener === "function") {
+            mobileQuery.addEventListener("change", handleViewportChange);
+        } else {
+            mobileQuery.addListener(handleViewportChange);
+        }
+
+        // ESTADO INICIAL
+
+        updateMenuState(false);
+
+    })();
+    </script>
+
+
+    <!-- ==========================================
+         GERENCIAMENTO DA CONTA
+    ========================================== -->
+
+    <script>
+    (() => {
+        "use strict";
 
         const ACCOUNT_API = {
             ME: "/api/auth/me",
@@ -678,19 +778,64 @@
             LOGOUT: "/api/auth/logout"
         };
 
-
         const accountContainer = document.getElementById(
             "header-account"
         );
 
+        const mobileAccountLink = document.getElementById(
+            "mobile-account-link"
+        );
 
         if (!accountContainer) {
             return;
         }
 
-
         let csrfToken = "";
 
+
+        // =====================================
+        // OBTER O NOME DO USUÁRIO
+        // =====================================
+
+        function getDisplayName(user) {
+
+            const possibleNames = [
+                user.name,
+                user.full_name,
+                user.username,
+                user.nome,
+                user.first_name,
+                user.display_name
+            ];
+
+            for (const value of possibleNames) {
+
+                if (typeof value !== "string") {
+                    continue;
+                }
+
+                const name = value.trim();
+
+                if (!name) {
+                    continue;
+                }
+
+                const normalized = name.toLocaleLowerCase("pt-BR");
+
+                if (
+                    normalized === "minha conta" ||
+                    normalized === "minha conta." ||
+                    normalized === "perfil" ||
+                    normalized === "usuário"
+                ) {
+                    continue;
+                }
+
+                return name;
+            }
+
+            return "Perfil";
+        }
 
 
         // =====================================
@@ -701,13 +846,11 @@
 
             accountContainer.replaceChildren();
 
-
             const loginLink = document.createElement("a");
 
             loginLink.href = "/login";
             loginLink.className = "account-link";
             loginLink.textContent = "Entrar";
-
 
             const registerLink = document.createElement("a");
 
@@ -715,20 +858,28 @@
             registerLink.className = "account-link account-link-primary";
             registerLink.textContent = "Criar conta";
 
-
             accountContainer.append(
                 loginLink,
                 registerLink
             );
-
 
             accountContainer.setAttribute(
                 "aria-busy",
                 "false"
             );
 
-        }
+            if (mobileAccountLink) {
 
+                mobileAccountLink.href = "/cadastro";
+                mobileAccountLink.textContent = "Criar conta";
+
+                mobileAccountLink.setAttribute(
+                    "aria-label",
+                    "Criar conta"
+                );
+
+            }
+        }
 
 
         // =====================================
@@ -737,37 +888,21 @@
 
         function renderUser(user) {
 
-            if (
-                !user ||
-                typeof user.display_name !== "string"
-            ) {
-
-                renderGuest();
-
-                return;
-
-            }
-
-
             accountContainer.replaceChildren();
 
-
-            // Nome do usuário com acesso ao perfil.
+            const displayName = getDisplayName(user);
 
             const profileLink = document.createElement("a");
 
             profileLink.href = "/perfil";
             profileLink.className = "account-user";
-            profileLink.textContent = user.display_name;
+            profileLink.textContent = displayName;
             profileLink.title = "Ver e editar perfil";
 
             profileLink.setAttribute(
                 "aria-label",
-                `Ver e editar o perfil de ${user.display_name}`
+                `Ver e editar o perfil de ${displayName}`
             );
-
-
-            // Botão para encerrar a sessão.
 
             const logoutButton = document.createElement("button");
 
@@ -780,20 +915,28 @@
                 logout
             );
 
-
             accountContainer.append(
                 profileLink,
                 logoutButton
             );
-
 
             accountContainer.setAttribute(
                 "aria-busy",
                 "false"
             );
 
-        }
+            if (mobileAccountLink) {
 
+                mobileAccountLink.href = "/perfil";
+                mobileAccountLink.textContent = displayName;
+
+                mobileAccountLink.setAttribute(
+                    "aria-label",
+                    `Abrir perfil de ${displayName}`
+                );
+
+            }
+        }
 
 
         // =====================================
@@ -814,16 +957,13 @@
 
                 });
 
-
                 if (!response.ok) {
                     return false;
                 }
 
-
                 const data = await response.json();
 
                 csrfToken = data.csrf_token || "";
-
 
                 return Boolean(csrfToken);
 
@@ -834,13 +974,10 @@
                     error
                 );
 
-
                 return false;
 
             }
-
         }
-
 
 
         // =====================================
@@ -861,7 +998,6 @@
 
                 });
 
-
                 if (!response.ok) {
 
                     throw new Error(
@@ -870,16 +1006,14 @@
 
                 }
 
-
                 const data = await response.json();
 
                 csrfToken = data.csrf_token || "";
 
-
                 if (
                     data.authenticated &&
                     data.user &&
-                    typeof data.user.display_name === "string"
+                    typeof data.user === "object"
                 ) {
 
                     renderUser(data.user);
@@ -897,13 +1031,10 @@
                     error
                 );
 
-
                 renderGuest();
 
             }
-
         }
-
 
 
         // =====================================
@@ -914,19 +1045,14 @@
 
             const button = event.currentTarget;
 
-
             button.disabled = true;
             button.textContent = "Saindo...";
 
-
             try {
-
-                // Recuperar o token caso ainda não esteja disponível.
 
                 if (!csrfToken) {
 
                     const tokenLoaded = await loadCsrfToken();
-
 
                     if (!tokenLoaded) {
 
@@ -935,12 +1061,7 @@
                         );
 
                     }
-
                 }
-
-
-
-                // Solicitar encerramento da sessão.
 
                 const response = await fetch(ACCOUNT_API.LOGOUT, {
 
@@ -954,18 +1075,13 @@
 
                 });
 
-
                 const data = await response.json();
-
 
                 if (!response.ok || !data.success) {
 
                     if (response.status === 403) {
-
                         csrfToken = "";
-
                     }
-
 
                     throw new Error(
                         data.message ||
@@ -973,10 +1089,6 @@
                     );
 
                 }
-
-
-
-                // Avisar os demais componentes da aplicação.
 
                 window.dispatchEvent(
                     new CustomEvent("moviemind:auth-changed", {
@@ -988,11 +1100,7 @@
                     })
                 );
 
-
-                // Retornar à página inicial.
-
                 window.location.replace("/");
-
 
             } catch (error) {
 
@@ -1001,10 +1109,8 @@
                     error
                 );
 
-
                 button.disabled = false;
                 button.textContent = "Sair";
-
 
                 alert(
                     error.message ||
@@ -1012,9 +1118,28 @@
                 );
 
             }
-
         }
 
+
+        // =====================================
+        // ATUALIZAÇÃO DA AUTENTICAÇÃO
+        // =====================================
+
+        window.addEventListener(
+            "moviemind:auth-changed",
+            event => {
+
+                if (
+                    event.detail &&
+                    event.detail.user === null
+                ) {
+                    renderGuest();
+                } else {
+                    checkAccount();
+                }
+
+            }
+        );
 
 
         // =====================================

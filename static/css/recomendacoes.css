@@ -1,8 +1,8 @@
+
 /* =====================================================
    MOVIEMIND — QUESTIONÁRIO E RECOMENDAÇÕES
    IDENTIDADE VISUAL E RESPONSIVIDADE
 ===================================================== */
-
 
 /* =====================================================
    CONFIGURAÇÕES GERAIS
@@ -13,25 +13,21 @@
     --rec-surface: #111827;
     --rec-surface-light: #172238;
     --rec-surface-hover: #1c2940;
-
     --rec-border: #293b60;
     --rec-border-light: #35466e;
-
     --rec-primary: #60a5fa;
     --rec-secondary: #a78bfa;
-
     --rec-text: #f1f5f9;
     --rec-muted: #94a3b8;
 
     width: 100%;
     max-width: 100%;
     min-width: 0;
-
     overflow-x: hidden;
     padding-top: 1px;
 
     color: var(--rec-text);
-    font-family: 'Inter', Arial, sans-serif;
+    font-family: Inter, Arial, sans-serif;
 
     background:
         radial-gradient(
@@ -69,7 +65,6 @@
     display: none !important;
 }
 
-
 /* =====================================================
    BANNER PRINCIPAL
 ===================================================== */
@@ -78,15 +73,11 @@
     width: 100%;
     max-width: 1450px;
     min-height: 390px;
-
     margin: 35px auto 75px;
     padding: 55px 65px;
 
     display: grid;
-    grid-template-columns:
-        minmax(0, 1.05fr)
-        minmax(0, 0.95fr);
-
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     align-items: center;
     gap: 35px;
 
@@ -123,7 +114,6 @@
 .recommendation-main .recommendation-hero::before,
 .recommendation-main .questionnaire-section::before {
     content: "";
-
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -153,34 +143,29 @@
 
 .recommendation-main .recommendation-hero::after {
     content: "";
-
     position: absolute;
     top: -280px;
     left: -170px;
 
     width: 420px;
     height: 420px;
-
     z-index: -1;
 
     border-radius: 50%;
-
     background: rgba(37, 99, 235, 0.18);
     filter: blur(90px);
 
     pointer-events: none;
 }
 
-
 /* =====================================================
    CONTEÚDO DO BANNER
 ===================================================== */
 
 .recommendation-main .recommendation-hero .hero-content {
+    min-width: 0;
     position: relative;
     z-index: 2;
-
-    min-width: 0;
 }
 
 .recommendation-main .section-tag {
@@ -189,37 +174,32 @@
     gap: 10px;
 
     color: #93c5fd;
-
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
-
     text-transform: uppercase;
 }
 
 .recommendation-main .tag-dot {
     width: 7px;
     height: 7px;
-
     flex-shrink: 0;
 
     border-radius: 50%;
-
     background: var(--rec-primary);
     box-shadow: 0 0 12px rgba(96, 165, 250, 0.7);
 }
 
 .recommendation-main .recommendation-hero .hero-content h1 {
     max-width: 650px;
-
     margin: 25px 0 0;
 
     color: #f8fafc;
-
     font-size: clamp(42px, 4.5vw, 62px);
     font-weight: 800;
     line-height: 1.12;
     letter-spacing: -2.8px;
+    overflow-wrap: anywhere;
 }
 
 .recommendation-main .recommendation-hero .hero-content h1 span {
@@ -235,30 +215,24 @@
 
     background-clip: text;
     -webkit-background-clip: text;
-
     color: transparent;
 }
 
 .recommendation-main .recommendation-hero .hero-content > p {
     max-width: 520px;
-
     margin: 23px 0 0;
 
     color: #a8b4ca;
-
     font-size: 14px;
     line-height: 1.9;
 }
 
 .recommendation-main .recommendation-hero .hero-note {
     margin-top: 18px;
-
     color: #718096;
-
     font-size: 11px;
     line-height: 1.6;
 }
-
 
 /* =====================================================
    BOTÕES PRINCIPAIS
@@ -267,7 +241,7 @@
 .recommendation-main .start-recommendation-btn,
 .recommendation-main .start-questionnaire-btn {
     min-height: 51px;
-
+    max-width: 100%;
     margin-top: 29px;
     padding: 0 23px;
 
@@ -285,13 +259,12 @@
         #7c3aed
     );
 
-    color: #fff;
-
+    color: #ffffff;
     font-family: inherit;
     font-size: 13px;
     font-weight: 700;
-
     text-decoration: none;
+    line-height: 1.3;
 
     cursor: pointer;
 
@@ -306,9 +279,7 @@
 .recommendation-main .start-recommendation-btn:hover,
 .recommendation-main .start-questionnaire-btn:hover {
     transform: translateY(-3px);
-
     filter: brightness(1.08);
-
     text-decoration: none;
 
     box-shadow: 0 12px 28px rgba(79, 70, 229, 0.32);
@@ -330,7 +301,6 @@
 .recommendation-main .start-recommendation-btn span,
 .recommendation-main .start-questionnaire-btn span {
     font-size: 19px;
-
     transition: transform 0.25s ease;
 }
 
@@ -339,7 +309,6 @@
     transform: translateX(4px);
 }
 
-
 /* =====================================================
    IMAGEM DO BANNER
 ===================================================== */
@@ -347,12 +316,10 @@
 .recommendation-main .recommendation-hero .hero-visual {
     width: 100%;
     height: 340px;
-
     min-width: 0;
 
     position: relative;
     isolation: isolate;
-
     overflow: hidden;
 
     border: 1px solid rgba(148, 163, 184, 0.20);
@@ -371,7 +338,6 @@
     height: 100%;
 
     display: block;
-
     object-fit: cover;
     object-position: center;
 
@@ -385,7 +351,6 @@
 .recommendation-main .hero-image-overlay {
     position: absolute;
     inset: 0;
-
     z-index: 1;
 
     background: linear-gradient(
@@ -398,7 +363,6 @@
 
 .recommendation-main .hero-visual-caption {
     position: absolute;
-
     z-index: 2;
 
     right: 20px;
@@ -408,11 +372,9 @@
 
 .recommendation-main .hero-visual-caption span {
     display: inline-block;
-
     margin-bottom: 9px;
 
     color: #93c5fd;
-
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.7px;
@@ -420,16 +382,13 @@
 
 .recommendation-main .hero-visual-caption h3 {
     max-width: 320px;
-
     margin: 0;
 
     color: #f8fafc;
-
     font-size: clamp(21px, 2.5vw, 29px);
     line-height: 1.2;
     font-weight: 800;
 }
-
 
 /* =====================================================
    SEÇÃO COMO FUNCIONA
@@ -474,7 +433,6 @@
 
 .recommendation-main .how-it-works::before {
     content: "";
-
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -503,9 +461,7 @@
 
 .recommendation-main .how-it-works::after {
     content: "";
-
     position: absolute;
-
     top: -180px;
     left: 50%;
 
@@ -513,7 +469,6 @@
     height: 260px;
 
     transform: translateX(-50%);
-
     border-radius: 50%;
 
     background: rgba(59, 130, 246, 0.12);
@@ -521,7 +476,6 @@
 
     pointer-events: none;
 }
-
 
 /* =====================================================
    TÍTULOS DAS SEÇÕES
@@ -556,7 +510,6 @@
     border-radius: 30px;
 
     background: rgba(37, 99, 235, 0.08);
-
     color: #93c5fd;
 
     font-size: 10px;
@@ -567,22 +520,17 @@
 
 .recommendation-main .how-it-works .section-heading > .section-tag::before {
     content: "";
-
     width: 6px;
     height: 6px;
-
     flex-shrink: 0;
 
     border-radius: 50%;
-
     background: #60a5fa;
-
     box-shadow: 0 0 10px rgba(96, 165, 250, 0.8);
 }
 
 .recommendation-main .how-it-works .section-heading h2 {
     margin: 0;
-
     color: #f1f5f9;
 
     font-size: clamp(32px, 3.5vw, 40px);
@@ -593,15 +541,12 @@
 
 .recommendation-main .how-it-works .section-heading p {
     max-width: 460px;
-
     margin: 14px 0 0;
 
     color: #94a3b8;
-
     font-size: 14px;
     line-height: 1.75;
 }
-
 
 /* =====================================================
    ETAPAS — GRADE
@@ -610,7 +555,6 @@
 .recommendation-main .steps-grid {
     width: 100%;
     max-width: 1120px;
-
     margin: 0 auto;
 
     display: grid;
@@ -623,7 +567,6 @@
     z-index: 1;
 }
 
-
 /* =====================================================
    CARTÕES DAS ETAPAS
 ===================================================== */
@@ -631,7 +574,6 @@
 .recommendation-main .step-card {
     min-width: 0;
     min-height: 255px;
-
     padding: 30px 27px;
 
     position: relative;
@@ -670,7 +612,6 @@
 
 .recommendation-main .step-card::before {
     content: "";
-
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -689,9 +630,7 @@
 
 .recommendation-main .step-card::after {
     content: "";
-
     position: absolute;
-
     top: 0;
     left: 25px;
     right: 25px;
@@ -717,7 +656,6 @@
 
 .recommendation-main .step-card:hover {
     transform: translateY(-7px);
-
     border-color: rgba(129, 140, 248, 0.72);
 
     box-shadow:
@@ -735,20 +673,17 @@
     opacity: 1;
 }
 
-
 /* =====================================================
    NUMERAÇÃO E ÍCONES DAS ETAPAS
 ===================================================== */
 
 .recommendation-main .step-number {
     position: absolute;
-
     top: 25px;
     right: 25px;
 
     min-width: 36px;
     height: 27px;
-
     padding: 0 9px;
 
     display: flex;
@@ -759,7 +694,6 @@
     border-radius: 20px;
 
     background: rgba(96, 165, 250, 0.07);
-
     color: #8da4c9;
 
     font-size: 11px;
@@ -774,7 +708,6 @@
 
 .recommendation-main .step-card:hover .step-number {
     color: #bfdbfe;
-
     border-color: rgba(96, 165, 250, 0.40);
     background: rgba(96, 165, 250, 0.14);
 }
@@ -796,7 +729,6 @@
     );
 
     color: #bfdbfe;
-
     font-size: 25px;
 
     box-shadow:
@@ -819,7 +751,6 @@
         0 0 20px rgba(124, 58, 237, 0.13);
 }
 
-
 /* =====================================================
    TEXTOS DAS ETAPAS
 ===================================================== */
@@ -828,7 +759,6 @@
     margin: 24px 0 0;
 
     color: #eaf2ff;
-
     font-size: 16px;
     font-weight: 750;
     line-height: 1.4;
@@ -839,11 +769,9 @@
     margin: 11px 0 0;
 
     color: #94a3b8;
-
     font-size: 12px;
     line-height: 1.85;
 }
-
 
 /* =====================================================
    ÁREA DO QUESTIONÁRIO
@@ -890,21 +818,16 @@
 
 .recommendation-main .questionnaire-section::after {
     content: "";
-
     position: absolute;
-
     top: -220px;
     right: -120px;
-
     z-index: -1;
 
     width: 350px;
     height: 350px;
 
     border-radius: 50%;
-
     background: rgba(124, 58, 237, 0.16);
-
     filter: blur(85px);
 
     pointer-events: none;
@@ -917,11 +840,9 @@
 
 .recommendation-main .questionnaire-content h2 {
     max-width: 680px;
-
     margin: 20px auto 0;
 
     color: #f8fafc;
-
     font-size: clamp(30px, 4vw, 42px);
     line-height: 1.25;
     letter-spacing: -1.6px;
@@ -940,17 +861,14 @@
 
     background-clip: text;
     -webkit-background-clip: text;
-
     color: transparent;
 }
 
 .recommendation-main .questionnaire-content > p {
     max-width: 570px;
-
     margin: 17px auto 0;
 
     color: #a8b4ca;
-
     font-size: 13px;
     line-height: 1.85;
 }
@@ -963,7 +881,6 @@
     margin-top: 19px;
 
     color: #718096;
-
     font-size: 10px;
     letter-spacing: 0.8px;
 }
@@ -975,30 +892,23 @@
     gap: 9px;
 
     color: #93c5fd;
-
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.7px;
     line-height: 1.5;
-
     text-transform: uppercase;
 }
 
 .recommendation-main .questionnaire-content > .section-tag::before {
     content: "";
-
     width: 7px;
     height: 7px;
-
     flex-shrink: 0;
 
     border-radius: 50%;
-
     background: #60a5fa;
-
     box-shadow: 0 0 12px rgba(96, 165, 250, 0.7);
 }
-
 
 /* =====================================================
    PÁGINA DO QUESTIONÁRIO
@@ -1013,7 +923,6 @@
     padding-top: 24px;
 }
 
-
 /* =====================================================
    ESTRUTURA DO QUESTIONÁRIO
 ===================================================== */
@@ -1025,9 +934,7 @@
 .recommendation-main .recommendation-results {
     width: 100%;
     max-width: 1000px;
-
     min-width: 0;
-
     margin: 0 auto;
 }
 
@@ -1038,11 +945,11 @@
     border-radius: 22px;
 
     background: var(--rec-surface);
-
     text-align: left;
 
     animation: quizAppear 0.4s ease;
 }
+
 
 
 /* =====================================================
@@ -1079,18 +986,15 @@
     margin: 18px 0 10px;
 
     color: var(--rec-muted);
-
     font-size: 0.9rem;
 }
 
 .recommendation-main .quiz-progress-track {
     width: 100%;
     height: 7px;
-
     overflow: hidden;
 
     border-radius: 20px;
-
     background: var(--rec-surface-light);
 }
 
@@ -1112,10 +1016,8 @@
     margin: 0 0 12px;
 
     color: var(--rec-text);
-
     font-size: clamp(1.6rem, 3vw, 2.2rem);
     line-height: 1.25;
-
     text-align: left;
 }
 
@@ -1123,11 +1025,9 @@
     margin: 0;
 
     color: var(--rec-muted);
-
     font-size: 1rem;
     line-height: 1.7;
 }
-
 
 /* =====================================================
    OPÇÕES DO QUESTIONÁRIO
@@ -1135,12 +1035,8 @@
 
 .recommendation-main .quiz-options {
     display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 13px;
-
     margin-top: 28px;
 }
 
@@ -1148,7 +1044,6 @@
     width: 100%;
     min-width: 0;
     min-height: 65px;
-
     padding: 16px;
 
     display: flex;
@@ -1159,12 +1054,10 @@
     border-radius: 13px;
 
     background: var(--rec-surface-light);
-
     color: var(--rec-text);
 
     text-align: left;
     font: inherit;
-
     cursor: pointer;
 
     transition:
@@ -1176,7 +1069,6 @@
 .recommendation-main .quiz-option:hover {
     border-color: var(--rec-primary);
     background: var(--rec-surface-hover);
-
     transform: translateY(-2px);
 }
 
@@ -1187,16 +1079,13 @@
 
 .recommendation-main .quiz-option.selected {
     border-color: var(--rec-primary);
-
     background: rgba(96, 165, 250, 0.12);
-
     box-shadow: 0 0 0 1px var(--rec-primary);
 }
 
 .recommendation-main .quiz-option-number {
     width: 30px;
     height: 30px;
-
     flex: 0 0 30px;
 
     display: grid;
@@ -1206,15 +1095,12 @@
     border-radius: 9px;
 
     color: var(--rec-muted);
-
     font-size: 0.85rem;
 }
 
 .recommendation-main .quiz-option.selected .quiz-option-number {
     border-color: var(--rec-primary);
-
     background: var(--rec-primary);
-
     color: #080b14;
 }
 
@@ -1230,29 +1116,22 @@
 
 .recommendation-main .quiz-option-check {
     flex-shrink: 0;
-
     color: var(--rec-primary);
-
     font-size: 1.1rem;
     font-weight: 700;
 }
 
 .recommendation-main .quiz-hint {
     margin-top: 18px;
-
     color: var(--rec-muted);
-
     font-size: 0.85rem;
 }
 
 .recommendation-main .quiz-message {
     margin-top: 16px;
-
     color: #fca5a5;
-
     font-size: 0.9rem;
 }
-
 
 /* =====================================================
    NAVEGAÇÃO DO QUESTIONÁRIO
@@ -1261,15 +1140,10 @@
 
 .recommendation-main .quiz-navigation {
     width: 100%;
-
     margin-top: 32px;
 
     display: grid;
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr)
-        minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
     align-items: center;
     gap: 10px;
@@ -1287,7 +1161,6 @@
     justify-self: end;
 }
 
-
 /* =====================================================
    BOTÕES DO QUESTIONÁRIO
 ===================================================== */
@@ -1299,7 +1172,6 @@
 .recommendation-main .restart-questionnaire {
     min-height: 46px;
     max-width: 100%;
-
     margin: 0;
     padding: 12px 18px;
 
@@ -1313,9 +1185,7 @@
 
     text-align: center;
     text-decoration: none;
-
     white-space: nowrap;
-
     cursor: pointer;
 
     transition:
@@ -1362,19 +1232,14 @@
 
 .recommendation-main .quiz-navigation .quiz-exit {
     background: #172033;
-
     color: #aebbd0;
-
     border-color: #35466e;
 }
 
 .recommendation-main .quiz-navigation .quiz-exit:hover {
     background: #26334b;
-
-    color: #fff;
-
+    color: #ffffff;
     border-color: #607da9;
-
     transform: translateY(-2px);
 }
 
@@ -1385,47 +1250,44 @@
     outline-offset: 3px;
 }
 
-
 /* =====================================================
    CARREGAMENTO
 ===================================================== */
 
 .recommendation-main .recommendation-loading {
     padding: 65px 24px 30px;
-
     text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .recommendation-main .recommendation-loading h2 {
     margin: 0;
-
     color: var(--rec-text);
 }
 
 .recommendation-main .recommendation-loading > p {
     max-width: 550px;
-
     margin: 13px auto 0;
 
     color: var(--rec-muted);
-
     line-height: 1.7;
 }
 
 .recommendation-main .loading-symbol {
     width: 48px;
     height: 48px;
-
     margin: 0 auto 22px;
 
     display: grid;
     place-items: center;
 
     border: 4px solid var(--rec-border);
-
     border-top-color: var(--rec-primary);
     border-right-color: var(--rec-secondary);
-
     border-radius: 50%;
 
     color: #93c5fd;
@@ -1442,13 +1304,11 @@
 .recommendation-main .loading-track {
     width: min(280px, 80%);
     height: 5px;
-
     margin: 22px auto 0;
 
     overflow: hidden;
 
     border-radius: 20px;
-
     background: var(--rec-surface-light);
 }
 
@@ -1477,32 +1337,25 @@
     }
 }
 
-
 /* =====================================================
    BOTÃO SAIR DURANTE O CARREGAMENTO
 ===================================================== */
 
 .recommendation-main .recommendation-loading .quiz-exit {
     min-height: 43px;
-
     margin-top: 68px;
     padding: 10px 22px;
 
     background: var(--rec-surface-light);
-
     color: var(--rec-muted);
 }
 
 .recommendation-main .recommendation-loading .quiz-exit:hover {
     border-color: var(--rec-primary);
-
     background: var(--rec-surface-hover);
-
     color: var(--rec-text);
-
     transform: translateY(-2px);
 }
-
 
 /* =====================================================
    ERROS E ESTADOS VAZIOS
@@ -1511,7 +1364,6 @@
 .recommendation-main .recommendation-error,
 .recommendation-main .recommendation-empty {
     width: 100%;
-
     padding: 38px 28px;
 
     border: 1px solid var(--rec-border);
@@ -1526,23 +1378,15 @@
         var(--rec-surface);
 
     color: var(--rec-muted);
-
     text-align: center;
 }
 
-
-/* =====================================================
-   CAIXA DE ERRO
-===================================================== */
-
 .recommendation-main .recommendation-error {
     max-width: 760px;
-
     margin: 0 auto;
 
     display: flex;
     flex-wrap: wrap;
-
     align-items: center;
     justify-content: center;
 
@@ -1555,69 +1399,50 @@
 .recommendation-main .recommendation-error h2 {
     width: 100%;
     flex: 0 0 100%;
-
     margin: 0;
 
     color: var(--rec-text);
-
     font-size: clamp(21px, 3vw, 27px);
     font-weight: 800;
     line-height: 1.3;
     letter-spacing: -0.6px;
-
     text-align: center;
 }
 
 .recommendation-main .recommendation-error p {
     width: 100%;
     max-width: 540px;
-
     flex: 0 0 100%;
 
     margin: 0 auto 10px;
 
     color: var(--rec-muted);
-
     font-size: 14px;
     line-height: 1.75;
-
     text-align: center;
-
     overflow-wrap: anywhere;
 }
 
-
-/* =====================================================
-   ESTADO SEM RESULTADOS
-===================================================== */
-
 .recommendation-main .recommendation-empty h2 {
     margin: 0 0 12px;
-
     color: var(--rec-text);
 }
 
 .recommendation-main .recommendation-empty p {
     max-width: 540px;
-
     margin: 0 auto;
 
     color: var(--rec-muted);
-
     line-height: 1.7;
     text-align: center;
 }
 
-
-/* =====================================================
-   BOTÕES DE ERRO
-===================================================== */
+/* Botões de erro */
 
 .recommendation-main .recommendation-error > button {
     min-height: 45px;
     min-width: 165px;
     max-width: 100%;
-
     margin: 0;
     padding: 11px 17px;
 
@@ -1635,7 +1460,6 @@
 
     text-align: center;
     white-space: normal;
-
     cursor: pointer;
 
     transition:
@@ -1665,31 +1489,24 @@
 
 .recommendation-main .recommendation-error > .quiz-back {
     background: var(--rec-surface-light);
-
     color: var(--rec-text);
 }
 
 .recommendation-main .recommendation-error > .quiz-back:hover {
     border-color: var(--rec-primary);
-
     background: var(--rec-surface-hover);
-
     transform: translateY(-2px);
 }
 
 .recommendation-main .recommendation-error > .quiz-exit {
     background: transparent;
-
     color: var(--rec-muted);
 }
 
 .recommendation-main .recommendation-error > .quiz-exit:hover {
     border-color: var(--rec-primary);
-
     background: var(--rec-surface-light);
-
     color: var(--rec-text);
-
     transform: translateY(-2px);
 }
 
@@ -1703,7 +1520,6 @@
     outline-offset: 3px;
 }
 
-
 /* =====================================================
    RESULTADOS
 ===================================================== */
@@ -1715,12 +1531,10 @@
 .recommendation-main .recommendation-results-heading {
     width: 100%;
     max-width: 850px;
-
     margin: 0 auto 30px;
 
     display: flex;
     flex-direction: column;
-
     align-items: center;
     justify-content: center;
 
@@ -1733,36 +1547,28 @@
 
 .recommendation-main .recommendation-results-heading h2 {
     width: 100%;
-
     margin: 12px 0;
 
     color: var(--rec-text);
-
     font-size: clamp(1.7rem, 3vw, 2.4rem);
     line-height: 1.2;
-
     text-align: center;
 }
 
 .recommendation-main .recommendation-results-heading p {
     width: 100%;
-
     margin: 0 auto;
 
     color: var(--rec-muted);
-
     line-height: 1.7;
     text-align: center;
 }
 
 .recommendation-main .recommendation-count {
     margin: 0 0 16px;
-
     color: var(--rec-muted);
-
     font-size: 0.95rem;
 }
-
 
 /* =====================================================
    GRADE DE RECOMENDAÇÕES
@@ -1773,14 +1579,11 @@
     min-width: 0;
 
     display: grid;
-
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
     align-items: stretch;
     gap: 22px;
 }
-
 
 /* =====================================================
    CARTÕES DOS FILMES RECOMENDADOS
@@ -1788,7 +1591,6 @@
 
 .recommendation-main .recommendation-movie-card {
     min-width: 0;
-
     overflow: hidden;
 
     display: flex;
@@ -1810,12 +1612,9 @@
 
 .recommendation-main .recommendation-movie-card:hover {
     transform: translateY(-5px);
-
     border-color: var(--rec-primary);
-
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
 }
-
 
 /* =====================================================
    PÔSTERES DOS FILMES
@@ -1823,21 +1622,18 @@
 
 .recommendation-main .recommendation-poster-container {
     width: 100%;
-
     aspect-ratio: 2 / 3;
 
     position: relative;
     overflow: hidden;
 
     background: var(--rec-surface-light);
-
     cursor: pointer;
 }
 
 .recommendation-main .recommendation-movie-poster {
     width: 100%;
     height: 100%;
-
     display: block;
 
     object-fit: cover;
@@ -1857,7 +1653,6 @@
     place-items: center;
 
     color: var(--rec-muted);
-
     font-size: 0.9rem;
 }
 
@@ -1866,18 +1661,14 @@
     outline-offset: -3px;
 }
 
-
 /* =====================================================
    INFORMAÇÕES DOS FILMES
 ===================================================== */
 
 .recommendation-main .recommendation-movie-info {
     min-width: 0;
-
     flex: 1;
-
     padding: 17px;
-
     cursor: pointer;
 }
 
@@ -1890,14 +1681,12 @@
     margin: 0 0 10px;
 
     color: var(--rec-text);
-
     font-size: 1.05rem;
     font-weight: 700;
     line-height: 1.4;
 
     overflow-wrap: anywhere;
 }
-
 
 /* =====================================================
    METADADOS DOS FILMES
@@ -1908,16 +1697,13 @@
 
     display: flex;
     flex-wrap: wrap;
-
     align-items: center;
     justify-content: center;
-
     gap: 8px;
 
     margin-bottom: 12px;
 
     color: var(--rec-muted);
-
     font-size: 0.82rem;
     text-align: center;
 }
@@ -1926,13 +1712,11 @@
 .recommendation-main .recommendation-movie-metadata .movie-separator,
 .recommendation-main .recommendation-movie-metadata .movie-rating {
     display: inline-block;
-
     margin: 0;
     padding: 0;
 
     font-size: 0.82rem;
     line-height: 1.4;
-
     white-space: nowrap;
 }
 
@@ -1949,38 +1733,31 @@
     font-weight: 700;
 }
 
-
 /* =====================================================
    SINOPSE DOS FILMES
 ===================================================== */
 
 .recommendation-main .recommendation-movie-overview {
     display: -webkit-box;
-
     overflow: hidden;
 
     color: var(--rec-muted);
-
     font-size: 0.88rem;
     line-height: 1.65;
 
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 4;
-
     line-clamp: 4;
 }
 
 .recommendation-main .movie-card-more {
     display: inline-block;
-
     margin-top: 13px;
 
     color: #93c5fd;
-
     font-size: 11px;
     font-weight: 700;
 }
-
 
 /* =====================================================
    AVALIAÇÕES DOS FILMES
@@ -1991,17 +1768,14 @@
     padding: 15px 16px 17px;
 
     border-top: 1px solid rgba(53, 70, 110, 0.65);
-
     background: rgba(8, 11, 20, 0.35);
 }
 
 .recommendation-main .movie-feedback-label {
     display: block;
-
     margin-bottom: 11px;
 
     color: #aebbd0;
-
     font-size: 11px;
     font-weight: 600;
     line-height: 1.45;
@@ -2015,16 +1789,13 @@
 .recommendation-main .movie-feedback-button {
     min-width: 0;
     min-height: 36px;
-
     flex: 1;
-
     padding: 8px 9px;
 
     border: 1px solid #35466e;
     border-radius: 9px;
 
     background: #172238;
-
     color: #cbd5e1;
 
     font-family: inherit;
@@ -2042,30 +1813,22 @@
 
 .recommendation-main .movie-feedback-button:hover:not(:disabled) {
     transform: translateY(-1px);
-
     border-color: #647da8;
     background: #1c2940;
-
-    color: #fff;
+    color: #ffffff;
 }
 
 .recommendation-main .movie-feedback-button.selected {
     border-color: #60a5fa;
-
     background: rgba(37, 99, 235, 0.20);
-
     color: #dbeafe;
-
     box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.25);
 }
 
 .recommendation-main .movie-feedback-dislike.selected {
     border-color: #f87171;
-
     background: rgba(127, 29, 29, 0.25);
-
     color: #fecaca;
-
     box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.18);
 }
 
@@ -2074,17 +1837,14 @@
     cursor: wait;
 }
 
-
 /* =====================================================
    MAIS RECOMENDAÇÕES
 ===================================================== */
 
 .recommendation-main .recommendation-more {
     margin-top: 32px;
-
     text-align: center;
 }
-
 
 /* =====================================================
    RODAPÉ DOS RESULTADOS
@@ -2096,7 +1856,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     flex-wrap: wrap;
     gap: 22px;
 }
@@ -2120,43 +1879,14 @@
 
 .recommendation-main .recommendation-results-footer .quiz-exit {
     background: var(--rec-surface-light);
-
     color: var(--rec-text);
 }
 
 .recommendation-main .recommendation-results-footer .quiz-exit:hover {
     border-color: var(--rec-primary);
-
     background: var(--rec-surface-hover);
-
     transform: translateY(-2px);
 }
-
-
-/* =====================================================
-   CENTRALIZAÇÃO DO CARREGAMENTO
-===================================================== */
-
-.recommendation-main .recommendation-loading {
-    display: flex;
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-
-    text-align: center;
-}
-
-.recommendation-main .recommendation-loading h2,
-.recommendation-main .recommendation-loading > p {
-    width: 100%;
-
-    margin-right: auto;
-    margin-left: auto;
-
-    text-align: center;
-}
-
 
 /* =====================================================
    RESPONSIVIDADE — ATÉ 1200px
@@ -2182,7 +1912,6 @@
         padding: 26px 22px;
     }
 }
-
 
 /* =====================================================
    RESPONSIVIDADE — ATÉ 1000px
@@ -2222,7 +1951,6 @@
     }
 }
 
-
 /* =====================================================
    RESPONSIVIDADE — ATÉ 900px
 ===================================================== */
@@ -2230,67 +1958,97 @@
 @media (max-width: 900px) {
 
     .recommendation-main .recommendation-movies-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-
 /* =====================================================
-   RESPONSIVIDADE — ATÉ 800px
+   RESPONSIVIDADE — TABLETS ATÉ 800px
 ===================================================== */
 
 @media (max-width: 800px) {
 
-    /* BANNER PRINCIPAL */
+    /* Banner principal: texto e imagem lado a lado */
 
     .recommendation-main .recommendation-hero {
+        width: calc(100% - 30px);
         min-height: auto;
 
-        padding: 40px 35px;
+        margin: 25px auto 55px;
+        padding: 30px 24px;
 
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
 
-        gap: 32px;
+        align-items: center;
+        gap: 18px;
 
-        text-align: center;
+        text-align: left;
     }
 
     .recommendation-main .recommendation-hero .hero-content {
         width: 100%;
+        min-width: 0;
     }
 
     .recommendation-main .recommendation-hero .hero-content h1 {
         max-width: 100%;
+        margin-top: 21px;
 
-        font-size: clamp(38px, 6vw, 50px);
-        letter-spacing: -1.8px;
+        font-size: clamp(28px, 4.5vw, 43px);
+        line-height: 1.15;
+        letter-spacing: -1.2px;
     }
 
     .recommendation-main .recommendation-hero .hero-content > p {
-        margin-right: auto;
-        margin-left: auto;
+        max-width: 100%;
+        margin: 17px 0 0;
+
+        font-size: 12px;
+        line-height: 1.65;
+    }
+
+    .recommendation-main .recommendation-hero .hero-note {
+        font-size: 10px;
     }
 
     .recommendation-main .recommendation-hero .hero-visual {
         width: 100%;
         height: auto;
+        min-width: 0;
 
-        aspect-ratio: 16 / 9;
+        aspect-ratio: 1 / 1;
+        align-self: center;
     }
 
     .recommendation-main .hero-visual-caption {
-        text-align: left;
+        right: 12px;
+        bottom: 14px;
+        left: 13px;
     }
 
+    .recommendation-main .hero-visual-caption span {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
 
-    /* SEÇÃO COMO FUNCIONA */
+    .recommendation-main .hero-visual-caption h3 {
+        font-size: clamp(14px, 2.5vw, 21px);
+    }
+
+    .recommendation-main .start-recommendation-btn {
+        min-height: 43px;
+        margin-top: 21px;
+        padding: 0 12px;
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    /* Como funciona */
 
     .recommendation-main .how-it-works {
         width: calc(100% - 40px);
-
+        margin-bottom: 65px;
         padding: 58px 30px 62px;
-
         border-radius: 23px;
     }
 
@@ -2300,10 +2058,7 @@
 
     .recommendation-main .steps-grid {
         max-width: 600px;
-
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px;
     }
 
@@ -2311,15 +2066,17 @@
         min-height: 220px;
     }
 
-
-    /* QUESTIONÁRIO */
+    /* Questionário */
 
     .recommendation-main .questionnaire-section {
         margin-top: 0;
         margin-bottom: 65px;
     }
-}
 
+    .recommendation-main .recommendation-movies-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
 /* =====================================================
    RESPONSIVIDADE — ATÉ 650px
@@ -2353,508 +2110,318 @@
     }
 }
 
-
 /* =====================================================
    RESPONSIVIDADE — CELULARES ATÉ 600px
 ===================================================== */
 
 @media (max-width: 600px) {
 
-    /* BANNER PRINCIPAL */
+    /* Banner principal */
 
     .recommendation-main .recommendation-hero {
-        width: calc(100% - 30px);
-
-        margin: 25px auto 55px;
-        padding: 32px 24px;
-
-        gap: 27px;
-
-        border-radius: 17px;
-    }
-
-    .recommendation-main .section-tag {
-        gap: 8px;
-
-        font-size: 9px;
-        letter-spacing: 1.3px;
+        width: calc(100% - 24px);
+        margin: 22px auto 45px;
+        padding: 24px 17px;
+        gap: 12px;
+        border-radius: 16px;
     }
 
     .recommendation-main .recommendation-hero .hero-content h1 {
-        margin-top: 21px;
-
-        font-size: clamp(34px, 9vw, 43px);
-        letter-spacing: -1.8px;
+        margin-top: 16px;
+        font-size: clamp(24px, 6vw, 36px);
+        letter-spacing: -1px;
     }
 
     .recommendation-main .recommendation-hero .hero-content > p {
-        margin-top: 18px;
-
-        font-size: 12px;
+        margin-top: 13px;
+        font-size: 11px;
+        line-height: 1.6;
     }
 
     .recommendation-main .recommendation-hero .hero-note {
-        font-size: 10px;
-    }
-
-    .recommendation-main .start-recommendation-btn,
-    .recommendation-main .start-questionnaire-btn {
-        min-height: 48px;
-
-        margin-top: 22px;
-        padding: 0 17px;
-
-        gap: 13px;
-
-        font-size: 12px;
-    }
-
-    .recommendation-main .recommendation-hero .hero-visual {
-        aspect-ratio: 16 / 10;
-
-        border-radius: 13px;
-    }
-
-    .recommendation-main .hero-visual-caption {
-        right: 15px;
-        bottom: 17px;
-        left: 18px;
-    }
-
-    .recommendation-main .hero-visual-caption span {
+        margin-top: 12px;
         font-size: 9px;
     }
 
-    .recommendation-main .hero-visual-caption h3 {
-        font-size: 21px;
+    .recommendation-main .section-tag {
+        gap: 7px;
+        font-size: 8px;
+        letter-spacing: 1px;
     }
 
+    .recommendation-main .recommendation-hero .hero-visual {
+        aspect-ratio: 1 / 1;
+        border-radius: 12px;
+    }
 
-    /* COMO FUNCIONA */
+    .recommendation-main .hero-visual-caption {
+        right: 8px;
+        bottom: 10px;
+        left: 9px;
+    }
+
+    .recommendation-main .hero-visual-caption span {
+        margin-bottom: 5px;
+        font-size: 7px;
+        letter-spacing: 0.7px;
+    }
+
+    .recommendation-main .hero-visual-caption h3 {
+        font-size: clamp(12px, 2.8vw, 17px);
+    }
+
+    .recommendation-main .start-recommendation-btn {
+        min-height: 39px;
+        margin-top: 16px;
+        padding: 0 9px;
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    .recommendation-main .start-recommendation-btn span {
+        font-size: 15px;
+    }
+
+    /* Como funciona */
 
     .recommendation-main .how-it-works {
-        width: calc(100% - 28px);
-
-        margin: 0 auto 55px;
-        padding: 48px 19px 50px;
-
-        border-radius: 20px;
+        width: calc(100% - 24px);
+        margin: 0 auto 48px;
+        padding: 43px 17px 46px;
+        border-radius: 18px;
     }
 
     .recommendation-main .how-it-works .section-heading {
-        margin-bottom: 32px;
+        margin-bottom: 30px;
     }
 
     .recommendation-main .how-it-works .section-heading > .section-tag {
-        margin-bottom: 15px;
-        padding: 8px 12px;
-
+        margin-bottom: 13px;
+        padding: 8px 11px;
         font-size: 8px;
-        letter-spacing: 1.2px;
+        letter-spacing: 1px;
     }
 
     .recommendation-main .how-it-works .section-heading h2 {
-        font-size: 29px;
+        font-size: 27px;
         letter-spacing: -1px;
     }
 
     .recommendation-main .how-it-works .section-heading p {
         max-width: 320px;
+        margin-top: 10px;
+        font-size: 12px;
+        line-height: 1.65;
+    }
 
-        margin-top: 11px;
+    .recommendation-main .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
 
+    .recommendation-main .step-card {
+        min-height: 175px;
+        padding: 21px 19px;
+        border-radius: 15px;
+    }
+
+    .recommendation-main .step-number {
+        top: 19px;
+        right: 18px;
+    }
+
+    .recommendation-main .step-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        font-size: 21px;
+    }
+
+    .recommendation-main .step-card h3 {
+        margin-top: 18px;
+        font-size: 14px;
+    }
+
+    .recommendation-main .step-card p {
+        margin-top: 8px;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    /* Chamada do questionário */
+
+    .recommendation-main .questionnaire-section {
+        width: calc(100% - 24px);
+        margin: 42px auto 52px;
+        padding: 43px 17px;
+        border-radius: 16px;
+    }
+
+    .recommendation-main .questionnaire-content > .section-tag {
+        gap: 7px;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .recommendation-main .questionnaire-content h2 {
+        margin-top: 15px;
+        font-size: 27px;
+    }
+
+    .recommendation-main .questionnaire-content > p {
+        margin-top: 12px;
         font-size: 12px;
         line-height: 1.7;
     }
 
-    .recommendation-main .steps-grid {
-        margin-top: 0;
-
-        grid-template-columns: 1fr;
-
-        gap: 13px;
-    }
-
-    .recommendation-main .step-card {
-        min-height: 190px;
-
-        padding: 23px 21px;
-
-        border-radius: 17px;
-    }
-
-    .recommendation-main .step-number {
-        top: 22px;
-        right: 21px;
-    }
-
-    .recommendation-main .step-icon {
-        width: 49px;
-        height: 49px;
-
-        border-radius: 14px;
-
-        font-size: 23px;
-    }
-
-    .recommendation-main .step-card h3 {
+    .recommendation-main .questionnaire-content .start-questionnaire-btn {
         margin-top: 21px;
-
-        font-size: 15px;
-    }
-
-    .recommendation-main .step-card p {
-        font-size: 12px;
-        line-height: 1.8;
-    }
-
-
-    /* ÁREA DO QUESTIONÁRIO */
-
-    .recommendation-main .questionnaire-section {
-        width: calc(100% - 30px);
-
-        margin: 48px auto;
-
-        padding: 50px 19px;
-
-        border-radius: 17px;
-    }
-
-    .recommendation-main .questionnaire-content > .section-tag {
-        gap: 8px;
-
-        font-size: 8px;
-        letter-spacing: 1.2px;
-    }
-
-    .recommendation-main .questionnaire-content h2 {
-        font-size: 29px;
-    }
-
-    .recommendation-main .questionnaire-content > p {
-        font-size: 12px;
     }
 
     .recommendation-main .questionnaire-content .questionnaire-note {
+        margin-top: 14px;
         font-size: 9px;
     }
 
-
-    /* CONTAINER DO QUESTIONÁRIO */
+    /* Container do questionário */
 
     .recommendation-main .quiz-container {
-        padding: 22px 16px;
-
-        border-radius: 17px;
+        padding: 20px 15px;
+        border-radius: 15px;
     }
 
     .recommendation-main .quiz-header {
-        margin-bottom: 24px;
+        margin-bottom: 22px;
     }
 
     .recommendation-main .quiz-progress-text {
         gap: 8px;
-
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .recommendation-main .quiz-title {
-        font-size: 25px;
+        font-size: 23px;
     }
 
     .recommendation-main .quiz-description {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .recommendation-main .quiz-options {
         grid-template-columns: 1fr;
-
-        gap: 10px;
-
-        margin-top: 22px;
+        gap: 9px;
+        margin-top: 19px;
     }
 
     .recommendation-main .quiz-option {
-        min-height: 57px;
-
-        padding: 12px;
-        gap: 11px;
-
-        border-radius: 11px;
+        min-height: 54px;
+        padding: 11px;
+        gap: 10px;
+        border-radius: 10px;
     }
 
     .recommendation-main .quiz-option-number {
-        width: 28px;
-        height: 28px;
-
-        flex-basis: 28px;
-
-        font-size: 12px;
-    }
-
-    .recommendation-main .quiz-option-label {
-        font-size: 13px;
-    }
-
-    .recommendation-main .quiz-hint {
+        width: 27px;
+        height: 27px;
+        flex-basis: 27px;
         font-size: 11px;
     }
 
-    .recommendation-main .quiz-message {
+    .recommendation-main .quiz-option-label {
         font-size: 12px;
     }
 
+    .recommendation-main .quiz-hint {
+        margin-top: 14px;
+        font-size: 10px;
+    }
 
-    /* NAVEGAÇÃO DO QUESTIONÁRIO */
+    .recommendation-main .quiz-message {
+        font-size: 11px;
+    }
+
+    /* Navegação do questionário */
 
     .recommendation-main .quiz-navigation {
-        margin-top: 26px;
-
+        margin-top: 23px;
         gap: 5px;
-
-        grid-template-columns:
-            minmax(0, 1fr)
-            minmax(0, 1fr)
-            minmax(0, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .recommendation-main .quiz-navigation button {
         width: 100%;
         min-width: 0;
-        min-height: 42px;
-
-        padding: 10px 4px;
-
-        font-size: 10px;
-        letter-spacing: 0;
-
+        min-height: 41px;
+        padding: 8px 3px;
+        font-size: 9px;
         white-space: normal;
-    }
-
-    .recommendation-main .quiz-back,
-    .recommendation-main .quiz-next,
-    .recommendation-main .quiz-exit {
         border-radius: 8px;
     }
 
-
-    /* CARREGAMENTO */
+    /* Carregamento */
 
     .recommendation-main .recommendation-loading {
-        padding: 50px 16px 25px;
+        padding: 42px 14px 22px;
     }
 
     .recommendation-main .recommendation-loading h2 {
-        font-size: 21px;
+        font-size: 20px;
     }
 
     .recommendation-main .recommendation-loading > p {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .recommendation-main .recommendation-loading .quiz-exit {
-        margin-top: 52px;
+        margin-top: 45px;
     }
 
-
-    /* ERROS */
+    /* Erros */
 
     .recommendation-main .recommendation-error {
-        padding: 30px 18px;
-
+        padding: 26px 15px;
         column-gap: 8px;
-        row-gap: 12px;
+        row-gap: 10px;
     }
 
     .recommendation-main .recommendation-error h2 {
-        font-size: 21px;
+        font-size: 20px;
     }
 
     .recommendation-main .recommendation-error p {
-        margin-bottom: 8px;
-
-        font-size: 13px;
+        margin-bottom: 7px;
+        font-size: 12px;
     }
 
     .recommendation-main .recommendation-error > button {
         width: 100%;
-
         min-width: 0;
         max-width: 300px;
-
         flex: 0 1 100%;
-
         margin: 0;
     }
 
-
-    /* RESULTADOS */
+    /* Resultados */
 
     .recommendation-main .recommendation-results-heading {
-        margin-bottom: 23px;
+        margin-bottom: 21px;
     }
 
     .recommendation-main .recommendation-results-heading h2 {
-        font-size: clamp(1.55rem, 7vw, 2rem);
+        font-size: clamp(1.45rem, 6.5vw, 1.9rem);
     }
 
     .recommendation-main .recommendation-results-heading p {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .recommendation-main .recommendation-count {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .recommendation-main .recommendation-movies-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
-        gap: 12px;
-    }
-
-    .recommendation-main .recommendation-movie-info {
-        padding: 10px;
-    }
-
-    .recommendation-main .recommendation-movie-title {
-        font-size: 13px;
-        line-height: 1.4;
-    }
-
-    .recommendation-main .recommendation-movie-metadata {
-        gap: 5px;
-
-        font-size: 11px;
-    }
-
-    .recommendation-main .recommendation-movie-metadata .movie-year,
-    .recommendation-main .recommendation-movie-metadata .movie-separator,
-    .recommendation-main .recommendation-movie-metadata .movie-rating {
-        font-size: 10px;
-    }
-
-    .recommendation-main .recommendation-movie-overview {
-        font-size: 11px;
-        line-height: 1.55;
-
-        -webkit-line-clamp: 3;
-        line-clamp: 3;
-    }
-
-    .recommendation-main .movie-card-more {
-        font-size: 10px;
-    }
-
-
-    /* AVALIAÇÃO DOS FILMES */
-
-    .recommendation-main .movie-feedback {
-        padding: 12px 10px 13px;
-    }
-
-    .recommendation-main .movie-feedback-label {
-        margin-bottom: 9px;
-
-        font-size: 10px;
-    }
-
-    .recommendation-main .movie-feedback-actions {
-        gap: 5px;
-    }
-
-    .recommendation-main .movie-feedback-button {
-        min-height: 38px;
-
-        padding: 8px 5px;
-
-        font-size: 10px;
-    }
-
-
-    /* MAIS RECOMENDAÇÕES E RODAPÉ */
-
-    .recommendation-main .recommendation-more {
-        margin-top: 25px;
-    }
-
-    .recommendation-main .recommendation-results-footer {
-        flex-direction: column;
-
-        gap: 12px;
-
-        margin-top: 30px;
-    }
-
-    .recommendation-main .recommendation-results-footer button {
-        width: 100%;
-        max-width: 300px;
-
-        min-height: 44px;
-
-        padding: 10px 13px;
-
-        font-size: 11px;
-    }
-}
-
-
-/* =====================================================
-   CELULARES PEQUENOS — ATÉ 400px
-===================================================== */
-
-@media (max-width: 400px) {
-
-    .recommendation-main .recommendation-hero {
-        padding: 28px 19px;
-    }
-
-    .recommendation-main .recommendation-hero .hero-content h1 {
-        font-size: 33px;
-    }
-
-    .recommendation-main .how-it-works {
-        width: calc(100% - 22px);
-
-        padding: 42px 15px 45px;
-    }
-
-    .recommendation-main .how-it-works .section-heading h2 {
-        font-size: 27px;
-    }
-
-    .recommendation-main .how-it-works .section-heading p {
-        font-size: 11px;
-    }
-
-    .recommendation-main .step-card {
-        padding: 20px;
-    }
-
-    .recommendation-main .questionnaire-content h2 {
-        font-size: 26px;
-    }
-
-    .recommendation-main .quiz-container {
-        padding: 19px 13px;
-    }
-
-    .recommendation-main .quiz-title {
-        font-size: 22px;
-    }
-
-    .recommendation-main .quiz-navigation {
-        gap: 4px;
-    }
-
-    .recommendation-main .quiz-navigation button {
-        padding: 9px 2px;
-        font-size: 9px;
-    }
-
-    .recommendation-main .recommendation-movies-grid {
-        gap: 9px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
     }
 
     .recommendation-main .recommendation-movie-info {
@@ -2863,17 +2430,191 @@
 
     .recommendation-main .recommendation-movie-title {
         font-size: 12px;
+        line-height: 1.35;
     }
 
+    .recommendation-main .recommendation-movie-metadata {
+        gap: 4px;
+        font-size: 10px;
+    }
+
+    .recommendation-main .recommendation-movie-metadata .movie-year,
+    .recommendation-main .recommendation-movie-metadata .movie-separator,
+    .recommendation-main .recommendation-movie-metadata .movie-rating {
+        font-size: 9px;
+    }
+
+    .recommendation-main .recommendation-movie-overview {
+        font-size: 10px;
+        line-height: 1.5;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+
+    .recommendation-main .movie-card-more {
+        margin-top: 9px;
+        font-size: 9px;
+    }
+
+    /* Avaliações */
+
     .recommendation-main .movie-feedback {
-        padding: 10px 7px;
+        padding: 10px 8px 11px;
+    }
+
+    .recommendation-main .movie-feedback-label {
+        margin-bottom: 8px;
+        font-size: 9px;
+    }
+
+    .recommendation-main .movie-feedback-actions {
+        gap: 5px;
     }
 
     .recommendation-main .movie-feedback-button {
+        min-height: 36px;
+        padding: 7px 4px;
         font-size: 9px;
+    }
+
+    /* Rodapé dos resultados */
+
+    .recommendation-main .recommendation-more {
+        margin-top: 22px;
+    }
+
+    .recommendation-main .recommendation-results-footer {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .recommendation-main .recommendation-results-footer button {
+        width: 100%;
+        max-width: 300px;
+        min-height: 43px;
+        padding: 9px 12px;
+        font-size: 10px;
     }
 }
 
+/* =====================================================
+   CELULARES PEQUENOS — ATÉ 420px
+===================================================== */
+
+@media (max-width: 420px) {
+
+    .recommendation-main .recommendation-hero {
+        padding: 20px 13px;
+        gap: 8px;
+    }
+
+    .recommendation-main .recommendation-hero .hero-content h1 {
+        margin-top: 13px;
+        font-size: clamp(20px, 6vw, 27px);
+        letter-spacing: -0.8px;
+    }
+
+    .recommendation-main .recommendation-hero .hero-content > p {
+        margin-top: 10px;
+        font-size: 10px;
+        line-height: 1.55;
+    }
+
+    .recommendation-main .recommendation-hero .hero-note {
+        font-size: 8px;
+    }
+
+    .recommendation-main .recommendation-hero .hero-visual {
+        aspect-ratio: 1 / 1;
+    }
+
+    .recommendation-main .hero-visual-caption {
+        right: 6px;
+        bottom: 8px;
+        left: 7px;
+    }
+
+    .recommendation-main .hero-visual-caption span {
+        font-size: 6px;
+        letter-spacing: 0.4px;
+    }
+
+    .recommendation-main .hero-visual-caption h3 {
+        font-size: clamp(10px, 3vw, 14px);
+    }
+
+    .recommendation-main .start-recommendation-btn {
+        min-height: 36px;
+        margin-top: 13px;
+        padding: 0 7px;
+        gap: 4px;
+        font-size: 8px;
+    }
+
+    .recommendation-main .how-it-works {
+        width: calc(100% - 20px);
+        padding: 39px 14px 42px;
+    }
+
+    .recommendation-main .how-it-works .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .recommendation-main .how-it-works .section-heading p {
+        font-size: 11px;
+    }
+
+    .recommendation-main .step-card {
+        min-height: 160px;
+        padding: 18px;
+    }
+
+    .recommendation-main .questionnaire-content h2 {
+        font-size: 24px;
+    }
+
+    .recommendation-main .quiz-container {
+        padding: 17px 12px;
+    }
+
+    .recommendation-main .quiz-title {
+        font-size: 21px;
+    }
+
+    .recommendation-main .quiz-navigation {
+        gap: 4px;
+    }
+
+    .recommendation-main .quiz-navigation button {
+        padding: 8px 2px;
+        font-size: 8px;
+    }
+
+    .recommendation-main .recommendation-movies-grid {
+        gap: 9px;
+    }
+
+    .recommendation-main .recommendation-movie-info {
+        padding: 8px;
+    }
+
+    .recommendation-main .recommendation-movie-title {
+        font-size: 11px;
+    }
+
+    .recommendation-main .recommendation-movie-overview {
+        font-size: 9px;
+    }
+
+    .recommendation-main .movie-feedback {
+        padding: 9px 6px;
+    }
+
+    .recommendation-main .movie-feedback-button {
+        font-size: 8px;
+    }
+}
 
 /* =====================================================
    CELULARES MUITO ESTREITOS — ATÉ 380px
@@ -2882,33 +2623,37 @@
 @media (max-width: 380px) {
 
     .recommendation-main .recommendation-hero {
-        width: calc(100% - 24px);
-
-        padding: 25px 17px;
+        width: calc(100% - 20px);
+        padding: 18px 11px;
+        gap: 7px;
     }
 
     .recommendation-main .recommendation-hero .hero-content h1 {
-        font-size: 31px;
-        letter-spacing: -1.3px;
+        font-size: 21px;
+        letter-spacing: -0.7px;
     }
 
-    .recommendation-main .hero-visual-caption {
-        right: 10px;
-        bottom: 12px;
-        left: 12px;
+    .recommendation-main .recommendation-hero .hero-content > p {
+        font-size: 9px;
+    }
+
+    .recommendation-main .recommendation-hero .hero-visual {
+        aspect-ratio: 0.9 / 1;
+    }
+
+    .recommendation-main .start-recommendation-btn {
+        font-size: 8px;
+        padding: 0 5px;
     }
 
     .recommendation-main .hero-visual-caption h3 {
-        font-size: 18px;
+        font-size: 11px;
     }
 
     .recommendation-main .recommendation-movies-grid {
         grid-template-columns: 1fr;
-
         gap: 16px;
-
         max-width: 310px;
-
         margin: 0 auto;
     }
 
@@ -2922,7 +2667,6 @@
 
     .recommendation-main .recommendation-movie-overview {
         font-size: 12px;
-
         -webkit-line-clamp: 4;
         line-clamp: 4;
     }
@@ -2936,7 +2680,6 @@
     }
 }
 
-
 /* =====================================================
    CELULARES MUITO ESTREITOS — ATÉ 340px
 ===================================================== */
@@ -2944,45 +2687,52 @@
 @media (max-width: 340px) {
 
     .recommendation-main .recommendation-hero {
-        padding: 23px 14px;
+        padding: 16px 9px;
+        gap: 5px;
     }
 
     .recommendation-main .recommendation-hero .hero-content h1 {
-        font-size: 28px;
+        font-size: 19px;
     }
 
-    .recommendation-main .start-recommendation-btn,
-    .recommendation-main .start-questionnaire-btn {
+    .recommendation-main .recommendation-hero .hero-content > p {
+        font-size: 8px;
+    }
+
+    .recommendation-main .recommendation-hero .hero-visual {
+        aspect-ratio: 0.85 / 1;
+    }
+
+    .recommendation-main .start-recommendation-btn {
         width: 100%;
-
-        padding: 0 12px;
-
-        gap: 8px;
-
-        font-size: 11px;
+        min-height: 33px;
+        padding: 0 4px;
+        font-size: 7px;
+        gap: 3px;
     }
 
     .recommendation-main .how-it-works {
         width: calc(100% - 16px);
+        padding: 35px 11px 37px;
+    }
 
-        padding: 38px 12px 40px;
+    .recommendation-main .how-it-works .section-heading h2 {
+        font-size: 23px;
     }
 
     .recommendation-main .questionnaire-section {
         width: calc(100% - 18px);
-
-        padding: 40px 13px;
+        padding: 35px 12px;
     }
 
     .recommendation-main .quiz-navigation button {
-        font-size: 8px;
+        font-size: 7px;
     }
 
     .recommendation-main .quiz-progress-text {
-        font-size: 10px;
+        font-size: 9px;
     }
 }
-
 
 /* =====================================================
    AJUSTES PARA DISPOSITIVOS COM TELA TOUCH
@@ -2992,7 +2742,6 @@
 
     .recommendation-main .recommendation-movie-card:hover {
         transform: none;
-
         box-shadow: none;
     }
 
@@ -3033,7 +2782,6 @@
     }
 }
 
-
 /* =====================================================
    ACESSIBILIDADE — MOVIMENTO REDUZIDO
 ===================================================== */
@@ -3044,183 +2792,7 @@
     .recommendation-main *::before,
     .recommendation-main *::after {
         animation: none !important;
-
         transition: none !important;
-
         scroll-behavior: auto !important;
-    }
-}
-/* ==========================================
-   MOVIEMIND — RECOMENDAÇÕES MOBILE
-   Preserva a composição horizontal
-========================================== */
-
-@media (max-width: 800px) {
-
-    .recommendation-main .recommendation-hero {
-        width: calc(100% - 30px) !important;
-
-        min-height: auto !important;
-
-        grid-template-columns:
-            minmax(0, 1.1fr)
-            minmax(0, 0.9fr) !important;
-
-        align-items: center !important;
-        text-align: left !important;
-
-        padding: 25px 20px !important;
-        gap: 12px !important;
-    }
-
-    .recommendation-main .recommendation-hero .hero-content {
-        min-width: 0 !important;
-        width: 100% !important;
-    }
-
-    .recommendation-main .recommendation-hero .hero-content h1 {
-        font-size: clamp(22px, 5vw, 38px) !important;
-        line-height: 1.15 !important;
-        letter-spacing: -0.8px !important;
-    }
-
-    .recommendation-main .recommendation-hero .hero-content > p {
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-
-        font-size: 12px !important;
-        line-height: 1.6 !important;
-    }
-
-    .recommendation-main .recommendation-hero .hero-visual {
-        width: 100% !important;
-        min-width: 0 !important;
-
-        height: auto !important;
-        aspect-ratio: 1 / 1;
-
-        align-self: center !important;
-    }
-
-    .recommendation-main .recommendation-hero .hero-visual-caption {
-        right: 9px !important;
-        bottom: 10px !important;
-        left: 10px !important;
-    }
-
-    .recommendation-main .hero-visual-caption span {
-        font-size: 8px !important;
-        letter-spacing: 1px !important;
-    }
-
-    .recommendation-main .hero-visual-caption h3 {
-        font-size: clamp(12px, 3vw, 19px) !important;
-    }
-
-    .recommendation-main .start-recommendation-btn {
-        min-height: 39px !important;
-        padding: 0 9px !important;
-        gap: 5px !important;
-        font-size: 10px !important;
-    }
-
-    .recommendation-main .hero-note {
-        font-size: 9px !important;
-        line-height: 1.5 !important;
-    }
-
-    /* Cards de recomendações */
-
-    .recommendation-main .recommendation-movies-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr)) !important;
-
-        gap: 13px !important;
-    }
-
-    .recommendation-main .recommendation-movie-card {
-        min-width: 0 !important;
-    }
-
-    .recommendation-main .recommendation-poster-container {
-        width: 100% !important;
-        aspect-ratio: 2 / 3 !important;
-    }
-
-    .recommendation-main .recommendation-movie-poster {
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-    }
-
-    .recommendation-main .recommendation-movie-info {
-        min-width: 0 !important;
-        padding: 10px !important;
-    }
-
-    .recommendation-main .recommendation-movie-title {
-        font-size: 12px !important;
-        line-height: 1.35 !important;
-    }
-
-    .recommendation-main .recommendation-movie-overview {
-        font-size: 10px !important;
-        line-height: 1.5 !important;
-        -webkit-line-clamp: 3;
-        line-clamp: 3;
-    }
-}
-
-
-/* ==========================================
-   CELULARES PEQUENOS
-========================================== */
-
-@media (max-width: 420px) {
-
-    .recommendation-main .recommendation-hero {
-        padding: 19px 12px !important;
-        gap: 7px !important;
-    }
-
-    .recommendation-main .recommendation-hero .hero-content h1 {
-        font-size: 22px !important;
-    }
-
-    .recommendation-main .recommendation-hero .hero-content > p {
-        font-size: 10px !important;
-    }
-
-    .recommendation-main .recommendation-hero .hero-visual {
-        aspect-ratio: 1 / 1 !important;
-    }
-
-    .recommendation-main .section-tag {
-        font-size: 8px !important;
-        letter-spacing: 0.8px !important;
-    }
-
-    .recommendation-main .start-recommendation-btn {
-        font-size: 9px !important;
-        padding: 0 7px !important;
-    }
-
-    .recommendation-main .recommendation-movies-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr)) !important;
-
-        gap: 10px !important;
-    }
-
-    .recommendation-main .recommendation-movie-info {
-        padding: 8px !important;
-    }
-
-    .recommendation-main .recommendation-movie-title {
-        font-size: 11px !important;
-    }
-
-    .recommendation-main .recommendation-movie-overview {
-        font-size: 9px !important;
     }
 }

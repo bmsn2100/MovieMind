@@ -6,12 +6,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Explore o catálogo do MovieMind e descubra filmes populares, lançamentos e grandes sucessos do cinema.">
+    <meta
+        name="description"
+        content="Explore o catálogo do MovieMind e descubra filmes populares, lançamentos e grandes sucessos do cinema."
+    >
     <meta name="theme-color" content="#080b14">
 
     <title>Catálogo | MovieMind</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
 
     <style>
         /* ==========================================
@@ -22,9 +28,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-wrap: wrap;
             gap: 9px;
             margin-left: 12px;
             flex-shrink: 0;
+            max-width: 100%;
+            box-sizing: border-box;
         }
 
         .account-link {
@@ -39,7 +48,12 @@
             font-size: 12px;
             font-weight: 700;
             text-decoration: none;
-            transition: 0.2s ease;
+            white-space: nowrap;
+            transition:
+                border-color 0.2s ease,
+                background 0.2s ease,
+                color 0.2s ease;
+            box-sizing: border-box;
         }
 
         .account-link:hover {
@@ -50,15 +64,15 @@
         .account-link-primary {
             border-color: transparent;
             background: linear-gradient(110deg, #2563eb, #4f46e5);
-            color: #fff;
+            color: #ffffff;
         }
 
         .account-link-primary:hover {
             background: linear-gradient(110deg, #3b82f6, #6366f1);
-            color: #fff;
+            color: #ffffff;
         }
 
-        /* Nome do usuário como botão para acessar o perfil */
+        /* Usuário autenticado */
 
         .account-user {
             min-height: 38px;
@@ -79,7 +93,11 @@
             text-overflow: ellipsis;
             white-space: nowrap;
             cursor: pointer;
-            transition: 0.2s ease;
+            transition:
+                border-color 0.2s ease,
+                background 0.2s ease,
+                color 0.2s ease;
+            box-sizing: border-box;
         }
 
         .account-user:hover {
@@ -93,6 +111,8 @@
             outline-offset: 3px;
         }
 
+        /* Botão sair */
+
         .account-logout {
             min-height: 37px;
             padding: 0 13px;
@@ -103,8 +123,13 @@
             font-family: inherit;
             font-size: 12px;
             font-weight: 700;
+            white-space: nowrap;
             cursor: pointer;
-            transition: 0.2s ease;
+            transition:
+                border-color 0.2s ease,
+                background 0.2s ease,
+                color 0.2s ease;
+            box-sizing: border-box;
         }
 
         .account-logout:hover {
@@ -112,12 +137,32 @@
             background: rgba(127, 29, 29, 0.25);
         }
 
+        .account-logout:focus-visible {
+            outline: 2px solid #f87171;
+            outline-offset: 3px;
+        }
+
         .account-logout:disabled {
             opacity: 0.6;
             cursor: wait;
         }
 
-        @media (max-width: 900px) {
+        /* Elementos exclusivos da sidebar */
+
+        .mobile-account-link,
+        .menu-toggle {
+            display: none;
+        }
+
+        .sidebar-header {
+            display: none;
+        }
+
+        .menu-backdrop {
+            display: none;
+        }
+
+        @media (max-width: 900px) and (min-width: 801px) {
             .header-account {
                 gap: 6px;
                 margin-left: 5px;
@@ -143,11 +188,14 @@
             }
         }
 
-        @media (max-width: 520px) {
-            .header-account {
-                width: 100%;
-                justify-content: center;
-                margin: 10px 0 0;
+        @media (prefers-reduced-motion: reduce) {
+            .account-link,
+            .account-user,
+            .account-logout,
+            .menu-toggle span,
+            .menu-backdrop,
+            #main-navigation {
+                transition: none !important;
             }
         }
     </style>
@@ -155,45 +203,147 @@
 
 <body>
 
-    <!-- CABEÇALHO -->
+    <!-- ==========================================
+         CABEÇALHO
+    ========================================== -->
 
-    <header>
+    <header class="site-header" id="site-header">
 
-        <a href="/" class="logo">
+        <!-- BOTÃO HAMBÚRGUER -->
+
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="main-navigation"
+        >
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+
+        <!-- LOGO -->
+
+        <a
+            href="/"
+            class="logo"
+            aria-label="MovieMind - Página inicial"
+        >
             <img
                 src="{{ url_for('static', filename='images/moviemind-logo.png') }}"
                 alt="MovieMind"
             >
         </a>
 
-        <nav>
-            <a href="/">Início</a>
-            <a href="/catalogo" class="active">Catálogo</a>
-            <a href="/favoritos">Favoritos</a>
-            <a href="/recomendacoes">Recomendações</a>
-            <a href="/creditos">Créditos</a>
-        </nav>
+        <!-- ATALHO DE CONTA NO CELULAR -->
 
-        <!-- ACESSO À CONTA -->
-
-        <div
-            class="header-account"
-            id="header-account"
-            aria-live="polite"
+        <a
+            href="/cadastro"
+            class="mobile-account-link"
+            id="mobile-account-link"
         >
-            <a href="/login" class="account-link">
-                Entrar
-            </a>
+            Criar conta
+        </a>
 
-            <a href="/cadastro" class="account-link account-link-primary">
-                Criar conta
-            </a>
-        </div>
+        <!-- NAVEGAÇÃO / SIDEBAR -->
+
+        <nav
+            id="main-navigation"
+            aria-label="Navegação principal"
+            aria-hidden="true"
+        >
+
+            <div class="sidebar-header">
+
+                <span class="sidebar-title">
+                    Navegação
+                </span>
+
+                <button
+                    class="sidebar-close"
+                    id="sidebar-close"
+                    type="button"
+                    aria-label="Fechar menu"
+                >
+                    <span aria-hidden="true">×</span>
+                </button>
+
+            </div>
+
+            <div class="nav-links">
+
+                <a href="/">
+                    Início
+                </a>
+
+                <a
+                    href="/catalogo"
+                    class="active"
+                    aria-current="page"
+                >
+                    Catálogo
+                </a>
+
+                <a href="/favoritos">
+                    Favoritos
+                </a>
+
+                <a href="/recomendacoes">
+                    Recomendações
+                </a>
+
+                <a href="/creditos">
+                    Créditos
+                </a>
+
+            </div>
+
+            <!-- ACESSO À CONTA -->
+
+            <div
+                class="header-account"
+                id="header-account"
+                aria-live="polite"
+                aria-label="Acesso à conta"
+            >
+
+                <a href="/login" class="account-link">
+                    Entrar
+                </a>
+
+                <a
+                    href="/cadastro"
+                    class="account-link account-link-primary"
+                >
+                    Criar conta
+                </a>
+
+            </div>
+
+        </nav>
 
     </header>
 
 
-    <!-- CONTEÚDO PRINCIPAL -->
+    <!-- ==========================================
+         FUNDO ESCURECIDO DA SIDEBAR
+    ========================================== -->
+
+    <button
+        class="menu-backdrop"
+        id="menu-backdrop"
+        type="button"
+        aria-label="Fechar menu"
+        tabindex="-1"
+        hidden
+    ></button>
+
+
+    <!-- ==========================================
+         CONTEÚDO PRINCIPAL
+    ========================================== -->
 
     <main class="catalog-main">
 
@@ -231,7 +381,10 @@
 
                 <!-- PÔSTERES EM DESTAQUE -->
 
-                <div class="showcase-gallery" aria-label="Filmes em destaque">
+                <div
+                    class="showcase-gallery"
+                    aria-label="Filmes em destaque"
+                >
 
                     <div
                         class="showcase-poster poster-back poster-left"
@@ -271,11 +424,15 @@
 
             <!-- ÁREA DE DESCOBERTA -->
 
-            <div class="catalog-discovery" id="catalog-discovery">
+            <div
+                class="catalog-discovery"
+                id="catalog-discovery"
+            >
 
                 <div class="catalog-discovery-heading">
 
                     <div>
+
                         <span class="section-label">
                             SEU PRÓXIMO FILME ESTÁ AQUI
                         </span>
@@ -286,6 +443,7 @@
                             Pesquise um título ou escolha uma categoria
                             para começar sua descoberta.
                         </p>
+
                     </div>
 
                 </div>
@@ -294,7 +452,9 @@
 
                 <div class="catalog-search">
 
-                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <span class="search-icon" aria-hidden="true">
+                        ⌕
+                    </span>
 
                     <input
                         type="text"
@@ -362,7 +522,9 @@
                 </div>
 
                 <div id="movie-grid" class="movie-grid">
-                    <p id="loading-message">Carregando filmes...</p>
+                    <p id="loading-message">
+                        Carregando filmes...
+                    </p>
                 </div>
 
                 <!-- PAGINAÇÃO -->
@@ -380,7 +542,9 @@
     </main>
 
 
-    <!-- RODAPÉ -->
+    <!-- ==========================================
+         RODAPÉ
+    ========================================== -->
 
     <footer class="site-footer">
 
@@ -388,9 +552,13 @@
 
             <div class="footer-brand">
 
-                <strong>MovieMind<span class="footer-dot">.</span></strong>
+                <strong>
+                    MovieMind<span class="footer-dot">.</span>
+                </strong>
 
-                <p>Seu universo cinematográfico.</p>
+                <p>
+                    Seu universo cinematográfico.
+                </p>
 
                 <p>
                     Conectando pessoas a histórias que merecem ser descobertas.
@@ -400,9 +568,13 @@
 
             <div class="footer-bottom">
 
-                <p>© 2026 MovieMind. Todos os direitos reservados.</p>
+                <p>
+                    © 2026 MovieMind. Todos os direitos reservados.
+                </p>
 
-                <p>Feito para quem ama descobrir novos filmes.</p>
+                <p>
+                    Feito para quem ama descobrir novos filmes.
+                </p>
 
             </div>
 
@@ -411,24 +583,172 @@
     </footer>
 
 
-    <!-- JAVASCRIPT -->
+    <!-- ==========================================
+         JAVASCRIPT PRINCIPAL
+    ========================================== -->
 
     <script src="{{ url_for('static', filename='js/favoritos.js') }}"></script>
     <script src="{{ url_for('static', filename='js/catalogo.js') }}"></script>
 
 
-    <!-- GERENCIAMENTO DA CONTA -->
+    <!-- ==========================================
+         SIDEBAR / MENU HAMBÚRGUER
+    ========================================== -->
+
+    <script>
+    (() => {
+        "use strict";
+
+        const header = document.getElementById("site-header");
+        const menuButton = document.getElementById("menu-toggle");
+        const closeButton = document.getElementById("sidebar-close");
+        const navigation = document.getElementById("main-navigation");
+        const backdrop = document.getElementById("menu-backdrop");
+
+        if (
+            !header ||
+            !menuButton ||
+            !navigation ||
+            !backdrop
+        ) {
+            return;
+        }
+
+        const mobileQuery = window.matchMedia("(max-width: 800px)");
+
+        function updateMenuState(isOpen, returnFocus = false) {
+
+            const mobile = mobileQuery.matches;
+            const shouldOpen = mobile && Boolean(isOpen);
+
+            header.classList.toggle("menu-open", shouldOpen);
+            document.body.classList.toggle("sidebar-open", shouldOpen);
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(shouldOpen)
+            );
+
+            menuButton.setAttribute(
+                "aria-label",
+                shouldOpen ? "Fechar menu" : "Abrir menu"
+            );
+
+            navigation.setAttribute(
+                "aria-hidden",
+                String(mobile && !shouldOpen)
+            );
+
+            backdrop.hidden = !shouldOpen;
+
+            if (shouldOpen) {
+
+                const firstMenuItem = navigation.querySelector(
+                    ".sidebar-close, .nav-links a, .header-account a, .header-account button"
+                );
+
+                if (firstMenuItem) {
+                    firstMenuItem.focus();
+                }
+
+            } else if (returnFocus && mobile) {
+
+                menuButton.focus();
+            }
+        }
+
+        function openMenu() {
+            updateMenuState(true);
+        }
+
+        function closeMenu(returnFocus = false) {
+            updateMenuState(false, returnFocus);
+        }
+
+        function toggleMenu() {
+
+            const isOpen = header.classList.contains("menu-open");
+
+            if (isOpen) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        }
+
+        menuButton.addEventListener("click", toggleMenu);
+
+        if (closeButton) {
+            closeButton.addEventListener("click", () => {
+                closeMenu(true);
+            });
+        }
+
+        backdrop.addEventListener("click", () => {
+            closeMenu(true);
+        });
+
+        navigation.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                closeMenu();
+            });
+        });
+
+        document.addEventListener("keydown", event => {
+
+            if (
+                event.key === "Escape" &&
+                header.classList.contains("menu-open")
+            ) {
+                closeMenu(true);
+            }
+
+        });
+
+        function handleViewportChange() {
+            closeMenu();
+
+            navigation.setAttribute(
+                "aria-hidden",
+                String(mobileQuery.matches)
+            );
+        }
+
+        if (typeof mobileQuery.addEventListener === "function") {
+            mobileQuery.addEventListener("change", handleViewportChange);
+        } else {
+            mobileQuery.addListener(handleViewportChange);
+        }
+
+        // Estado inicial: desktop visível; celular fechado.
+
+        updateMenuState(false);
+
+    })();
+    </script>
+
+
+    <!-- ==========================================
+         GERENCIAMENTO DA CONTA
+    ========================================== -->
 
     <script>
     (() => {
         "use strict";
 
         const ACCOUNT_API = {
+            ME: "/api/auth/me",
             CSRF: "/api/auth/csrf",
             LOGOUT: "/api/auth/logout"
         };
 
-        const accountContainer = document.getElementById("header-account");
+        const accountContainer = document.getElementById(
+            "header-account"
+        );
+
+        const mobileAccountLink = document.getElementById(
+            "mobile-account-link"
+        );
 
         if (!accountContainer) {
             return;
@@ -438,18 +758,66 @@
 
 
         // =====================================
+        // OBTER O NOME DO USUÁRIO
+        // =====================================
+
+        function getDisplayName(user) {
+
+            const possibleNames = [
+                user.name,
+                user.full_name,
+                user.username,
+                user.nome,
+                user.first_name,
+                user.display_name
+            ];
+
+            for (const value of possibleNames) {
+
+                if (typeof value !== "string") {
+                    continue;
+                }
+
+                const name = value.trim();
+
+                if (!name) {
+                    continue;
+                }
+
+                const normalized = name.toLocaleLowerCase("pt-BR");
+
+                if (
+                    normalized === "minha conta" ||
+                    normalized === "minha conta." ||
+                    normalized === "perfil" ||
+                    normalized === "usuário"
+                ) {
+                    continue;
+                }
+
+                return name;
+            }
+
+            return "Perfil";
+        }
+
+
+        // =====================================
         // MOSTRAR VISITANTE
         // =====================================
 
         function renderGuest() {
+
             accountContainer.replaceChildren();
 
             const loginLink = document.createElement("a");
+
             loginLink.href = "/login";
             loginLink.className = "account-link";
             loginLink.textContent = "Entrar";
 
             const registerLink = document.createElement("a");
+
             registerLink.href = "/cadastro";
             registerLink.className = "account-link account-link-primary";
             registerLink.textContent = "Criar conta";
@@ -458,6 +826,16 @@
                 loginLink,
                 registerLink
             );
+
+            if (mobileAccountLink) {
+                mobileAccountLink.href = "/cadastro";
+                mobileAccountLink.textContent = "Criar conta";
+
+                mobileAccountLink.setAttribute(
+                    "aria-label",
+                    "Criar conta"
+                );
+            }
         }
 
 
@@ -466,16 +844,11 @@
         // =====================================
 
         function renderUser(user) {
+
             accountContainer.replaceChildren();
 
-            const displayName = (
-                typeof user.display_name === "string" &&
-                user.display_name.trim()
-            )
-                ? user.display_name.trim()
-                : "Minha conta";
+            const displayName = getDisplayName(user);
 
-            // O nome funciona como botão para acessar o perfil.
             const profileLink = document.createElement("a");
 
             profileLink.href = "/perfil";
@@ -500,37 +873,17 @@
                 profileLink,
                 logoutButton
             );
-        }
 
+            if (mobileAccountLink) {
+                mobileAccountLink.href = "/perfil";
+                mobileAccountLink.textContent = displayName;
 
-        // =====================================
-        // RECEBER ESTADO DA CONTA
-        // =====================================
-
-        window.addEventListener(
-            "moviemind:account-state",
-            event => {
-                const detail = event.detail || {};
-
-                csrfToken = (
-                    typeof detail.csrfToken === "string"
-                )
-                    ? detail.csrfToken
-                    : "";
-
-                const user = detail.user;
-
-                if (
-                    user &&
-                    typeof user.display_name === "string"
-                ) {
-                    renderUser(user);
-
-                } else {
-                    renderGuest();
-                }
+                mobileAccountLink.setAttribute(
+                    "aria-label",
+                    `Abrir perfil de ${displayName}`
+                );
             }
-        );
+        }
 
 
         // =====================================
@@ -538,7 +891,9 @@
         // =====================================
 
         async function loadCsrfToken() {
+
             try {
+
                 const response = await fetch(ACCOUNT_API.CSRF, {
                     method: "GET",
                     credentials: "same-origin",
@@ -556,6 +911,7 @@
                 return Boolean(csrfToken);
 
             } catch (error) {
+
                 console.error(
                     "Erro ao recuperar token de segurança:",
                     error
@@ -567,17 +923,66 @@
 
 
         // =====================================
+        // VERIFICAR AUTENTICAÇÃO
+        // =====================================
+
+        async function checkAccount() {
+
+            try {
+
+                const response = await fetch(ACCOUNT_API.ME, {
+                    method: "GET",
+                    credentials: "same-origin",
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Não foi possível verificar a conta."
+                    );
+                }
+
+                const data = await response.json();
+
+                csrfToken = data.csrf_token || "";
+
+                if (
+                    data.authenticated &&
+                    data.user &&
+                    typeof data.user === "object"
+                ) {
+                    renderUser(data.user);
+                } else {
+                    renderGuest();
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Erro ao verificar a conta:",
+                    error
+                );
+
+                renderGuest();
+            }
+        }
+
+
+        // =====================================
         // SAIR DA CONTA
         // =====================================
 
         async function logout(event) {
+
             const button = event.currentTarget;
 
             button.disabled = true;
             button.textContent = "Saindo...";
 
             try {
+
                 if (!csrfToken) {
+
                     const tokenLoaded = await loadCsrfToken();
 
                     if (!tokenLoaded) {
@@ -588,8 +993,11 @@
                 }
 
                 const response = await fetch(ACCOUNT_API.LOGOUT, {
+
                     method: "POST",
+
                     credentials: "same-origin",
+
                     headers: {
                         "X-CSRF-Token": csrfToken
                     }
@@ -598,17 +1006,18 @@
                 const data = await response.json();
 
                 if (!response.ok || !data.success) {
+
                     if (response.status === 403) {
                         csrfToken = "";
                         await loadCsrfToken();
                     }
 
                     throw new Error(
-                        data.message || "Não foi possível sair da conta."
+                        data.message ||
+                        "Não foi possível sair da conta."
                     );
                 }
 
-                // Avisa o sistema de favoritos sobre o logout.
                 window.dispatchEvent(
                     new CustomEvent("moviemind:auth-changed", {
                         detail: {
@@ -620,6 +1029,7 @@
                 window.location.replace("/");
 
             } catch (error) {
+
                 console.error(
                     "Erro ao sair da conta:",
                     error
@@ -634,6 +1044,34 @@
                 );
             }
         }
+
+
+        // =====================================
+        // ATUALIZAÇÃO DA CONTA
+        // =====================================
+
+        window.addEventListener(
+            "moviemind:auth-changed",
+            event => {
+
+                if (
+                    event.detail &&
+                    event.detail.user === null
+                ) {
+                    renderGuest();
+                } else {
+                    checkAccount();
+                }
+
+            }
+        );
+
+
+        // =====================================
+        // INICIALIZAÇÃO
+        // =====================================
+
+        checkAccount();
 
     })();
     </script>

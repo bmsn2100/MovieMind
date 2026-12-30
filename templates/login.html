@@ -5,6 +5,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+    <meta name="description" content="Entre na sua conta MovieMind e continue descobrindo filmes.">
+
     <title>Entrar | MovieMind</title>
 
     <style>
@@ -14,12 +17,20 @@
             padding: 0;
         }
 
+        html {
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
         body {
+            width: 100%;
             min-height: 100vh;
+            min-height: 100svh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 28px 18px;
+            overflow-x: hidden;
             background:
                 radial-gradient(circle at 15% 15%, rgba(42, 91, 160, 0.18), transparent 35%),
                 radial-gradient(circle at 85% 85%, rgba(35, 64, 112, 0.16), transparent 35%),
@@ -28,12 +39,21 @@
             font-family: Arial, Helvetica, sans-serif;
         }
 
+        button,
+        input {
+            font: inherit;
+        }
+
         .auth-container {
             width: 100%;
             max-width: 440px;
+            min-width: 0;
+            margin: auto;
         }
 
         .auth-card {
+            width: 100%;
+            min-width: 0;
             padding: 38px 34px;
             border: 1px solid rgba(150, 178, 220, 0.15);
             border-radius: 20px;
@@ -65,6 +85,7 @@
             color: #ffffff;
             font-size: 27px;
             font-weight: 700;
+            line-height: 1.2;
         }
 
         .auth-heading p {
@@ -74,6 +95,7 @@
         }
 
         .form-group {
+            min-width: 0;
             margin-bottom: 19px;
         }
 
@@ -86,7 +108,9 @@
         }
 
         .form-group input {
+            display: block;
             width: 100%;
+            min-width: 0;
             height: 48px;
             padding: 0 14px;
             outline: none;
@@ -108,7 +132,9 @@
             box-shadow: 0 0 0 3px rgba(67, 137, 230, 0.15);
         }
 
-        /* AUTOPREENCHIMENTO DO CHROME */
+        /* ==========================================
+           AUTOPREENCHIMENTO DO CHROME
+        ========================================== */
 
         .form-group input:-webkit-autofill,
         .form-group input:-webkit-autofill:hover,
@@ -132,11 +158,14 @@
             caret-color: #ffffff;
         }
 
-        /* CAMPO DE SENHA */
+        /* ==========================================
+           CAMPO DE SENHA
+        ========================================== */
 
         .password-field {
             position: relative;
             width: 100%;
+            min-width: 0;
         }
 
         .password-field input {
@@ -150,8 +179,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 30px;
-            height: 30px;
+            width: 34px;
+            height: 34px;
             padding: 0;
             transform: translateY(-50%);
             border: none;
@@ -186,12 +215,16 @@
             display: none !important;
         }
 
-        /* BOTÃO ENTRAR */
+        /* ==========================================
+           BOTÃO ENTRAR
+        ========================================== */
 
         .submit-button {
+            display: block;
             width: 100%;
             min-height: 49px;
             margin-top: 5px;
+            padding: 12px 16px;
             border: 0;
             border-radius: 10px;
             background: linear-gradient(135deg, #347ed8, #2462b7);
@@ -207,13 +240,20 @@
             transform: translateY(-1px);
         }
 
+        .submit-button:focus-visible {
+            outline: 2px solid #8bbcff;
+            outline-offset: 3px;
+        }
+
         .submit-button:disabled {
             cursor: not-allowed;
             opacity: 0.65;
             transform: none;
         }
 
-        /* MENSAGENS */
+        /* ==========================================
+           MENSAGENS
+        ========================================== */
 
         .message {
             display: none;
@@ -222,6 +262,7 @@
             border-radius: 9px;
             font-size: 13px;
             line-height: 1.5;
+            overflow-wrap: anywhere;
         }
 
         .message.error {
@@ -238,12 +279,15 @@
             color: #a5edc4;
         }
 
-        /* RODAPÉ */
+        /* ==========================================
+           RODAPÉ
+        ========================================== */
 
         .auth-footer {
             margin-top: 24px;
             color: #9cabc0;
             font-size: 13px;
+            line-height: 1.6;
             text-align: center;
         }
 
@@ -257,11 +301,19 @@
             text-decoration: underline;
         }
 
+        .auth-footer a:focus-visible,
+        .back-link:focus-visible {
+            outline: 2px solid #60a5fa;
+            outline-offset: 4px;
+            border-radius: 2px;
+        }
+
         .back-link {
             display: block;
             margin-top: 19px;
             color: #8393aa;
             font-size: 12px;
+            line-height: 1.5;
             text-align: center;
             text-decoration: none;
         }
@@ -270,19 +322,172 @@
             color: #c6d8f2;
         }
 
-        /* RESPONSIVIDADE */
+        /* ==========================================
+           TABLETS
+        ========================================== */
+
+        @media (max-width: 768px) {
+            body {
+                align-items: flex-start;
+                padding: 24px 18px;
+            }
+
+            .auth-container {
+                margin: auto;
+            }
+
+            .auth-card {
+                padding: 34px 30px;
+            }
+        }
+
+        /* ==========================================
+           CELULARES
+        ========================================== */
 
         @media (max-width: 480px) {
+            body {
+                padding: 18px 13px;
+            }
+
             .auth-card {
-                padding: 30px 23px;
+                padding: 29px 21px;
+                border-radius: 17px;
+            }
+
+            .brand {
+                margin-bottom: 23px;
+            }
+
+            .brand img {
+                width: 190px;
+                max-width: 90%;
+            }
+
+            .auth-heading {
+                margin-bottom: 25px;
             }
 
             .auth-heading h1 {
                 font-size: 24px;
             }
 
+            .auth-heading p {
+                font-size: 13px;
+            }
+
+            .form-group {
+                margin-bottom: 18px;
+            }
+
+            .form-group input {
+                height: 48px;
+                font-size: 16px;
+            }
+
+            .password-toggle {
+                width: 36px;
+                height: 36px;
+            }
+
+            .submit-button {
+                min-height: 49px;
+                font-size: 14px;
+            }
+
+            .auth-footer {
+                margin-top: 22px;
+                font-size: 12px;
+            }
+
+            .back-link {
+                margin-top: 17px;
+            }
+        }
+
+        /* ==========================================
+           CELULARES ESTREITOS
+        ========================================== */
+
+        @media (max-width: 360px) {
+            body {
+                padding: 13px 9px;
+            }
+
+            .auth-card {
+                padding: 25px 15px;
+                border-radius: 15px;
+            }
+
             .brand img {
-                width: 190px;
+                width: 170px;
+            }
+
+            .auth-heading h1 {
+                font-size: 22px;
+            }
+
+            .auth-heading p {
+                font-size: 12px;
+            }
+
+            .form-group label {
+                font-size: 12px;
+            }
+
+            .form-group input {
+                padding-right: 11px;
+                padding-left: 11px;
+            }
+
+            .password-field input {
+                padding-right: 48px;
+            }
+        }
+
+        /* ==========================================
+           TELAS COM POUCA ALTURA
+        ========================================== */
+
+        @media (max-height: 650px) and (min-width: 481px) {
+            body {
+                align-items: flex-start;
+            }
+
+            .auth-container {
+                margin: auto;
+            }
+
+            .auth-card {
+                padding-top: 25px;
+                padding-bottom: 25px;
+            }
+
+            .brand {
+                margin-bottom: 16px;
+            }
+
+            .auth-heading {
+                margin-bottom: 20px;
+            }
+
+            .auth-footer {
+                margin-top: 19px;
+            }
+        }
+
+        /* ==========================================
+           ACESSIBILIDADE
+        ========================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
             }
         }
     </style>
@@ -305,7 +510,7 @@
                 <p>Entre na sua conta para continuar descobrindo filmes.</p>
             </div>
 
-            <div id="form-message" class="message" role="alert"></div>
+            <div id="form-message" class="message" role="alert" aria-live="polite"></div>
 
             <form id="login-form">
 

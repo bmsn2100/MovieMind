@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -167,10 +168,26 @@
         }
 
         /* ==========================================
+           ESTRUTURA DA SIDEBAR
+        ========================================== */
+
+        .sidebar-header {
+            display: none;
+        }
+
+        .menu-backdrop {
+            display: none;
+        }
+
+        body.sidebar-open {
+            overflow: hidden;
+        }
+
+        /* ==========================================
            TABLETS
         ========================================== */
 
-        @media (max-width: 900px) and (min-width: 769px) {
+        @media (max-width: 900px) and (min-width: 801px) {
 
             .header-account {
                 gap: 6px;
@@ -206,8 +223,10 @@
             .account-link,
             .account-user,
             .account-logout,
-            .menu-toggle span {
-                transition: none;
+            .menu-toggle span,
+            .menu-backdrop,
+            #main-navigation {
+                transition: none !important;
             }
         }
     </style>
@@ -221,7 +240,7 @@
 
     <header class="site-header" id="site-header">
 
-        <!-- BOTÃO HAMBÚRGUER -->
+        <!-- BOTÃO HAMBÚRGUER: TRÊS LINHAS -->
 
         <button
             class="menu-toggle"
@@ -231,9 +250,9 @@
             aria-expanded="false"
             aria-controls="main-navigation"
         >
-            <span></span>
-            <span></span>
-            <span></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
         </button>
 
         <!-- LOGO -->
@@ -257,12 +276,34 @@
             Criar conta
         </a>
 
-        <!-- NAVEGAÇÃO -->
+        <!-- NAVEGAÇÃO / SIDEBAR -->
 
         <nav
             id="main-navigation"
             aria-label="Navegação principal"
+            aria-hidden="true"
         >
+
+            <!-- CABEÇALHO INTERNO DA SIDEBAR -->
+
+            <div class="sidebar-header">
+
+                <span class="sidebar-title">
+                    Navegação
+                </span>
+
+                <button
+                    class="sidebar-close"
+                    id="sidebar-close"
+                    type="button"
+                    aria-label="Fechar menu"
+                >
+                    <span aria-hidden="true">×</span>
+                </button>
+
+            </div>
+
+            <!-- LINKS PRINCIPAIS -->
 
             <div class="nav-links">
 
@@ -313,6 +354,21 @@
         </nav>
 
     </header>
+
+
+    <!-- ==========================================
+         FUNDO ESCURECIDO DA SIDEBAR
+         Clicar nele fecha o menu.
+    ========================================== -->
+
+    <button
+        class="menu-backdrop"
+        id="menu-backdrop"
+        type="button"
+        aria-label="Fechar menu"
+        tabindex="-1"
+        hidden
+    ></button>
 
 
     <!-- ==========================================
@@ -568,7 +624,7 @@
 
 
     <!-- ==========================================
-         MENU HAMBÚRGUER
+         SIDEBAR / MENU HAMBÚRGUER
     ========================================== -->
 
     <script>
@@ -577,56 +633,140 @@
 
         const header = document.getElementById("site-header");
         const menuButton = document.getElementById("menu-toggle");
+        const closeButton = document.getElementById("sidebar-close");
         const navigation = document.getElementById("main-navigation");
+        const backdrop = document.getElementById("menu-backdrop");
 
-        if (!header || !menuButton || !navigation) {
+        if (
+            !header ||
+            !menuButton ||
+            !navigation ||
+            !backdrop
+        ) {
             return;
         }
 
-        function closeMenu() {
-            header.classList.remove("menu-open");
+        const mobileQuery = window.matchMedia("(max-width: 800px)");
 
-            menuButton.setAttribute("aria-expanded", "false");
-            menuButton.setAttribute("aria-label", "Abrir menu");
-        }
+        function setMenuState(isOpen, returnFocus = false) {
 
-        function toggleMenu() {
-            const isOpen = header.classList.toggle("menu-open");
+            const shouldOpen = Boolean(isOpen && mobileQuery.matches);
+
+            header.classList.toggle("menu-open", shouldOpen);
+            document.body.classList.toggle("sidebar-open", shouldOpen);
 
             menuButton.setAttribute(
                 "aria-expanded",
-                String(isOpen)
+                String(shouldOpen)
             );
 
             menuButton.setAttribute(
                 "aria-label",
-                isOpen ? "Fechar menu" : "Abrir menu"
+                shouldOpen ? "Fechar menu" : "Abrir menu"
             );
+
+            navigation.setAttribute(
+                "aria-hidden",
+                String(!shouldOpen)
+            );
+
+            backdrop.hidden = !shouldOpen;
+
+            if (shouldOpen) {
+
+                const firstMenuItem = navigation.querySelector(
+                    ".sidebar-close, .nav-links a, .header-account a, .header-account button"
+                );
+
+                if (firstMenuItem) {
+                    firstMenuItem.focus();
+                }
+
+            } else if (returnFocus) {
+
+                menuButton.focus();
+            }
         }
+
+        function openMenu() {
+            setMenuState(true);
+        }
+
+        function closeMenu(returnFocus = false) {
+            setMenuState(false, returnFocus);
+        }
+
+        function toggleMenu() {
+
+            const isOpen = header.classList.contains("menu-open");
+
+            if (isOpen) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        }
+
+        // ABRIR / FECHAR PELO BOTÃO HAMBÚRGUER
 
         menuButton.addEventListener("click", toggleMenu);
 
-        navigation.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", closeMenu);
+        // FECHAR PELO BOTÃO INTERNO DA SIDEBAR
+
+        if (closeButton) {
+            closeButton.addEventListener("click", () => {
+                closeMenu(true);
+            });
+        }
+
+        // FECHAR AO CLICAR NO FUNDO ESCURECIDO
+
+        backdrop.addEventListener("click", () => {
+            closeMenu(true);
         });
+
+        // FECHAR AO ESCOLHER UMA PÁGINA
+
+        navigation.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", () => {
+                closeMenu();
+            });
+
+        });
+
+        // FECHAR COM ESC
 
         document.addEventListener("keydown", event => {
-            if (event.key === "Escape") {
-                closeMenu();
+
+            if (
+                event.key === "Escape" &&
+                header.classList.contains("menu-open")
+            ) {
+                closeMenu(true);
             }
+
         });
 
-        document.addEventListener("click", event => {
-            if (!header.contains(event.target)) {
-                closeMenu();
-            }
-        });
+        // FECHAR SE A TELA VOLTAR AO TAMANHO DESKTOP
 
-        window.addEventListener("resize", () => {
-            if (window.innerWidth > 768) {
+        function handleViewportChange() {
+
+            if (!mobileQuery.matches) {
                 closeMenu();
             }
-        });
+
+        }
+
+        if (typeof mobileQuery.addEventListener === "function") {
+            mobileQuery.addEventListener("change", handleViewportChange);
+        } else {
+            mobileQuery.addListener(handleViewportChange);
+        }
+
+        // GARANTIR QUE A SIDEBAR INICIE FECHADA
+
+        closeMenu();
 
     })();
     </script>
@@ -663,6 +803,47 @@
         let csrfToken = "";
 
 
+        // OBTER O NOME REAL DO USUÁRIO
+
+        function getDisplayName(user) {
+
+            const possibleNames = [
+                user.name,
+                user.full_name,
+                user.username,
+                user.display_name
+            ];
+
+            for (const value of possibleNames) {
+
+                if (typeof value !== "string") {
+                    continue;
+                }
+
+                const name = value.trim();
+
+                if (!name) {
+                    continue;
+                }
+
+                const normalizedName = name.toLocaleLowerCase("pt-BR");
+
+                if (
+                    normalizedName === "minha conta" ||
+                    normalizedName === "minha conta." ||
+                    normalizedName === "perfil" ||
+                    normalizedName === "usuário"
+                ) {
+                    continue;
+                }
+
+                return name;
+            }
+
+            return "Perfil";
+        }
+
+
         // MOSTRAR VISITANTE
 
         function renderGuest() {
@@ -689,6 +870,10 @@
             if (mobileAccountLink) {
                 mobileAccountLink.href = "/cadastro";
                 mobileAccountLink.textContent = "Criar conta";
+                mobileAccountLink.setAttribute(
+                    "aria-label",
+                    "Criar conta"
+                );
             }
         }
 
@@ -699,16 +884,18 @@
 
             accountContainer.replaceChildren();
 
+            const displayName = getDisplayName(user);
+
             const profileLink = document.createElement("a");
 
             profileLink.href = "/perfil";
             profileLink.className = "account-user";
-            profileLink.textContent = user.display_name;
+            profileLink.textContent = displayName;
             profileLink.title = "Ver e editar perfil";
 
             profileLink.setAttribute(
                 "aria-label",
-                `Ver e editar o perfil de ${user.display_name}`
+                `Ver e editar o perfil de ${displayName}`
             );
 
             const logoutButton = document.createElement("button");
@@ -729,7 +916,11 @@
 
             if (mobileAccountLink) {
                 mobileAccountLink.href = "/perfil";
-                mobileAccountLink.textContent = "Meu perfil";
+                mobileAccountLink.textContent = displayName;
+                mobileAccountLink.setAttribute(
+                    "aria-label",
+                    `Abrir perfil de ${displayName}`
+                );
             }
         }
 
@@ -793,7 +984,7 @@
                 if (
                     data.authenticated &&
                     data.user &&
-                    typeof data.user.display_name === "string"
+                    typeof data.user === "object"
                 ) {
                     renderUser(data.user);
                 } else {
