@@ -5445,3 +5445,295 @@ iframe {
         font-size: 19px;
     }
 }
+
+/* =====================================================
+   MOVIEMIND — CABEÇALHO RESPONSIVO COM MENU HAMBÚRGUER
+   Ordem mobile: MENU | LOGO | CONTA
+===================================================== */
+
+/* BOTÃO HAMBÚRGUER E ATALHO DE CONTA */
+
+#menu-toggle,
+#mobile-account-link {
+    display: none;
+}
+
+/* DESKTOP */
+
+@media (min-width: 801px) {
+    body:not(.credits-page) header.site-header {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-wrap: nowrap !important;
+        gap: 20px !important;
+    }
+
+    .site-header #menu-toggle,
+    .site-header #mobile-account-link {
+        display: none !important;
+    }
+
+    .site-header > .logo {
+        flex: 0 0 auto !important;
+    }
+
+    .site-header > nav {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-width: 0 !important;
+        overflow: visible !important;
+    }
+}
+
+/* TABLETS E CELULARES */
+
+@media (max-width: 800px) {
+    body:not(.credits-page) header.site-header {
+        width: 100% !important;
+        min-height: 68px !important;
+        height: auto !important;
+        padding: 6px 12px !important;
+
+        display: grid !important;
+        grid-template-columns: 42px minmax(0, 1fr) auto !important;
+        grid-template-rows: auto auto !important;
+
+        align-items: center !important;
+        justify-content: stretch !important;
+        gap: 0 8px !important;
+
+        position: relative !important;
+        overflow: visible !important;
+    }
+
+    /* HAMBÚRGUER À ESQUERDA */
+
+    .site-header #menu-toggle {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+
+        width: 40px !important;
+        height: 40px !important;
+        padding: 0 !important;
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        color: #f1f5f9 !important;
+        background: #172033 !important;
+        border: 1px solid #35466e !important;
+        border-radius: 10px !important;
+
+        font-size: 21px !important;
+        cursor: pointer !important;
+        z-index: 20 !important;
+    }
+
+    .site-header #menu-toggle:hover {
+        color: #60a5fa !important;
+        border-color: #60a5fa !important;
+    }
+
+    /* LOGO CENTRALIZADA */
+
+    body:not(.credits-page) header.site-header > .logo {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+
+        width: 100% !important;
+        height: 54px !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        overflow: visible !important;
+    }
+
+    body:not(.credits-page) header.site-header > .logo img {
+        width: 76px !important;
+        height: 58px !important;
+
+        min-width: 0 !important;
+        min-height: 0 !important;
+
+        max-width: 100% !important;
+        max-height: 100% !important;
+
+        object-fit: contain !important;
+    }
+
+    /* ATALHO DE CONTA À DIREITA */
+
+    .site-header #mobile-account-link {
+        grid-column: 3 !important;
+        grid-row: 1 !important;
+
+        min-height: 36px !important;
+        padding: 0 10px !important;
+
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        color: #dbeafe !important;
+        background: #172033 !important;
+        border: 1px solid #35466e !important;
+        border-radius: 9px !important;
+
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        text-decoration: none !important;
+        white-space: nowrap !important;
+    }
+
+    .site-header #mobile-account-link:hover {
+        color: #ffffff !important;
+        border-color: #60a5fa !important;
+    }
+
+    /* MENU DE NAVEGAÇÃO FECHADO */
+
+    .site-header > nav#main-navigation {
+        grid-column: 1 / -1 !important;
+        grid-row: 2 !important;
+
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+
+        display: none !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+
+        gap: 8px !important;
+        margin-top: 8px !important;
+        padding: 12px !important;
+
+        background: #111827 !important;
+        border: 1px solid #293b60 !important;
+        border-radius: 12px !important;
+
+        overflow: visible !important;
+        white-space: normal !important;
+        z-index: 15 !important;
+    }
+
+    /* MENU ABERTO */
+
+    .site-header.menu-open > nav#main-navigation {
+        display: flex !important;
+    }
+
+    .site-header > nav#main-navigation .nav-links {
+        width: 100% !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+
+        gap: 4px !important;
+    }
+
+    .site-header > nav#main-navigation .nav-links a {
+        width: 100% !important;
+        min-height: 42px !important;
+        padding: 10px 12px !important;
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        color: #e2e8f0 !important;
+        font-size: 13px !important;
+        text-align: left !important;
+        white-space: normal !important;
+
+        border-radius: 8px !important;
+    }
+
+    .site-header > nav#main-navigation .nav-links a:hover,
+    .site-header > nav#main-navigation .nav-links a.active {
+        color: #93c5fd !important;
+        background: #60a5fa12 !important;
+    }
+
+    /* CONTA DENTRO DO MENU */
+
+    .site-header #header-account {
+        width: 100% !important;
+        max-width: none !important;
+        margin-top: 8px !important;
+        padding-top: 12px !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+
+        gap: 8px !important;
+        border-top: 1px solid #293b60 !important;
+    }
+
+    .site-header #header-account .account-link,
+    .site-header #header-account .account-user,
+    .site-header #header-account .account-logout {
+        width: 100% !important;
+        min-height: 40px !important;
+        height: auto !important;
+        padding: 9px 12px !important;
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        font-size: 12px !important;
+        white-space: normal !important;
+    }
+}
+
+/* CELULARES ESTREITOS */
+
+@media (max-width: 420px) {
+    body:not(.credits-page) header.site-header {
+        min-height: 62px !important;
+        padding: 5px 8px !important;
+        grid-template-columns: 38px minmax(0, 1fr) auto !important;
+        gap: 0 6px !important;
+    }
+
+    .site-header #menu-toggle {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 19px !important;
+    }
+
+    body:not(.credits-page) header.site-header > .logo img {
+        width: 68px !important;
+        height: 52px !important;
+    }
+
+    .site-header #mobile-account-link {
+        min-height: 33px !important;
+        padding: 0 8px !important;
+        font-size: 10px !important;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header #menu-toggle,
+    .site-header #mobile-account-link,
+    .site-header nav a {
+        transition: none !important;
+    }
+}
